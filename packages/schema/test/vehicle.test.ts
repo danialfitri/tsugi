@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest';
+import { Vehicle, withoutPrivateDetails } from '../src';
+import { vehicleInput } from './fixtures';
+
+describe('Vehicle', () => {
+  it('accepts a minimal vehicle and fills defaults', () => {
+    const vehicle = Vehicle.parse(vehicleInput);
+    expect(vehicle.odometerUnitPreference).toBe('km');
+    expect(vehicle.engine).toBe('');
+    expect(vehicle.fuel).toBe('');
+    expect(vehicle.private).toEqual({});
+  });
+
+  it('accepts a motorcycle with miles and private details', () => {
+    const vehicle = Vehicle.parse({
+      ...vehicleInput,
+      type: 'motorcycle',
+      odometerUnitPreference: 'mi',
+      private: { plate: 'WXY 1234', vin: '1HGCM82633A004352' },
+    });
+    expect(vehicle.type).toBe('motorcycle');
+    expect(vehicle.private.plate).toBe('WXY 1234');
+  });
+
+  it.each([
+    ['unknown type', { type: 'truck' }],
+    ['empty make', { make: '  ' }],
+    ['year before cars existed', { year: 1800 }],
+    ['fractional year', { year: 2019.5 }],
+    ['negative baseline odometer', { baseline: { date: '2026-01-15', odometerKm: -1 } }],
+    ['impossible baseline date', { baseline: { date: '2026-02-30', odometerKm: 0 } }],
+    ['VIN longer than 17 characters', { private: { vin: '1HGCM82633A0043521' } }],
+    ['unknown distance unit', { odometerUnitPreference: 'miles' }],
+  ])('rejects %s', (_label, override) => {
+    expect(Vehicle.safeParse({ ...vehicleInput, ...override }).success).toBe(false);
+  });
+
+  it('removes private details without changing anything else', () => {
+    const vehicle = Vehicle.parse({ ...vehicleInput, private: { plate: 'ABC 1' } });
+    const cleaned = withoutPrivateDetails(vehicle);
+    expect(cleaned.private).toEqual({});
+    expect(cleaned.make).toBe(vehicle.make);
+    expect(vehicle.private.plate).toBe('ABC 1');
+  });
+});
