@@ -12,7 +12,7 @@ import { serviceItemInput, vehicleInput } from './fixtures';
 const now = new Date('2026-12-21T05:00:00.000Z');
 
 function sampleData(): ExportData {
-  const vehicle = Vehicle.parse({ ...vehicleInput, private: { plate: 'ABC 1' } });
+  const vehicle = Vehicle.parse({ ...vehicleInput, private: { plate: 'TEST 1' } });
   return ExportData.parse({ vehicles: [vehicle], serviceItems: [serviceItemInput] });
 }
 
@@ -27,7 +27,7 @@ describe('createExport', () => {
   it('drops plate and VIN unless asked to keep them', () => {
     expect(createExport(sampleData(), { now }).data.vehicles[0]?.private).toEqual({});
     const kept = createExport(sampleData(), { now, includePrivateDetails: true });
-    expect(kept.data.vehicles[0]?.private.plate).toBe('ABC 1');
+    expect(kept.data.vehicles[0]?.private.plate).toBe('TEST 1');
   });
 });
 
@@ -36,7 +36,7 @@ describe('parseExport', () => {
     const json = JSON.stringify(createExport(sampleData(), { now }));
     const result = parseExport(json);
     expect(result.ok).toBe(true);
-    if (result.ok) expect(result.value.data.vehicles[0]?.make).toBe('Perodua');
+    if (result.ok) expect(result.value.data.vehicles[0]?.make).toBe('Example Motors');
   });
 
   it('fills missing collections with empty lists', () => {

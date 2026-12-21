@@ -16,10 +16,10 @@ describe('Vehicle', () => {
       ...vehicleInput,
       type: 'motorcycle',
       odometerUnitPreference: 'mi',
-      private: { plate: 'WXY 1234', vin: '1HGCM82633A004352' },
+      private: { plate: 'TEST 123', vin: 'TEST0000000000001' },
     });
     expect(vehicle.type).toBe('motorcycle');
-    expect(vehicle.private.plate).toBe('WXY 1234');
+    expect(vehicle.private.plate).toBe('TEST 123');
   });
 
   it.each([
@@ -29,17 +29,17 @@ describe('Vehicle', () => {
     ['fractional year', { year: 2019.5 }],
     ['negative baseline odometer', { baseline: { date: '2026-01-15', odometerKm: -1 } }],
     ['impossible baseline date', { baseline: { date: '2026-02-30', odometerKm: 0 } }],
-    ['VIN longer than 17 characters', { private: { vin: '1HGCM82633A0043521' } }],
+    ['VIN longer than 17 characters', { private: { vin: 'TEST00000000000012' } }],
     ['unknown distance unit', { odometerUnitPreference: 'miles' }],
   ])('rejects %s', (_label, override) => {
     expect(Vehicle.safeParse({ ...vehicleInput, ...override }).success).toBe(false);
   });
 
   it('removes private details without changing anything else', () => {
-    const vehicle = Vehicle.parse({ ...vehicleInput, private: { plate: 'ABC 1' } });
+    const vehicle = Vehicle.parse({ ...vehicleInput, private: { plate: 'TEST 1' } });
     const cleaned = withoutPrivateDetails(vehicle);
     expect(cleaned.private).toEqual({});
     expect(cleaned.make).toBe(vehicle.make);
-    expect(vehicle.private.plate).toBe('ABC 1');
+    expect(vehicle.private.plate).toBe('TEST 1');
   });
 });

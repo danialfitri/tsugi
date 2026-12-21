@@ -2,8 +2,8 @@
 export const vehicleInput = {
   id: 'v1',
   type: 'car',
-  make: 'Perodua',
-  model: 'Myvi',
+  make: 'Example Motors',
+  model: 'Hatch',
   year: 2019,
   baseline: { date: '2026-01-15', odometerKm: 42_000 },
 };
