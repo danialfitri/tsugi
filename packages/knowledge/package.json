@@ -1,0 +1,15 @@
+{
+  "name": "@tsugi/knowledge",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Generic default maintenance schedules for Tsugi (data under CC BY 4.0).",
+  "license": "(Apache-2.0 AND CC-BY-4.0)",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@tsugi/schema": "^0.0.0",
+    "zod": "^4.6.7"
+  }
+}

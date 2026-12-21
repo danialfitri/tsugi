@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "label": "Generic, check your owner's manual",
+  "license": "CC-BY-4.0",
+  "attribution": "Tsugi contributors",
+  "items": [
+    {
+      "key": "engine-oil",
+      "name": "Engine oil and filter",
+      "category": "engine",
+      "intervalKm": 10000,
+      "intervalMonths": 12,
+      "safetyLevel": "diy-ok",
+      "appliesTo": ["car", "motorcycle"],
+      "notes": "Short trips, heat, dust or towing count as hard use. Many manuals then ask for a shorter interval."
+    },
+    {
+      "key": "air-filter",
+      "name": "Engine air filter",
+      "category": "engine",
+      "intervalKm": 20000,
+      "intervalMonths": 24,
+      "safetyLevel": "diy-ok",
+      "appliesTo": ["car", "motorcycle"],
+      "notes": "Check it sooner if you often drive on dusty or unsealed roads."
+    },
+    {
+      "key": "cabin-filter",
+      "name": "Cabin air filter",
+      "category": "comfort",
+      "intervalKm": 15000,
+      "intervalMonths": 12,
+      "safetyLevel": "diy-ok",
+      "appliesTo": ["car"],
+      "notes": "A clogged filter makes the fan weaker and can leave a musty smell."
+    },
+    {
+      "key": "spark-plugs",
+      "name": "Spark plugs",
+      "category": "engine",
+      "intervalKm": 40000,
+      "intervalMonths": 48,
+      "safetyLevel": "professional-recommended",
+      "appliesTo": ["car", "motorcycle"],
+      "notes": "Long-life plugs can last much longer. Diesel engines have no spark plugs: mark this not applicable."
+    },
+    {
+      "key": "coolant",
+      "name": "Engine coolant",
+      "category": "cooling",
+      "intervalKm": 60000,
+      "intervalMonths": 48,
+      "safetyLevel": "professional-recommended",
+      "appliesTo": ["car", "motorcycle"],
+      "notes": "Never open the cap on a hot engine. Use the coolant type your manual names."
+    },
+    {
+      "key": "brake-fluid",
+      "name": "Brake fluid",
+      "category": "brakes",
+      "intervalMonths": 24,
+      "safetyLevel": "professional-recommended",
+      "appliesTo": ["car", "motorcycle"],
+      "notes": "Brake fluid absorbs moisture over time, whatever the distance. Brakes are safety-critical."
+    },
+    {
+      "key": "transmission-fluid",
+      "name": "Transmission fluid",
+      "category": "drivetrain",
+      "intervalKm": 60000,
+      "intervalMonths": 48,
+      "safetyLevel": "professional-recommended",
+      "appliesTo": ["car"],
+      "notes": "Some gearboxes are described as filled for life. Check what your manual says before skipping it."
+    },
+    {
+      "key": "tyre-rotation",
+      "name": "Tyre rotation",
+      "category": "tyres",
+      "intervalKm": 10000,
+      "safetyLevel": "diy-ok",
+      "appliesTo": ["car"],
+      "notes": "Helps tyres wear evenly. Skip it if your front and rear tyres are different sizes."
+    },
+    {
+      "key": "tyre-pressure",
+      "name": "Tyre pressure check",
+      "category": "tyres",
+      "intervalMonths": 1,
+      "safetyLevel": "diy-ok",
+      "appliesTo": ["car", "motorcycle"],
+      "notes": "Check when the tyres are cold. The right pressures are usually on a label by the driver's door or in the manual."
+    },
+    {
+      "key": "battery-check",
+      "name": "Battery check",
+      "category": "electrical",
+      "intervalMonths": 12,
+      "safetyLevel": "diy-ok",
+      "appliesTo": ["car", "motorcycle"],
+      "notes": "Look for corrosion on the terminals. Slow starting in the morning is an early warning sign."
+    },
+    {
+      "key": "wipers",
+      "name": "Wiper blades",
+      "category": "visibility",
+      "intervalMonths": 12,
+      "safetyLevel": "diy-ok",
+      "appliesTo": ["car"],
+      "notes": "Replace them sooner if they streak, skip or squeak."
+    },
+    {
+      "key": "timing-drive",
+      "name": "Timing belt or chain inspection",
+      "category": "engine",
+      "intervalKm": 100000,
+      "intervalMonths": 60,
+      "safetyLevel": "professional-recommended",
+      "appliesTo": ["car"],
+      "notes": "A failed timing belt can badly damage some engines. Your manual says whether yours has a belt or a chain."
+    },
+    {
+      "key": "ac-service",
+      "name": "Air-conditioning service",
+      "category": "comfort",
+      "intervalMonths": 24,
+      "safetyLevel": "professional-recommended",
+      "appliesTo": ["car"],
+      "notes": "Refrigerant handling needs proper equipment and, in many places, a certified technician."
+    },
+    {
+      "key": "drive-chain",
+      "name": "Drive chain clean and lube",
+      "category": "drivetrain",
+      "intervalKm": 1000,
+      "safetyLevel": "diy-ok",
+      "appliesTo": ["motorcycle"],
+      "notes": "Do it more often after riding in rain. Mark this not applicable for belt or shaft drive."
+    }
+  ]
+}
