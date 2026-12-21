@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Id, IsoDate, Kilometres } from './common';
+import { Id, IsoDate, Kilometres } from './common.ts';
 
 export const VehicleType = z.enum(['car', 'motorcycle']);
 export const DistanceUnit = z.enum(['km', 'mi']);

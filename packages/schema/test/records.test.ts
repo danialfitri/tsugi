@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { FluidEntry, Issue, OdometerReading, ServiceItem, ServiceRecord } from '../src';
+import { FluidEntry, Issue, OdometerReading, ServiceItem, ServiceRecord } from '../src/index.ts';
 import {
   fluidInput,
   issueInput,
   odometerInput,
   serviceItemInput,
   serviceRecordInput,
-} from './fixtures';
+} from './fixtures.ts';
 
 describe('ServiceItem', () => {
   it('fills defaults', () => {

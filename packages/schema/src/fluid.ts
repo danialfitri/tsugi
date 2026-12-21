@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Id, IsoDate, Kilometres, Notes } from './common';
+import { Id, IsoDate, Kilometres, Notes } from './common.ts';
 
 export const FluidType = z.enum([
   'engine-oil',

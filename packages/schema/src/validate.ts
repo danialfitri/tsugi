@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import { ExportEnvelope } from './export';
+import { ExportEnvelope } from './export.ts';
 
 export type ValidationResult<T> = { ok: true; value: T } | { ok: false; errors: string[] };
 

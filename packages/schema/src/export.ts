@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { IsoDateTime } from './common';
-import { FluidEntry } from './fluid';
-import { Issue, OdometerReading, ServiceItem, ServiceRecord } from './records';
-import { Vehicle, withoutPrivateDetails } from './vehicle';
+import { IsoDateTime } from './common.ts';
+import { FluidEntry } from './fluid.ts';
+import { Issue, OdometerReading, ServiceItem, ServiceRecord } from './records.ts';
+import { Vehicle, withoutPrivateDetails } from './vehicle.ts';
 
 export const CURRENT_SCHEMA_VERSION = 1;
 

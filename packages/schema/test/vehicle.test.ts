@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { Vehicle, withoutPrivateDetails } from '../src';
-import { vehicleInput } from './fixtures';
+import { Vehicle, withoutPrivateDetails } from '../src/index.ts';
+import { vehicleInput } from './fixtures.ts';
 
 describe('Vehicle', () => {
   it('accepts a minimal vehicle and fills defaults', () => {

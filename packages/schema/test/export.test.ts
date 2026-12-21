@@ -6,8 +6,8 @@ import {
   createExport,
   parseExport,
   validate,
-} from '../src';
-import { serviceItemInput, vehicleInput } from './fixtures';
+} from '../src/index.ts';
+import { serviceItemInput, vehicleInput } from './fixtures.ts';
 
 const now = new Date('2026-12-21T05:00:00.000Z');
 

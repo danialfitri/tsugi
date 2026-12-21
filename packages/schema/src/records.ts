@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Id, IsoDate, IsoDateTime, Kilometres, LocalFileRef, Notes } from './common';
+import { Id, IsoDate, IsoDateTime, Kilometres, LocalFileRef, Notes } from './common.ts';
 
 export const OdometerReading = z.object({
   id: Id,
