@@ -1,0 +1,155 @@
+import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+import { App } from './App.tsx';
+import { db } from './db/db.ts';
+import { seedCar } from './test/fixtures.ts';
+
+function dueRow(name: string): HTMLElement {
+  const heading = screen.getByRole('heading', { name, level: 3 });
+  const row = heading.closest('li');
+  if (!row) throw new Error(`No row for ${name}`);
+  return row;
+}
+
+describe('Garage', () => {
+  it('adds the first vehicle and opens its page', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole('button', { name: /add your first vehicle/i }));
+    await user.type(screen.getByLabelText('Make'), 'Example Motors');
+    await user.type(screen.getByLabelText('Model'), 'Hatch');
+    await user.type(screen.getByLabelText('Year'), '2020');
+    await user.type(screen.getByLabelText(/odometer now/i), '42000');
+    await user.click(screen.getByRole('button', { name: 'Add to garage' }));
+    expect(await screen.findByRole('heading', { name: "What's due next" })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Example Motors Hatch');
+    expect(screen.getByText('42,000 km')).toBeInTheDocument();
+  });
+
+  it('shows form errors instead of saving bad input', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole('button', { name: /add your first vehicle/i }));
+    await user.click(screen.getByRole('button', { name: 'Add to garage' }));
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(await db.vehicles.count()).toBe(0);
+  });
+
+  it('lists vehicles with a status summary', async () => {
+    await seedCar();
+    render(<App />);
+    expect(await screen.findByText('Example Motors Hatch')).toBeInTheDocument();
+    expect(await screen.findByText(/overdue/)).toBeInTheDocument();
+  });
+});
+
+describe('Vehicle page', () => {
+  it('logging a service turns an overdue item good', async () => {
+    const user = userEvent.setup();
+    await seedCar();
+    window.location.hash = '#/vehicle/car-1';
+    render(<App />);
+    await screen.findByRole('heading', { name: 'Engine oil and filter' });
+    expect(within(dueRow('Engine oil and filter')).getByText('Overdue')).toBeInTheDocument();
+    await user.click(
+      within(dueRow('Engine oil and filter')).getByRole('button', { name: 'Log done' }),
+    );
+    await user.click(screen.getByRole('button', { name: 'Save service' }));
+    await waitFor(() =>
+      expect(within(dueRow('Engine oil and filter')).getByText('Good')).toBeInTheDocument(),
+    );
+    expect(
+      screen.getByRole('heading', { name: 'Service history' }).parentElement,
+    ).toHaveTextContent('Engine oil and filter');
+  });
+
+  it('refuses an odometer reading that goes backwards', async () => {
+    const user = userEvent.setup();
+    await seedCar();
+    window.location.hash = '#/vehicle/car-1';
+    render(<App />);
+    await user.click(await screen.findByRole('button', { name: /update odometer/i }));
+    const field = screen.getByLabelText(/reading/i);
+    await user.clear(field);
+    await user.type(field, '1000');
+    await user.click(screen.getByRole('button', { name: 'Save reading' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(/lower than the last one/);
+  });
+
+  it('marks an item not applicable and restores it', async () => {
+    const user = userEvent.setup();
+    await seedCar();
+    window.location.hash = '#/vehicle/car-1';
+    render(<App />);
+    await screen.findByRole('heading', { name: 'Wiper blades' });
+    await user.click(
+      within(dueRow('Wiper blades')).getByRole('button', { name: 'Not for this vehicle' }),
+    );
+    expect(await screen.findByText('1 item marked not applicable')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Wiper blades' })).not.toBeInTheDocument();
+    await user.click(screen.getByText('1 item marked not applicable'));
+    await user.click(screen.getByRole('button', { name: 'Restore' }));
+    expect(await screen.findByRole('heading', { name: 'Wiper blades' })).toBeInTheDocument();
+  });
+
+  it('edits an interval to match the manual', async () => {
+    const user = userEvent.setup();
+    await seedCar();
+    window.location.hash = '#/vehicle/car-1';
+    render(<App />);
+    await screen.findByRole('heading', { name: 'Tyre rotation' });
+    await user.click(within(dueRow('Tyre rotation')).getByRole('button', { name: 'Interval' }));
+    const distance = screen.getByLabelText(/every \(km\)/i);
+    await user.clear(distance);
+    await user.type(distance, '8000');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(async () =>
+      expect((await db.serviceItems.get('car-1:tyre-rotation'))?.intervalKm).toBe(8000),
+    );
+  });
+
+  it('deletes a vehicle after confirmation', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    await seedCar();
+    window.location.hash = '#/vehicle/car-1';
+    render(<App />);
+    await user.click(await screen.findByRole('button', { name: 'Delete vehicle' }));
+    expect(await screen.findByText('Your garage is empty')).toBeInTheDocument();
+  });
+
+  it('says so when the vehicle does not exist', async () => {
+    window.location.hash = '#/vehicle/missing';
+    render(<App />);
+    expect(await screen.findByText(/not in your garage/)).toBeInTheDocument();
+  });
+});
+
+describe('Settings', () => {
+  it('saves the unit and currency', async () => {
+    const user = userEvent.setup();
+    window.location.hash = '#/settings';
+    render(<App />);
+    await user.click(await screen.findByRole('radio', { name: 'Miles' }));
+    await user.selectOptions(screen.getByLabelText('Currency'), 'MYR');
+    await waitFor(async () =>
+      expect(await db.settings.get('app')).toMatchObject({ distanceUnit: 'mi', currency: 'MYR' }),
+    );
+    expect(screen.getByRole('heading', { name: /safety/i })).toBeInTheDocument();
+  });
+
+  it('imports a valid export file after confirmation', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    window.location.hash = '#/settings';
+    render(<App />);
+    const file = new File(
+      [JSON.stringify({ schemaVersion: 1, exportedAt: '2026-12-21T05:00:00Z', data: {} })],
+      'export.json',
+      { type: 'application/json' },
+    );
+    await user.upload(await screen.findByLabelText('Export file to import'), file);
+    expect(await screen.findByRole('status')).toHaveTextContent('Imported 0 vehicles.');
+  });
+});
