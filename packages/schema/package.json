@@ -1,0 +1,14 @@
+{
+  "name": "@tsugi/schema",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Tsugi data shapes and validation (Zod).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}
