@@ -2,7 +2,30 @@
   "name": "@tsugi/web",
   "version": "0.0.0",
   "private": true,
-  "description": "Tsugi web app (placeholder; built in a later milestone).",
+  "description": "Tsugi web app: an installable, offline-first PWA.",
   "license": "Apache-2.0",
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tsugi/knowledge": "^0.0.0",
+    "@tsugi/scheduler": "^0.0.0",
+    "@tsugi/schema": "^0.0.0",
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
+    "i18next": "^27.2.16",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.4"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4",
+    "vite-plugin-pwa": "^2.0.0"
+  }
 }

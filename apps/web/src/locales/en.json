@@ -1,0 +1,124 @@
+{
+  "app": {
+    "name": "Tsugi",
+    "tagline": "What's due next",
+    "navigation": "Main"
+  },
+  "common": {
+    "close": "Close",
+    "save": "Save"
+  },
+  "units": {
+    "km": "Kilometres",
+    "mi": "Miles"
+  },
+  "status": {
+    "ok": "Good",
+    "dueSoon": "Due soon",
+    "overdue": "Overdue"
+  },
+  "garage": {
+    "title": "Garage",
+    "add": "Add",
+    "addFirst": "Add your first vehicle",
+    "emptyTitle": "Your garage is empty",
+    "emptyBody": "Add a car or motorcycle and Tsugi will show what maintenance is due next. Everything stays on this device.",
+    "overdue_one": "{{count}} overdue",
+    "overdue_other": "{{count}} overdue",
+    "dueSoon_one": "{{count}} due soon",
+    "dueSoon_other": "{{count}} due soon",
+    "allGood": "All good"
+  },
+  "vehicle": {
+    "addTitle": "Add vehicle",
+    "editTitle": "Edit vehicle",
+    "addButton": "Add to garage",
+    "type": "Type",
+    "car": "Car",
+    "motorcycle": "Motorcycle",
+    "make": "Make",
+    "model": "Model",
+    "year": "Year",
+    "engine": "Engine",
+    "fuel": "Fuel",
+    "unit": "Odometer unit",
+    "startOdometer": "Odometer now ({{unit}})",
+    "startDate": "Reading date",
+    "startHint": "Tsugi counts from this reading for anything you have not logged yet.",
+    "privateTitle": "Private details (optional)",
+    "privateHint": "Plate and VIN stay on this device and are left out of exports unless you choose otherwise.",
+    "plate": "Number plate",
+    "vin": "VIN",
+    "edit": "Edit vehicle",
+    "delete": "Delete vehicle",
+    "deleteConfirm": "Delete {{name}} and all its records from this device? This cannot be undone.",
+    "odometer": "Odometer",
+    "logService": "Log service",
+    "updateOdometer": "Update odometer",
+    "notFound": "This vehicle is not in your garage."
+  },
+  "due": {
+    "title": "What's due next",
+    "genericNote": "Starting intervals are generic. Check your owner's manual and adjust them to match.",
+    "ringLabel": "{{percent}}% of the interval used",
+    "professional": "A professional is recommended for this one.",
+    "logThis": "Log done",
+    "editInterval": "Interval",
+    "notApplicable": "Not for this vehicle",
+    "hiddenTitle_one": "{{count}} item marked not applicable",
+    "hiddenTitle_other": "{{count}} items marked not applicable",
+    "restore": "Restore"
+  },
+  "service": {
+    "title": "Log service",
+    "item": "Service",
+    "date": "Date",
+    "odometer": "Odometer ({{unit}})",
+    "cost": "Cost ({{currency}}, optional)",
+    "performedBy": "Done by (optional)",
+    "performedByPlaceholder": "Me, or a workshop",
+    "notes": "Notes (optional)",
+    "save": "Save service"
+  },
+  "odometer": {
+    "title": "Update odometer",
+    "reading": "Reading ({{unit}})",
+    "date": "Date",
+    "save": "Save reading",
+    "backwards": "That reading is lower than the last one recorded. Odometers only go up: check the number."
+  },
+  "interval": {
+    "title": "Interval: {{name}}",
+    "hint": "Set how often this is due. Leave one box empty to use only the other. Whichever comes first applies.",
+    "distance": "Every ({{unit}})",
+    "months": "Every (months)"
+  },
+  "history": {
+    "title": "Service history",
+    "empty": "Nothing logged yet. Use “Log service” after any maintenance.",
+    "unknownItem": "Removed item"
+  },
+  "settings": {
+    "title": "Settings",
+    "preferences": "Preferences",
+    "units": "Default distance unit",
+    "unitsHint": "Used for new vehicles. Each vehicle keeps its own odometer unit.",
+    "currency": "Currency",
+    "dataTitle": "Your data",
+    "dataHint": "Export saves everything to a file you keep. Import replaces what is on this device with a file you exported before.",
+    "includePrivate": "Include plate and VIN in the export",
+    "export": "Export data",
+    "import": "Import data",
+    "importFile": "Export file to import",
+    "importConfirm": "Importing replaces all vehicles and records on this device with the file's contents. Continue?",
+    "importDone_one": "Imported {{count}} vehicle.",
+    "importDone_other": "Imported {{count}} vehicles.",
+    "safetyTitle": "Safety",
+    "safety1": "Tsugi is a reminder tool, not a mechanic. Its starting intervals are generic and may not suit your vehicle.",
+    "safety2": "Always follow your owner's manual. Brakes, steering, tyres and anything involving fuel, high voltage or lifting a vehicle are best left to a qualified professional.",
+    "safety3": "If something feels, sounds or smells wrong, stop driving and get it checked.",
+    "aboutTitle": "About",
+    "about1": "No account. No tracking. Your data never leaves this device unless you export it.",
+    "about2": "Tsugi is free and open source (Apache-2.0). Generic schedule data: CC BY 4.0."
+  }
+}
