@@ -10,3 +10,6 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
+dev-dist/
+test-results/
+playwright-report/
