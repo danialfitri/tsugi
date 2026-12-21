@@ -7,10 +7,23 @@ const CENTRE = SIZE / 2;
 const RADIUS = (SIZE - STROKE) / 2;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
-function RingText({ percent }: { percent: number }) {
+function RingText({ percent, status }: { percent: number; status: DueStatus }) {
+  if (status === 'overdue') {
+    return (
+      <text
+        x="50%"
+        y="50%"
+        dominantBaseline="central"
+        textAnchor="middle"
+        className="due-ring-text is-alert"
+      >
+        !
+      </text>
+    );
+  }
   return (
     <text x="50%" y="50%" dominantBaseline="central" textAnchor="middle" className="due-ring-text">
-      {percent > 999 ? '999+' : percent}
+      {Math.min(percent, 100)}
       <tspan className="due-ring-unit">%</tspan>
     </text>
   );
@@ -39,7 +52,7 @@ export function DueRing({ progress, status }: { progress: number; status: DueSta
         strokeDashoffset={CIRCUMFERENCE * (1 - clamped)}
         transform={`rotate(-90 ${CENTRE} ${CENTRE})`}
       />
-      <RingText percent={percent} />
+      <RingText percent={percent} status={status} />
     </svg>
   );
 }

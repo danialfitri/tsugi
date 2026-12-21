@@ -25,21 +25,21 @@ function DueRow({ entry, item, onLog, onEditInterval }: DueRowProps) {
         {item.safetyLevel === 'professional-recommended' && (
           <p className="due-row-note">{t('due.professional')}</p>
         )}
-        <div className="due-row-actions">
-          <button type="button" className="button small" onClick={() => onLog(item.id)}>
-            {t('due.logThis')}
-          </button>
-          <button type="button" className="button small ghost" onClick={() => onEditInterval(item)}>
-            {t('due.editInterval')}
-          </button>
-          <button
-            type="button"
-            className="button small ghost"
-            onClick={() => void setItemApplicable(item.id, false)}
-          >
-            {t('due.notApplicable')}
-          </button>
-        </div>
+      </div>
+      <div className="due-row-actions">
+        <button type="button" className="button small" onClick={() => onLog(item.id)}>
+          {t('due.logThis')}
+        </button>
+        <button type="button" className="button small ghost" onClick={() => onEditInterval(item)}>
+          {t('due.editInterval')}
+        </button>
+        <button
+          type="button"
+          className="button small ghost"
+          onClick={() => void setItemApplicable(item.id, false)}
+        >
+          {t('due.notApplicable')}
+        </button>
       </div>
     </li>
   );

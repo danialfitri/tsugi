@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+﻿import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { App } from './App.tsx';
@@ -83,9 +83,7 @@ describe('Vehicle page', () => {
     window.location.hash = '#/vehicle/car-1';
     render(<App />);
     await screen.findByRole('heading', { name: 'Wiper blades' });
-    await user.click(
-      within(dueRow('Wiper blades')).getByRole('button', { name: 'Not for this vehicle' }),
-    );
+    await user.click(within(dueRow('Wiper blades')).getByRole('button', { name: 'Not needed' }));
     expect(await screen.findByText('1 item marked not applicable')).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Wiper blades' })).not.toBeInTheDocument();
     await user.click(screen.getByText('1 item marked not applicable'));
