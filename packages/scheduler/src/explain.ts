@@ -1,5 +1,5 @@
-import { formatDisplayDate } from './dates';
-import { kmToMiles } from './units';
+import { formatDisplayDate } from './dates.ts';
+import { kmToMiles } from './units.ts';
 
 export type DisplayDistanceUnit = 'km' | 'mi';
 

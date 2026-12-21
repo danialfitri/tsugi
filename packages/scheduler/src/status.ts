@@ -1,7 +1,12 @@
-import { daysBetween } from './dates';
-import { type DisplayDistanceUnit, explain } from './explain';
-import { type NextDue, type SchedulableItem, type ServicePoint, computeNextDue } from './nextDue';
-import { type DueSoonThresholds, dueSoonWindow, resolveThresholds } from './thresholds';
+import { daysBetween } from './dates.ts';
+import { type DisplayDistanceUnit, explain } from './explain.ts';
+import {
+  type NextDue,
+  type SchedulableItem,
+  type ServicePoint,
+  computeNextDue,
+} from './nextDue.ts';
+import { type DueSoonThresholds, dueSoonWindow, resolveThresholds } from './thresholds.ts';
 
 export type DueStatus = 'ok' | 'dueSoon' | 'overdue';
 
@@ -29,6 +34,8 @@ export interface StatusResult extends NextDue {
   status: DueStatus;
   remainingKm?: number;
   remainingDays?: number;
+  /** Share of the interval used up, by whichever limit is closer: 0 = just done, 1 = due. */
+  progress: number;
   explanation: string;
 }
 
@@ -45,25 +52,42 @@ function worst(a: DueStatus, b: DueStatus): DueStatus {
 
 interface Measured {
   status: DueStatus;
+  progress: number;
   remainingKm?: number;
   remainingDays?: number;
 }
 
+interface Dimension {
+  remaining: number;
+  interval: number;
+  max: number;
+}
+
+function used({ remaining, interval }: Dimension): number {
+  return interval > 0 ? 1 - remaining / interval : 1;
+}
+
+function apply(measured: Measured, dim: Dimension, fraction: number, round: boolean): void {
+  const raw = dueSoonWindow(dim.interval, fraction, dim.max);
+  const window = round ? Math.round(raw) : raw;
+  measured.status = worst(measured.status, classify(dim.remaining, window));
+  measured.progress = Math.max(measured.progress, used(dim));
+}
+
 function measure(input: StatusInput, from: ServicePoint, due: NextDue): Measured {
   const limits = resolveThresholds(input.thresholds);
-  const measured: Measured = { status: 'ok' };
+  const measured: Measured = { status: 'ok', progress: 0 };
   if (due.dueAtKm !== undefined) {
-    const remainingKm = due.dueAtKm - input.currentOdometerKm;
-    const window = dueSoonWindow(due.dueAtKm - from.odometerKm, limits.fraction, limits.maxKm);
-    measured.remainingKm = remainingKm;
-    measured.status = worst(measured.status, classify(remainingKm, window));
+    const remaining = due.dueAtKm - input.currentOdometerKm;
+    const interval = due.dueAtKm - from.odometerKm;
+    measured.remainingKm = remaining;
+    apply(measured, { remaining, interval, max: limits.maxKm }, limits.fraction, false);
   }
   if (due.dueAtDate !== undefined) {
-    const remainingDays = daysBetween(input.today, due.dueAtDate);
-    const intervalDays = daysBetween(from.date, due.dueAtDate);
-    const window = Math.round(dueSoonWindow(intervalDays, limits.fraction, limits.maxDays));
-    measured.remainingDays = remainingDays;
-    measured.status = worst(measured.status, classify(remainingDays, window));
+    const remaining = daysBetween(input.today, due.dueAtDate);
+    const interval = daysBetween(from.date, due.dueAtDate);
+    measured.remainingDays = remaining;
+    apply(measured, { remaining, interval, max: limits.maxDays }, limits.fraction, true);
   }
   return measured;
 }

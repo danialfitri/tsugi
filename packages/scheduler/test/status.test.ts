@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { OdometerWentBackwardsError, type StatusInput, computeStatus } from '../src';
+import { OdometerWentBackwardsError, type StatusInput, computeStatus } from '../src/index.ts';
 
 // Oil service every 10,000 km or 6 months. Last done 1 Jun 2026 at 48,500 km,
 // so next due at 58,500 km or on 1 Dec 2026. The time window is 183 days, so
@@ -26,8 +26,20 @@ describe('computeStatus: ok and due soon', () => {
       dueAtDate: '2026-12-01',
       remainingKm: 8_500,
       remainingDays: 153,
+      progress: expect.closeTo(1 - 153 / 183, 6),
       explanation: 'Due in 8,500 km or by 1 Dec 2026, whichever comes first',
     });
+  });
+
+  it('reports progress by whichever limit is closer', () => {
+    expect(statusAt({ currentOdometerKm: 56_000 }).progress).toBeCloseTo(0.75);
+    expect(statusAt({ currentOdometerKm: 58_500 }).progress).toBe(1);
+    expect(statusAt({ currentOdometerKm: 59_500 }).progress).toBeCloseTo(1.1);
+  });
+
+  it('treats a zero interval as fully used', () => {
+    const result = statusAt({ item: { intervalKm: 0 } });
+    expect(result.progress).toBe(1);
   });
 
   it.each([

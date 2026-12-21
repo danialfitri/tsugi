@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_THRESHOLDS, computeNextDue, dueSoonWindow, resolveThresholds } from '../src';
+import {
+  DEFAULT_THRESHOLDS,
+  computeNextDue,
+  dueSoonWindow,
+  resolveThresholds,
+} from '../src/index.ts';
 
 const from = { date: '2026-06-01', odometerKm: 48_500 };
 

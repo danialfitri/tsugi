@@ -1,6 +1,6 @@
 import type { ServiceItem, ServiceRecord } from '@tsugi/schema';
-import type { ServicePoint } from './nextDue';
-import { type StatusInput, type StatusResult, computeStatus } from './status';
+import type { ServicePoint } from './nextDue.ts';
+import { type StatusInput, type StatusResult, computeStatus } from './status.ts';
 
 export interface ScheduleInput extends Omit<StatusInput, 'item' | 'lastService'> {
   items: Pick<ServiceItem, 'id' | 'intervalKm' | 'intervalMonths' | 'applicable'>[];

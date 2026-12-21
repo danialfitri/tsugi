@@ -1,5 +1,5 @@
 import type { ServiceItem } from '@tsugi/schema';
-import { addMonths } from './dates';
+import { addMonths } from './dates.ts';
 
 /** A moment in the vehicle's life: a service, or the baseline where tracking started. */
 export interface ServicePoint {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeSchedule, latestService } from '../src';
+import { computeSchedule, latestService } from '../src/index.ts';
 
 const records = [
   { itemId: 'oil', date: '2026-01-20', odometerKm: 42_100 },

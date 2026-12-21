@@ -7,7 +7,7 @@ import {
   formatDisplayDate,
   kmToMiles,
   milesToKm,
-} from '../src';
+} from '../src/index.ts';
 
 describe('addMonths', () => {
   it.each([
