@@ -119,13 +119,15 @@ test('a photo is downscaled and stored with no EXIF, GPS or XMP data', async ({ 
   }
 
   await upload(page, 'holiday-IMG_0042.jpg', original);
+  // The original file name can be personal, so only a generic dated name is kept.
   await expect(
-    page.getByRole('dialog').getByRole('img', { name: 'holiday-IMG_0042.jpg' }),
+    page.getByRole('dialog').getByRole('img', { name: /^photo-\d{4}-\d{2}-\d{2}\.jpg$/ }),
   ).toBeVisible();
 
   const [photo, ...others] = await storedPhotos(page);
   expect(others).toHaveLength(0);
   if (!photo) throw new Error('No photo stored');
+  expect(JSON.stringify(photo)).not.toContain('holiday');
   const stored = new Uint8Array(Buffer.from(photo.data, 'base64'));
   const info = inspectJpeg(stored);
   expect(photo.mimeType).toBe('image/jpeg');
@@ -152,7 +154,7 @@ test('a rotated photo is stored upright, with the rotation baked in and the tag 
   expect(await browserSize(page, rotated)).toEqual({ width: 2000, height: 3000 });
 
   await upload(page, 'portrait.jpg', rotated);
-  await expect(page.getByRole('dialog').getByRole('img', { name: 'portrait.jpg' })).toBeVisible();
+  await expect(page.getByRole('dialog').getByRole('img', { name: /^photo-/ })).toBeVisible();
 
   const [photo] = await storedPhotos(page);
   if (!photo) throw new Error('No photo stored');

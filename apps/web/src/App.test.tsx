@@ -198,3 +198,23 @@ describe('Settings', () => {
     expect(await db.vehicles.count()).toBe(1);
   });
 });
+
+describe('Focus and titles', () => {
+  it('keeps Tab inside an open sheet and names the tab after the screen', async () => {
+    const user = userEvent.setup();
+    await seedCar();
+    const id = (await db.vehicles.toArray())[0]?.id ?? '';
+    window.location.hash = `#/vehicle/${id}`;
+    render(<App />);
+    await screen.findByRole('heading', { name: "What's due next" });
+    await waitFor(() => expect(document.title).toMatch(/· Tsugi$/));
+    await user.click(screen.getByRole('button', { name: /update odometer/i }));
+    const dialog = await screen.findByRole('dialog');
+    for (let i = 0; i < 8; i++) {
+      await user.tab();
+      expect(dialog).toContainElement(document.activeElement as HTMLElement);
+    }
+    await user.tab({ shift: true });
+    expect(dialog).toContainElement(document.activeElement as HTMLElement);
+  });
+});

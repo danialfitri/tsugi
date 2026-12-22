@@ -1,6 +1,7 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ErrorBoundary } from './ui/ErrorBoundary.tsx';
+import { focusHeading, focusIsIdle, titleFromHeading } from './ui/focus.ts';
 import { GarageScreen } from './features/garage/GarageScreen.tsx';
 import { VehicleScreen } from './features/vehicle/VehicleScreen.tsx';
 import { type Route, href, useRoute } from './lib/route.ts';
@@ -140,8 +141,32 @@ function Loading() {
   );
 }
 
+/**
+ * After a screen change, names the tab after the new screen and moves focus to its heading, so
+ * screen-reader users hear where they are. Screens load lazily, so this waits briefly for one.
+ */
+function useScreenChange(routeKey: string) {
+  const first = useRef(true);
+  useEffect(() => {
+    const moveFocus = !first.current;
+    first.current = false;
+    let tries = 0;
+    const timer = setInterval(() => {
+      const ready =
+        document.querySelector('main h1') && !document.querySelector('[aria-busy="true"]');
+      if (ready || ++tries > 40) {
+        clearInterval(timer);
+        titleFromHeading();
+        if (moveFocus && focusIsIdle()) focusHeading();
+      }
+    }, 50);
+    return () => clearInterval(timer);
+  }, [routeKey]);
+}
+
 export function App() {
   const route = useRoute();
+  useScreenChange(JSON.stringify(route));
   return (
     <div className="app">
       <ErrorBoundary resetKey={JSON.stringify(route)}>
