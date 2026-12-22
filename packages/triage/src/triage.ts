@@ -16,7 +16,7 @@ import {
   type TriageLevel,
   VOCABULARY,
 } from './rules.ts';
-import { type Clause, NEGATORS, toClauses } from './text.ts';
+import { type Clause, negatedAt, saysNormalNear, toClauses } from './text.ts';
 
 export interface TriageInput {
   text: string;
@@ -81,13 +81,13 @@ function patternMatches(clause: Clause, pattern: string[]): boolean {
   const starts = pattern.map((term) => findTerm(clause.words, term));
   if (starts.some((s) => s < 0)) return false;
   const first = Math.min(...starts);
-  return !clause.words.slice(0, first).some((w) => NEGATORS.has(w));
+  const last = Math.max(...starts);
+  return !negatedAt(clause.words, first) && !saysNormalNear(clause.words, first, last);
 }
 
 function ruleMatches(rule: Rule, clauses: Clause[]): boolean {
   return clauses.some(
     (clause) =>
-      !clause.normal &&
       !(rule.unless ?? []).some((w) => clause.words.includes(w)) &&
       rule.patterns.some((pattern) => patternMatches(clause, pattern)),
   );
@@ -95,14 +95,13 @@ function ruleMatches(rule: Rule, clauses: Clause[]): boolean {
 
 /** A safety word that is not negated within the three words before it. */
 function mentionsSafetyWord(clauses: Clause[]): boolean {
-  return clauses.some(
-    (clause) =>
-      !clause.normal &&
-      clause.words.some(
-        (word, i) =>
-          SAFETY_WORDS.has(word) &&
-          !clause.words.slice(Math.max(0, i - 3), i).some((w) => NEGATORS.has(w)),
-      ),
+  return clauses.some((clause) =>
+    clause.words.some(
+      (word, i) =>
+        SAFETY_WORDS.has(word) &&
+        !negatedAt(clause.words, i) &&
+        !saysNormalNear(clause.words, i, i),
+    ),
   );
 }
 

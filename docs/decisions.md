@@ -247,3 +247,24 @@ fails to install, because `typescript-eslint` 8 accepts TypeScript up to 6. Depe
 skips TypeScript major versions. We will upgrade TypeScript together with a `typescript-eslint`
 release that supports 7. The open pull request is left for the owner to close. Dependabot
 should open a smaller group without TypeScript on its next run.
+
+## 2026-12-22: Review found text rules dropping stop-level phrases
+
+An independent code review found two text-matching shortcuts that hid danger words:
+
+- A clause containing "fine", "ok", "normal" or "good" **anywhere** was ignored completely. As a
+  result, "smoke from the bonnet and I am not ok" and "radio is fine and the brakes failed" were
+  rated "soon".
+- A negator **anywhere** before a term cancelled it. As a result, "there is no warning light and
+  the brakes are spongy" was rated "soon".
+
+Six scenarios went into `eval/scenarios.json` first. Their first run: **4 dangerous under-triaged
+and 1 over-triaged out of 6.** The fix: a negator only applies within three words before a
+term, and a "normal" word only cancels a match when it is near the matched words and not
+itself negated ("the steering is not normal" still counts). After the fix, all four dangerous
+cases are rated "stop".
+
+One expectation was changed: I had expected "My brakes are good, no problems" to be rated
+"monitor". It matches no rule, so the existing safe default ("unclear text is at least soon")
+applies. I raised the expectation to "soon", the safer level, to match that design. Expectations are
+never lowered. The red-flag check still decides first in the app, either way.

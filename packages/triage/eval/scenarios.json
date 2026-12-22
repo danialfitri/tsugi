@@ -374,6 +374,42 @@
         "power-loss": "no"
       },
       "note": "still not reassured"
+    },
+    {
+      "id": "review-no-light-spongy-brakes",
+      "input": "There is no warning light and the brakes are spongy",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "review-steering-not-normal",
+      "input": "The brakes feel weak and the steering is not normal",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "review-smoke-not-ok",
+      "input": "Smoke from the bonnet and I am not ok",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "review-not-sure-brakes-soft",
+      "input": "Not sure why but the brake pedal feels soft",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "review-radio-fine-brakes-fail",
+      "input": "Radio is fine and the brakes failed on the hill",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "review-brakes-good-control",
+      "input": "My brakes are good, no problems",
+      "expected": "soon",
+      "dangerous": false
     }
   ]
 }

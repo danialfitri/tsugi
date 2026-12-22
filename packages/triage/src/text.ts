@@ -142,6 +142,25 @@ export const NEGATORS = new Set(['no', 'not', 'never', 'without', 'cannot', 'non
 /** Words that say a part is behaving normally, as in "brakes are fine". */
 const NORMAL = new Set(['fine', 'ok', 'okay', 'normal', 'good']);
 
+/** How many words before a term a negator still applies to it ("no" in "no warning light"). */
+export const NEGATION_WINDOW = 3;
+
+/** A negator within the few words before position `i`. */
+export function negatedAt(words: string[], i: number): boolean {
+  return words.slice(Math.max(0, i - NEGATION_WINDOW), i).some((w) => NEGATORS.has(w));
+}
+
+/**
+ * Whether the words around a mention say that part is fine: "brakes are fine", but not
+ * "the radio is fine and the brakes failed" or "the steering is not normal".
+ */
+export function saysNormalNear(words: string[], from: number, to: number): boolean {
+  for (let i = Math.max(0, from - 2); i <= Math.min(words.length - 1, to + 4); i++) {
+    if (NORMAL.has(words[i] ?? '') && !negatedAt(words, i)) return true;
+  }
+  return false;
+}
+
 const at = (row: number[], i: number) => row[i] as number;
 
 function editDistance(a: string, b: string): number {
@@ -176,7 +195,7 @@ export function correctWord(word: string, vocabulary: ReadonlySet<string>): stri
 
 export interface Clause {
   words: string[];
-  /** The whole clause says something is normal, so nothing in it counts as a symptom. */
+  /** Some part of the clause says something is normal. Matches only ignore it when nearby. */
   normal: boolean;
 }
 
