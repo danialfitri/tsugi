@@ -8,7 +8,8 @@ import { formatDate, formatDistance, todayIso } from '../../lib/format.ts';
 import { href } from '../../lib/route.ts';
 import { Icon } from '../../ui/Icon.tsx';
 import { VehiclePage } from '../../ui/VehiclePage.tsx';
-import { issueText, saveRedFlags } from './IssueTriage.tsx';
+import { codeLevel, issueText, saveRedFlags } from './IssueTriage.tsx';
+import { Notice } from '../../ui/fields.tsx';
 import { RedFlagCheck } from './RedFlagCheck.tsx';
 
 function useBrief(data: VehicleData, issue: Issue, showPrivate: boolean): MechanicBrief {
@@ -18,7 +19,11 @@ function useBrief(data: VehicleData, issue: Issue, showPrivate: boolean): Mechan
     vehicle: data.vehicle,
     currentKm: scheduleFor(data).currentKm,
     issue,
-    triage: triage({ text: issueText(issue, condition), redFlags: issue.redFlags }),
+    triage: triage({
+      text: issueText(issue, condition),
+      redFlags: issue.redFlags,
+      codeLevel: codeLevel(issue.dtcCodes),
+    }),
     items: data.items,
     records: data.records,
     registerEntries: data.registerEntries,
@@ -140,16 +145,25 @@ function BriefTools({
   );
 }
 
+/** Until the safety check is answered, the brief (and its urgency line) stays hidden. */
 function BriefView({ data, issue }: { data: VehicleData; issue: Issue }) {
+  const { t } = useTranslation();
+  if (!issue.redFlags) {
+    return (
+      <>
+        <RedFlagCheck value={undefined} onChange={(a) => void saveRedFlags(issue, a)} />
+        <Notice tone="info">{t('redFlags.required')}</Notice>
+      </>
+    );
+  }
+  return <AnsweredBrief data={data} issue={issue} />;
+}
+
+function AnsweredBrief({ data, issue }: { data: VehicleData; issue: Issue }) {
   const [showPrivate, setShowPrivate] = useState(false);
   const brief = useBrief(data, issue, showPrivate);
   return (
     <>
-      {!issue.redFlags && (
-        <div className="no-print">
-          <RedFlagCheck value={undefined} onChange={(a) => void saveRedFlags(issue, a)} />
-        </div>
-      )}
       <BriefTools brief={brief} showPrivate={showPrivate} setShowPrivate={setShowPrivate} />
       <BriefPage brief={brief} />
     </>

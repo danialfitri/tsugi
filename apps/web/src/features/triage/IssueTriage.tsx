@@ -1,5 +1,6 @@
 import { lookupCode } from '@tsugi/dtc';
 import type { Issue, RedFlagAnswer } from '@tsugi/schema';
+import type { TriageLevel } from '@tsugi/triage';
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { saveIssue } from '../../db/records.ts';
@@ -10,6 +11,18 @@ import { useTriageView } from './useTriageView.tsx';
 /** The words triage reads for an issue: title, symptoms and when it happens. */
 export function issueText(issue: Issue, condition: (key: string) => string): string {
   return [issue.title, issue.symptoms, ...issue.conditions.map(condition)].join('. ');
+}
+
+const CODE_RANK = { monitor: 1, soon: 2, stop: 3 } as const;
+
+/** The most serious level among an issue's known fault codes, so triage can be raised by it. */
+export function codeLevel(codes: string[]): TriageLevel | undefined {
+  let level: TriageLevel | undefined;
+  for (const code of codes) {
+    const s = lookupCode(code)?.entry?.seriousness;
+    if (s && (!level || CODE_RANK[s] > CODE_RANK[level])) level = s;
+  }
+  return level;
 }
 
 /** Saves the safety-check answer on the issue. No answer removes it. */
@@ -28,11 +41,12 @@ export function IssueTriage({ issue }: { issue: Issue }) {
   const text = issueText(issue, (c) => t(`issues.conditionLabels.${c}`));
   const serious = issue.dtcCodes.filter((c) => lookupCode(c)?.entry?.seriousness === 'stop');
   const [editing, setEditing] = useState(false);
-  const { before, after } = useTriageView(text, issue.redFlags, () => {
+  const onWorse = () => {
     void saveRedFlags(issue, undefined);
     setEditing(true);
     setTimeout(focusRedFlagCheck);
-  });
+  };
+  const { before, after } = useTriageView(text, issue.redFlags, onWorse, codeLevel(issue.dtcCodes));
   const onAnswer = (answer: RedFlagAnswer | undefined) => {
     void saveRedFlags(issue, answer);
     // Ticking a danger sign keeps the list open so more can be ticked.

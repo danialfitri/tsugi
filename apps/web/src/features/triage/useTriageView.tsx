@@ -1,5 +1,5 @@
 import type { RedFlagAnswer } from '@tsugi/schema';
-import { type Answer, type TriageResult, triage } from '@tsugi/triage';
+import { type Answer, type TriageLevel, type TriageResult, triage } from '@tsugi/triage';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Notice } from '../../ui/fields.tsx';
@@ -14,10 +14,11 @@ export function useTriageView(
   text: string,
   redFlags: RedFlagAnswer | undefined,
   onWorse: () => void,
+  codeLevel?: TriageLevel,
 ): { result: TriageResult | null; before: ReactNode; after: ReactNode } {
   const { t } = useTranslation();
   const [answers, setAnswers] = useState<Record<string, Answer>>({});
-  const result = redFlags ? triage({ text, answers, redFlags }) : null;
+  const result = redFlags ? triage({ text, answers, redFlags, codeLevel }) : null;
   const view = result ? (
     <TriageResultView
       result={result}

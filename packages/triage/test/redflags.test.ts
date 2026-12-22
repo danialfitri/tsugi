@@ -108,3 +108,16 @@ describe('red-flag check', () => {
       expect(headline).not.toMatch(/safe to drive\b(?! is)/i);
   });
 });
+
+describe('fault code level', () => {
+  it('raises the level but never lowers it', () => {
+    const none = { kind: 'none' } as const;
+    expect(triage({ text: 'wipers streak', redFlags: none, codeLevel: 'stop' }).level).toBe('stop');
+    expect(triage({ text: 'brakes failed', redFlags: none, codeLevel: 'monitor' }).level).toBe(
+      'stop',
+    );
+    expect(
+      triage({ text: 'wipers streak', redFlags: { kind: 'unsure' }, codeLevel: 'monitor' }).level,
+    ).toBe('soon');
+  });
+});

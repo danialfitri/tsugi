@@ -171,10 +171,22 @@ describe('Issue triage and mechanic brief', () => {
     const user = userEvent.setup();
     await seedIssue({ redFlags: undefined });
     open('#/vehicle/car-1/issue/i1/brief');
-    const brief = await screen.findByRole('article', { name: 'Mechanic brief' });
-    expect(brief).toHaveTextContent('The danger-sign check was not answered.');
+    expect(await screen.findByText(/Answer the safety check first:/)).toBeInTheDocument();
+    expect(screen.queryByRole('article', { name: 'Mechanic brief' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Copy as text' })).not.toBeInTheDocument();
     await user.click(screen.getByLabelText('Not sure'));
-    await waitFor(() => expect(brief).toHaveTextContent(/not sure whether any danger sign/));
+    const brief = await screen.findByRole('article', { name: 'Mechanic brief' });
+    expect(brief).toHaveTextContent(/not sure whether any danger sign/);
+  });
+
+  it('a stop-level fault code raises the result even when the text sounds minor', async () => {
+    await seedIssue({ title: 'Wipers', symptoms: 'Wipers streak a little', dtcCodes: ['P0217'] });
+    open('#/vehicle/car-1/issue/i1');
+    expect(await screen.findByText('Stop now')).toBeInTheDocument();
+    open('#/vehicle/car-1/issue/i1/brief');
+    expect(await screen.findByRole('article', { name: 'Mechanic brief' })).toHaveTextContent(
+      /Stop driving as soon as it is safe/,
+    );
   });
 
   it('copies the brief as text and prints', async () => {

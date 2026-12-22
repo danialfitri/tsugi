@@ -23,6 +23,8 @@ export interface TriageInput {
   answers?: Partial<Record<string, Answer>>;
   /** The red-flag check. Any flag means stop now; text can only raise the level, never lower it. */
   redFlags?: RedFlagAnswer | undefined;
+  /** The most serious level of any fault code on the issue. Like text, it can only raise the level. */
+  codeLevel?: TriageLevel | undefined;
 }
 
 export interface MatchedRule {
@@ -194,7 +196,7 @@ function followUpsFor(
 export function triage(input: TriageInput): TriageResult {
   const text = textTriage(input);
   const status = redFlagStatus(input.redFlags);
-  const level = higher(redFlagFloor(status), text.level);
+  const level = higher(higher(redFlagFloor(status), text.level), input.codeLevel ?? 'monitor');
   const uncertain = text.uncertain || status === 'unsure' || status === 'unanswered';
   const flagged = flaggedIds(input.redFlags);
   return {
