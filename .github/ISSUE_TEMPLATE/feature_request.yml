@@ -1,0 +1,25 @@
+name: Idea or feature request
+description: Suggest something that would make Tsugi more useful.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the situation, not only the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+    validations:
+      required: true
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Tsugi's principles
+      description: Tsugi stays local-first and private.
+      options:
+        - label: This works offline and needs no account, server or tracking.
+          required: true

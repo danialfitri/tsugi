@@ -1,0 +1,48 @@
+name: New knowledge entry
+description: Propose an explainer, fluid or part entry, fault code, or service interval.
+labels: [knowledge]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Knowledge data is published under CC BY 4.0 and must be **written in your own words**.
+        Do not copy text from manuals, websites, books or code lists. See the CONTRIBUTING
+        guides in `docs/contributing/`. Tsugi never names real car brands in its data.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of entry?
+      options:
+        - Explainer (warning light, fluid or part)
+        - Fluid or part category
+        - Generic fault code (DTC)
+        - Generic service interval
+    validations:
+      required: true
+  - type: textarea
+    id: entry
+    attributes:
+      label: The entry
+      description: Title, short summary, why it matters, signs of trouble, and how urgent it is.
+    validations:
+      required: true
+  - type: textarea
+    id: basis
+    attributes:
+      label: What is this based on?
+      description: |
+        For example: general automotive knowledge, a training course, your own work as a
+        mechanic. Links are welcome for checking, but the wording must be yours.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm
+      options:
+        - label: I wrote this myself and it is not copied from any source.
+          required: true
+        - label: I agree to publish it under CC BY 4.0.
+          required: true
+        - label: It points owners to their owner's manual and does not give DIY steps for brakes, steering, airbags, fuel, high voltage, suspension or tyres.
+          required: true
