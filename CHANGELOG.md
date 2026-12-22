@@ -27,6 +27,9 @@ uses [Semantic Versioning](https://semver.org/).
 - Quick backfill of past services from a paper service book.
 - Weekly check (oil, coolant, tyres, lights, wipers, warning lights) that can open an issue.
 - Issue log with symptoms, conditions, fault codes, photos, status and a dated timeline.
+- Learn tab: 47 plain-language explainers for fluids, parts and warning lights (CC BY 4.0), with
+  search, and a fault code lookup that explains any code's structure and describes about 200
+  common generic codes (`@tsugi/dtc`).
 
 ### Changed
 

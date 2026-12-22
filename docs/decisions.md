@@ -86,3 +86,17 @@ It never says a product is right for a vehicle; the form says so next to the war
 
 Pressures are stored in kPa and shown in the unit picked in Settings (psi by default, kPa or
 bar). 1 psi = 6.894757 kPa.
+
+## 2026-12-22 — Explainers and fault codes written from scratch
+
+`@tsugi/knowledge` holds 47 explainers (8 fluids, 13 parts, 26 warning lights) written for Tsugi
+and licensed CC BY 4.0. `@tsugi/dtc` describes about 200 common generic OBD-II codes in our own
+words; no published list (such as dtcdb, OBDb or standard text) was copied or imported. Sensor
+codes that follow the usual five-step pattern (circuit, range, low, high, intermittent) are
+generated from one description per sensor. Manufacturer-specific codes are never described, and
+codes whose meaning we were unsure of were left out.
+
+## 2026-12-22 — Screens beyond the garage load on demand
+
+All screens except the garage and vehicle page are loaded with `React.lazy`, so the first screen
+does not wait for the explainers, fault codes or record forms.
