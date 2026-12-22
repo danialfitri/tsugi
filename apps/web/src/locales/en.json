@@ -304,5 +304,49 @@
       "after-refuelling": "After refuelling",
       "all-the-time": "All the time"
     }
+  },
+  "learn": {
+    "title": "Learn",
+    "search": "Search lights, fluids and parts",
+    "noResults": "Nothing matches that search.",
+    "notFound": "That explainer does not exist.",
+    "triage": "Something wrong?",
+    "triageHint": "Describe a symptom and see how urgent it may be",
+    "dtc": "Fault code lookup",
+    "dtcHint": "What a code like P0301 means",
+    "groups": {
+      "warning-light": "Warning lights",
+      "fluid": "Fluids",
+      "part": "Parts"
+    },
+    "kinds": {
+      "warning-light": "Warning light",
+      "fluid": "Fluid",
+      "part": "Part"
+    },
+    "safety": {
+      "urgent": "Safety critical",
+      "caution": "Take care",
+      "routine": "Routine"
+    },
+    "whatToDo": "What to do:",
+    "professional": "Work on this is best left to a qualified professional.",
+    "whatItDoes": "What it does",
+    "why": "Why it matters",
+    "howOften": "How often",
+    "signs": "Signs of trouble",
+    "ifIgnored": "If ignored"
+  },
+  "dtc": {
+    "title": "Fault code lookup",
+    "intro": "Type a code read from the car, or a word such as \"oxygen\". Tsugi explains its structure and, for common generic codes, what it usually means.",
+    "input": "Code or word",
+    "noMatch": "No codes match. Check the code has a letter and four characters, for example P0301.",
+    "stop": "This code can mean serious damage if you keep driving. Stop safely and get help.",
+    "letter": "{{letter}}: system",
+    "second": "{{digit}}: who defines it",
+    "third": "{{digit}}: area",
+    "last": "{{digits}}: the specific fault",
+    "lastHint": "Identifies the exact fault within that area."
   }
 }

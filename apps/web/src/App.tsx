@@ -25,6 +25,18 @@ const IssueScreen = lazy(async () => ({
   default: (await import('./features/issues/IssueScreen.tsx')).IssueScreen,
 }));
 
+const LearnScreen = lazy(async () => ({
+  default: (await import('./features/learn/LearnScreen.tsx')).LearnScreen,
+}));
+const ExplainerScreen = lazy(async () => ({
+  default: (await import('./features/learn/ExplainerScreen.tsx')).ExplainerScreen,
+}));
+const DtcScreen = lazy(async () => ({
+  default: (await import('./features/learn/DtcScreen.tsx')).DtcScreen,
+}));
+
+const LEARN_ROUTES: Route['name'][] = ['learn', 'triage', 'explainer', 'dtc'];
+
 function TabLink({
   to,
   icon,
@@ -56,7 +68,13 @@ function TabBar({ route }: { route: Route }) {
         to={{ name: 'garage' }}
         icon="garage"
         label={t('garage.title')}
-        active={route.name !== 'settings'}
+        active={route.name !== 'settings' && !LEARN_ROUTES.includes(route.name)}
+      />
+      <TabLink
+        to={{ name: 'learn' }}
+        icon="book"
+        label={t('learn.title')}
+        active={LEARN_ROUTES.includes(route.name)}
       />
       <TabLink
         to={{ name: 'settings' }}
@@ -68,12 +86,8 @@ function TabBar({ route }: { route: Route }) {
   );
 }
 
-function Screen({ route }: { route: Route }) {
+function VehicleSection({ route }: { route: Extract<Route, { vehicleId: string }> }) {
   switch (route.name) {
-    case 'vehicle':
-      return <VehicleScreen id={route.id} />;
-    case 'settings':
-      return <SettingsScreen />;
     case 'register':
       return <RegisterScreen vehicleId={route.vehicleId} />;
     case 'backfill':
@@ -82,11 +96,27 @@ function Screen({ route }: { route: Route }) {
       return <WeeklyCheckScreen vehicleId={route.vehicleId} />;
     case 'issues':
       return <IssuesScreen vehicleId={route.vehicleId} />;
-    case 'issue':
-      return <IssueScreen vehicleId={route.vehicleId} issueId={route.issueId} />;
     default:
-      return <GarageScreen />;
+      return <IssueRoute route={route} />;
   }
+}
+
+function IssueRoute({ route }: { route: Extract<Route, { issueId: string }> }) {
+  return <IssueScreen vehicleId={route.vehicleId} issueId={route.issueId} />;
+}
+
+function LearnSection({ route }: { route: Route }) {
+  if (route.name === 'explainer') return <ExplainerScreen id={route.id} />;
+  if (route.name === 'dtc') return <DtcScreen key={route.code ?? ''} code={route.code} />;
+  return <LearnScreen />;
+}
+
+function Screen({ route }: { route: Route }) {
+  if ('vehicleId' in route) return <VehicleSection route={route} />;
+  if (LEARN_ROUTES.includes(route.name)) return <LearnSection route={route} />;
+  if (route.name === 'vehicle') return <VehicleScreen id={route.id} />;
+  if (route.name === 'settings') return <SettingsScreen />;
+  return <GarageScreen />;
 }
 
 export function App() {
