@@ -2,7 +2,8 @@ import type { ServiceItem } from '@tsugi/schema';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { type VehicleData, useSettings } from '../../db/hooks.ts';
-import { addServiceRecords } from '../../db/repo.ts';
+import { InputError, addServiceRecords } from '../../db/repo.ts';
+import { useSubmit } from '../../ui/useForm.ts';
 import { navigate } from '../../lib/route.ts';
 import { Icon } from '../../ui/Icon.tsx';
 import { PhotoPicker } from '../../ui/Photos.tsx';
@@ -93,26 +94,29 @@ function useBackfill(data: VehicleData) {
     emptyRow(firstItem),
     emptyRow(firstItem),
   ]);
-  const [errors, setErrors] = useState<string[]>([]);
   const update = (key: string, next: BackfillRow) =>
     setRows((r) => r.map((x) => (x.key === key ? next : x)));
-  const onSave = async (event: { preventDefault: () => void }) => {
-    event.preventDefault();
+  // useSubmit disables the button while saving, so a double click cannot save twice.
+  const {
+    errors,
+    busy,
+    submit: onSave,
+  } = useSubmit(async () => {
     const result = validateRows(rows, data.vehicle, currency);
-    const empty = result.records.length === 0 && result.errors.length === 0;
-    setErrors(empty ? [t('backfill.nothing')] : result.errors);
-    if (empty || result.errors.length > 0) return;
+    if (result.errors.length > 0) throw new InputError(result.errors);
+    if (result.records.length === 0) throw new InputError([t('backfill.nothing')]);
     await addServiceRecords(result.records);
     navigate({ name: 'vehicle', id: data.vehicle.id });
-  };
+  });
   const addRow = () => setRows((r) => [...r, emptyRow(r.at(-1)?.itemId ?? firstItem)]);
   const removeRow = (key: string) => setRows((r) => r.filter((x) => x.key !== key));
-  return { rows, errors, items, currency, update, addRow, removeRow, onSave };
+  return { rows, errors, busy, items, currency, update, addRow, removeRow, onSave };
 }
 
 function BackfillForm({ data }: { data: VehicleData }) {
   const { t } = useTranslation();
-  const { rows, errors, items, currency, update, addRow, removeRow, onSave } = useBackfill(data);
+  const { rows, errors, busy, items, currency, update, addRow, removeRow, onSave } =
+    useBackfill(data);
   return (
     <form onSubmit={(e) => void onSave(e)} noValidate>
       {rows.map((row, index) => (
@@ -127,7 +131,7 @@ function BackfillForm({ data }: { data: VehicleData }) {
         <Icon name="plus" /> {t('backfill.addRow')}
       </button>
       <ErrorList errors={errors} />
-      <button type="submit" className="button primary wide">
+      <button type="submit" className="button primary wide" disabled={busy}>
         {t('backfill.save')}
       </button>
     </form>

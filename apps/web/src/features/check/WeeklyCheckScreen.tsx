@@ -8,7 +8,7 @@ import {
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { VehicleData } from '../../db/hooks.ts';
-import { addWeeklyCheck, linkCheckToIssue, saveIssue } from '../../db/records.ts';
+import { addWeeklyCheck, openIssueFromCheck } from '../../db/records.ts';
 import { formatDate, todayIso } from '../../lib/format.ts';
 import { navigate } from '../../lib/route.ts';
 import { VehiclePage } from '../../ui/VehiclePage.tsx';
@@ -50,8 +50,7 @@ function useOpenIssue(check: WeeklyCheck) {
   return async (redFlags: RedFlagAnswer) => {
     const label = (item: WeeklyCheckItem) => t(`check.items.${item}`);
     const base = issueFromCheck(check, label, t('check.issueTitle'), new Date());
-    const issue = await saveIssue({ ...base, redFlags });
-    await linkCheckToIssue(check.id, issue.id);
+    const issue = await openIssueFromCheck(check.id, { ...base, redFlags });
     navigate({ name: 'issue', vehicleId: check.vehicleId, issueId: issue.id });
   };
 }
@@ -61,6 +60,9 @@ function FlaggedSummary({ check }: { check: WeeklyCheck }) {
   const { t } = useTranslation();
   const [redFlags, setRedFlags] = useState<RedFlagAnswer>();
   const openIssue = useOpenIssue(check);
+  const opening = useSubmit(async () => {
+    if (redFlags) await openIssue(redFlags);
+  });
   const flagged = flaggedItems(check);
   const text = [...flagged.map((i) => t(`check.items.${i}`)), check.notes].join('. ');
   const { before, after } = useTriageView(text, redFlags, () => {
@@ -82,11 +84,13 @@ function FlaggedSummary({ check }: { check: WeeklyCheck }) {
         <button
           type="button"
           className="button primary wide"
-          onClick={() => void openIssue(redFlags)}
+          disabled={opening.busy}
+          onClick={(e) => void opening.submit(e)}
         >
           {t('check.openIssue')}
         </button>
       )}
+      <ErrorList errors={opening.errors} />
     </div>
   );
 }

@@ -51,15 +51,21 @@ export async function addServiceRecord(input: unknown): Promise<void> {
 /** Records a new odometer reading. Refuses a reading lower than the latest one. */
 export async function addOdometerReading(input: unknown): Promise<void> {
   const reading = parseOrThrow(OdometerReading, input);
-  const current = await currentOdometerKm(reading.vehicleId);
-  if (reading.odometerKm < current) {
-    throw new OdometerWentBackwardsError(reading.odometerKm, current);
-  }
-  await db.odometerReadings.add(reading);
+  await db.transaction('rw', db.vehicles, db.odometerReadings, db.serviceRecords, async () => {
+    const current = await currentOdometerKm(reading.vehicleId);
+    if (reading.odometerKm < current) {
+      throw new OdometerWentBackwardsError(reading.odometerKm, current);
+    }
+    await db.odometerReadings.add(reading);
+  });
 }
 
 export async function setItemApplicable(id: string, applicable: boolean): Promise<void> {
-  await db.serviceItems.update(id, { applicable });
+  await db.transaction('rw', db.serviceItems, async () => {
+    const item = await db.serviceItems.get(id);
+    if (!item) throw new Error(`Unknown service item ${id}`);
+    await db.serviceItems.put(parseOrThrow(ServiceItem, { ...item, applicable }));
+  });
 }
 
 export interface Intervals {
@@ -94,6 +100,7 @@ export async function saveSettings(changes: Partial<AppSettings>): Promise<void>
 export { exportAll, importAll } from './backup.ts';
 
 /** Saves several past services at once. Nothing is saved unless every one is valid. */
-export async function addServiceRecords(records: ServiceRecord[]): Promise<void> {
+export async function addServiceRecords(inputs: unknown[]): Promise<void> {
+  const records = inputs.map((input) => parseOrThrow(ServiceRecord, input));
   await db.serviceRecords.bulkAdd(records);
 }

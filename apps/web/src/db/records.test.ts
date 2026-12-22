@@ -12,8 +12,10 @@ import {
   deleteIssue,
   deleteRegisterEntry,
   linkCheckToIssue,
+  openIssueFromCheck,
   previousSpecs,
   saveIssue,
+  setIssueRedFlags,
   setIssueStatus,
 } from './records.ts';
 import { deleteVehicle } from './repo.ts';
@@ -87,6 +89,36 @@ describe('weekly checks and issues', () => {
     await expect(addIssueNote('missing', '2026-12-10', 'x')).rejects.toThrow(/Unknown issue/);
     await deleteIssue('i1');
     expect(await db.issues.count()).toBe(0);
+  });
+});
+
+describe('atomic issue writes', () => {
+  it('opens an issue from a check and links both, or neither', async () => {
+    await seedCar();
+    await addWeeklyCheck({ id: 'c1', vehicleId: 'car-1', date: '2026-12-20', results: {} });
+    await openIssueFromCheck('c1', issue);
+    expect((await db.weeklyChecks.get('c1'))?.issueId).toBe('i1');
+    await expect(openIssueFromCheck('missing', { ...issue, id: 'i2' })).rejects.toThrow();
+    expect(await db.issues.get('i2')).toBeUndefined();
+  });
+
+  it('sets the safety answer without losing a note added meanwhile', async () => {
+    await saveIssue(issue);
+    await addIssueNote('i1', '2026-12-10', 'Louder now');
+    await setIssueRedFlags('i1', { kind: 'unsure' });
+    const stored = await db.issues.get('i1');
+    expect(stored?.redFlags).toEqual({ kind: 'unsure' });
+    expect(stored?.timeline).toHaveLength(1);
+    await setIssueRedFlags('i1', undefined);
+    expect((await db.issues.get('i1'))?.redFlags).toBeUndefined();
+    await expect(setIssueRedFlags('missing', undefined)).rejects.toThrow(/Unknown issue/);
+  });
+
+  it('deletes an issue together with its photos', async () => {
+    const ref = await savePhoto(photoMeta, new Blob([new Uint8Array([1])]));
+    await saveIssue({ ...issue, photos: [ref] });
+    await deleteIssue('i1');
+    expect(await getPhotoBlob('p1')).toBeUndefined();
   });
 });
 

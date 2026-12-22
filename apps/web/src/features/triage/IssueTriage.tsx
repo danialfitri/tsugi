@@ -3,7 +3,7 @@ import type { Issue, RedFlagAnswer } from '@tsugi/schema';
 import type { TriageLevel } from '@tsugi/triage';
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
-import { saveIssue } from '../../db/records.ts';
+import { setIssueRedFlags } from '../../db/records.ts';
 import { Notice } from '../../ui/fields.tsx';
 import { RedFlagCheck, RedFlagSummary, focusRedFlagCheck } from './RedFlagCheck.tsx';
 import { useTriageView } from './useTriageView.tsx';
@@ -27,8 +27,7 @@ export function codeLevel(codes: string[]): TriageLevel | undefined {
 
 /** Saves the safety-check answer on the issue. No answer removes it. */
 export function saveRedFlags(issue: Issue, answer: RedFlagAnswer | undefined) {
-  const { redFlags: _old, ...rest } = issue;
-  return saveIssue(answer ? { ...rest, redFlags: answer } : rest);
+  return setIssueRedFlags(issue.id, answer);
 }
 
 /**
@@ -41,13 +40,18 @@ export function IssueTriage({ issue }: { issue: Issue }) {
   const text = issueText(issue, (c) => t(`issues.conditionLabels.${c}`));
   const serious = issue.dtcCodes.filter((c) => lookupCode(c)?.entry?.seriousness === 'stop');
   const [editing, setEditing] = useState(false);
+  // While the list is open, ticks build on this local answer rather than on the stored one,
+  // which arrives a moment later; two quick ticks then both count.
+  const [draft, setDraft] = useState<RedFlagAnswer | undefined>(issue.redFlags);
   const onWorse = () => {
+    setDraft(undefined);
     void saveRedFlags(issue, undefined);
     setEditing(true);
     setTimeout(focusRedFlagCheck);
   };
   const { before, after } = useTriageView(text, issue.redFlags, onWorse, codeLevel(issue.dtcCodes));
   const onAnswer = (answer: RedFlagAnswer | undefined) => {
+    setDraft(answer);
     void saveRedFlags(issue, answer);
     // Ticking a danger sign keeps the list open so more can be ticked.
     if (answer?.kind !== 'flags') setEditing(false);
@@ -59,9 +63,15 @@ export function IssueTriage({ issue }: { issue: Issue }) {
       )}
       {before}
       {issue.redFlags && !editing ? (
-        <RedFlagSummary value={issue.redFlags} onChange={() => setEditing(true)} />
+        <RedFlagSummary
+          value={issue.redFlags}
+          onChange={() => {
+            setDraft(issue.redFlags);
+            setEditing(true);
+          }}
+        />
       ) : (
-        <RedFlagCheck value={issue.redFlags} onChange={onAnswer} />
+        <RedFlagCheck value={editing ? draft : issue.redFlags} onChange={onAnswer} />
       )}
       {after}
     </section>
