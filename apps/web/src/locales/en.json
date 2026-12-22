@@ -410,6 +410,13 @@
     "escalationTitle": "If it gets worse",
     "escalation": "This is not a safety check of your vehicle. Stop and get help straight away if any of these happen:",
     "worse": "It got worse, or one of these is happening",
-    "textBackup": "Your description is checked with simple word matching as a backup only. It can miss things, so the safety check above always comes first."
+    "textBackup": "Your description is checked with simple word matching as a backup only. It can miss things, so the safety check above always comes first.",
+    "summaryLabel": "Safety check:",
+    "summary": {
+      "none": "none of the danger signs.",
+      "unsure": "not sure."
+    },
+    "summaryFlags": "{{flags}}.",
+    "change": "Change answer"
   }
 }

@@ -80,3 +80,30 @@ export function EscalationNote({ onWorse }: { onWorse: () => void }) {
 export function focusRedFlagCheck() {
   document.querySelector<HTMLInputElement>('.red-flag-check input')?.focus();
 }
+
+/** A saved answer in one line, with a button to change it. */
+export function RedFlagSummary({
+  value,
+  onChange,
+}: {
+  value: RedFlagAnswer;
+  onChange: () => void;
+}) {
+  const { t } = useTranslation();
+  const text =
+    value.kind === 'flags'
+      ? t('redFlags.summaryFlags', {
+          flags: value.flags.map((f) => t(`redFlags.items.${f}`)).join('; '),
+        })
+      : t(`redFlags.summary.${value.kind}`);
+  return (
+    <div className="card red-flag-summary">
+      <p>
+        <strong>{t('redFlags.summaryLabel')}</strong> {text}
+      </p>
+      <button type="button" className="button" onClick={onChange}>
+        {t('redFlags.change')}
+      </button>
+    </div>
+  );
+}

@@ -132,6 +132,20 @@ describe('Issue triage and mechanic brief', () => {
     expect((await screen.findAllByRole('alert'))[0]).toHaveTextContent(/Stop now/);
   });
 
+  it('shows a saved answer as one line that can be changed', async () => {
+    const user = userEvent.setup();
+    await seedIssue({ symptoms: 'Wipers streak', dtcCodes: [], title: 'Wipers' });
+    open('#/vehicle/car-1/issue/i1');
+    expect(await screen.findByText('none of the danger signs.')).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: /Safety first/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Change answer' }));
+    await user.click(screen.getByLabelText('Not sure'));
+    await waitFor(async () =>
+      expect((await db.issues.get('i1'))?.redFlags).toEqual({ kind: 'unsure' }),
+    );
+    expect(await screen.findByText('not sure.')).toBeInTheDocument();
+  });
+
   it('"It got worse" on an issue clears the saved answer', async () => {
     const user = userEvent.setup();
     await seedIssue({ symptoms: 'Wipers streak', dtcCodes: [], title: 'Wipers' });
