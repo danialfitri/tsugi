@@ -22,6 +22,12 @@ Commands are for PowerShell or Git Bash on the machine where `gh` is logged in a
 | 12  | OpenSSF Scorecard                       | Claude on Dan's word          | yes             |
 | 13  | Apply to Claude for Open Source         | Dan                           | n/a (Dan's own) |
 
+**Status on 22 Dec 2026:** the old fixture (step 4) was left in history, as recorded in
+`docs/decisions.md`. Steps 5 to 8 are done: after the release test pass (`docs/test-report.md`)
+and Dan's request to make Tsugi public, the repository was made public, and private
+vulnerability reporting, secret scanning with push protection, Dependabot alerts, branch
+protection and topics were turned on. Steps 1–3 and 9–13 are not done.
+
 ## 1. Dan tests
 
 Open <http://127.0.0.1:4173> (start it with `npm run build` then `npm run preview`). Follow the

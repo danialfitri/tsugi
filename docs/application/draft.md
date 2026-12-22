@@ -2,7 +2,7 @@
 
 > Drafted on 22 December 2026 from `evidence.md`. Every number is in that file with a way to
 > check it. **No criterion is claimed as met.** As of today, no threshold is met (see
-> `evidence.md`), so this draft is for later, once Tsugi is public and has users. Before
+> `evidence.md`), so this draft is for later, once Tsugi has users. Tsugi has been public since 22 December 2026. Before
 > submitting, re-check every number, and check that the email on your GitHub account is the
 > same one you use for Claude: the activation link goes there.
 >
@@ -20,8 +20,8 @@ and appreciate their cars, and to keep using them to get around without botching
 
 ## Reach and impact
 
-Honestly, there is no reach yet. On 22 December 2026 the repository is private, with 0 stars, 0
-forks, 0 outside contributors, 0 releases, 0 published packages and 0 known users (the app has
+Honestly, there is no reach yet. Tsugi has been public since 22 December 2026. On that day it
+has 0 stars, 0 forks, 0 outside contributors, 0 releases, 0 published packages and 0 known users (the app has
 no telemetry, so usage could not be counted even if there were users).
 
 What exists is a working v0.1 that runs entirely on the owner's device:

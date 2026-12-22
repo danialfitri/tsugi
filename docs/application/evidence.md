@@ -8,16 +8,16 @@ zeros. This file does not claim that any programme criterion is met: it only lis
 **No qualifying threshold is met today, so applying now is not recommended.** This summary is
 taken from the programme's published criteria; re-read the current page before applying.
 
-| Route or requirement                                                       | Tsugi / owner today                                     |
-| -------------------------------------------------------------------------- | ------------------------------------------------------- |
-| 500+ dependent repositories, or 100+ dependent packages                    | **0** (nothing is published; the repository is private) |
-| 200,000+ monthly downloads                                                 | **0** (nothing is published to npm)                     |
-| 20+ outside contributors                                                   | **0**                                                   |
-| 100+ merged pull requests to other people's repositories in 12 months      | Not counted here (not a Tsugi fact)                     |
-| Core role on a recognised project, or a high criticality score             | **No** for Tsugi                                        |
-| "If you maintain something the ecosystem quietly depends on, apply anyway" | **Not true yet**: nobody depends on Tsugi               |
-| GitHub account at least 2 years old                                        | Yes: created 2 Aug 2020                                 |
-| Public open-source activity in the last 90 days                            | **Not from Tsugi**: the repository is private           |
+| Route or requirement                                                       | Tsugi / owner today                                                       |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| 500+ dependent repositories, or 100+ dependent packages                    | **0** (nothing is published; the repository became public on 22 Dec 2026) |
+| 200,000+ monthly downloads                                                 | **0** (nothing is published to npm)                                       |
+| 20+ outside contributors                                                   | **0**                                                                     |
+| 100+ merged pull requests to other people's repositories in 12 months      | Not counted here (not a Tsugi fact)                                       |
+| Core role on a recognised project, or a high criticality score             | **No** for Tsugi                                                          |
+| "If you maintain something the ecosystem quietly depends on, apply anyway" | **Not true yet**: nobody depends on Tsugi                                 |
+| GitHub account at least 2 years old                                        | Yes: created 2 Aug 2020                                                   |
+| Public open-source activity in the last 90 days                            | **Yes**: Tsugi has been public since 22 Dec 2026                          |
 
 False information or inflated metrics can disqualify an application, so every number here
 comes from a command listed in the table below. The programme sends its activation link to the
@@ -28,17 +28,17 @@ email address tied to the GitHub account: check it is the same one used for Clau
 | Fact                   | Value (22 Dec 2026)                                                                                                 | How to check                                              |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
 | Repository             | github.com/danialfitri/tsugi                                                                                        | —                                                         |
-| Visibility             | **Private**                                                                                                         | Repository settings                                       |
+| Visibility             | **Public since 22 Dec 2026**                                                                                        | Repository settings                                       |
 | Licence                | Apache-2.0 (code), CC BY 4.0 (maintenance data)                                                                     | `LICENSE`, `NOTICE`, `packages/knowledge/data/LICENSE.md` |
 | First commit           | 21 Dec 2026                                                                                                         | `git log --reverse`                                       |
-| Commits on `main`      | 70                                                                                                                  | `git rev-list --count HEAD`                               |
+| Commits on `main`      | 71                                                                                                                  | `git rev-list --count HEAD`                               |
 | Commit authors         | Commits are made under the owner's account; every one credits Claude, who wrote the code                            | `git log --format='%an %ae'`                              |
-| Stars, forks, watchers | **0**, **0**, **0** (the repository is private)                                                                     | Repository page                                           |
+| Stars, forks, watchers | **0**, **0**, **0** (public since 22 Dec 2026)                                                                      | Repository page                                           |
 | External contributors  | **0**                                                                                                               | Contributors page                                         |
 | External issues or PRs | **0**. 12 issues were written in the project (11 good-first). Two automated Dependabot PRs (one merged, one closed) | Issues and pull requests tabs                             |
 | Releases, tags         | **0**                                                                                                               | Releases page                                             |
 | npm packages published | **0** (all packages are marked `"private": true`)                                                                   | `package.json` files                                      |
-| Deployed site          | **None** (Pages is not enabled)                                                                                     | Repository settings                                       |
+| Deployed site          | **None** (not hosted; Pages is not enabled)                                                                         | Repository settings                                       |
 | Users                  | **0 known**. There is no telemetry, so usage cannot be measured                                                     | `docs/architecture.md`                                    |
 
 ## How it was built
@@ -97,9 +97,18 @@ held-out phrases). That figure only shows the rules fit phrases they have now se
 a measure of accuracy on new phrases. The first-run figures above are the honest estimate. A mutation check (23 deliberate faults)
 caught 21 before and 23 after every stop rule got its own test.
 
+## Repository settings (22 Dec 2026)
+
+Turned on when the repository became public: private vulnerability reporting, secret scanning
+with push protection, Dependabot alerts, and branch protection on `main` (all seven CI checks
+required; no force-push or deletion). Topics: car-maintenance, pwa, local-first, typescript.
+Checked as a signed-out visitor: the page, the detected licence (Apache-2.0), README images and
+links, issues and the CI badge ("passing").
+
 ## Known gaps
 
-- The repository is private; nobody outside the project has used or reviewed Tsugi.
+- The repository has been public only since 22 Dec 2026; nobody outside the project has used
+  or reviewed Tsugi yet.
 - No mechanic has reviewed the safety wording yet (`docs/mechanic-review.md` is ready).
 - One real car brand appears in the history of an early test file (replaced the same day).
 - English only. Screen-reader use has been tested automatically (axe), not by a person.
