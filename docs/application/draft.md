@@ -1,40 +1,72 @@
-# Application draft (for the owner to edit)
+# Application draft (for Danial to review)
 
-> Draft written on 22 December 2026 from `evidence.md`. Every number below is in that file with
-> a way to check it. The owner should read the programme's criteria and rewrite this in their own
-> voice. **No criterion is claimed as met here.**
+> Drafted on 22 December 2026 from `evidence.md`. Every number is in that file with a way to
+> check it. **No criterion is claimed as met.** As of today, no threshold is met (see
+> `evidence.md`), so this draft is for later, once Tsugi is public and has users. Before
+> submitting, re-check every number, and check that the email on your GitHub account is the
+> same one you use for Claude: the activation link goes there.
+>
+> Blanks marked **[Danial: …]** are for things only you can say.
 
-## What is Tsugi?
+## Project
 
-Tsugi (次, "next") is a free, open-source maintenance app for cars and motorcycles. It runs
-entirely on the owner's device, with no account and no network calls. It answers "what is due
-next?", keeps a record of fluids and parts, and turns "something feels wrong" into a clear,
-private brief for a mechanic.
+Tsugi (github.com/danialfitri/tsugi): a free, open-source, local-first maintenance app for cars
+and motorcycles. Apache-2.0 for code; CC BY 4.0 for its maintenance data.
 
-## Why I built it
+## Why I started it
 
-_[Owner: your own reason, in your words.]_
+I want owners of older cars to get the best experience keeping them in good shape: to understand
+and appreciate their cars, and to keep using them to get around without botching repairs.
 
-## What exists today (22 Dec 2026)
+## Reach and impact
 
-- A working installable web app and five reusable TypeScript packages, with 492 unit and
-  component tests and 25 end-to-end tests passing on Linux, macOS and Windows in CI.
-- 47 plain-language explainers, generic schedules and 218 fault code descriptions, all written
-  for the project and openly licensed.
-- A symptom checker designed around safety: a red-flag check comes first, and text matching
-  can only raise the urgency. On unseen phrases, the text rules alone scored 18/25, 13/20 and
-  16/18 on first run, which is why they are only a backup.
+Honestly, there is no reach yet. On 22 December 2026 the repository is private, with 0 stars, 0
+forks, 0 outside contributors, 0 releases, 0 published packages and 0 known users (the app has
+no telemetry, so usage could not be counted even if there were users).
 
-## Honest status
+What exists is a working v0.1 that runs entirely on the owner's device:
 
-- The repository is still **private**: 0 stars, 0 forks, 0 external contributors, 0 releases,
-  0 published packages, 0 known users.
-- It was built in two days with Claude Code as pair programmer.
-- Twelve issues (eleven marked "good first issue") are written and ready for contributors once
-  it is public.
+- a "what's due next" list, a service and odometer log, and a register of fluids and parts with
+  mix-up warnings and tyre age
+- a weekly check, an issue log, 47 plain-language explainers and 218 generic fault code
+  descriptions, all written for the project
+- a symptom checker built around safety: owners first answer eight danger signs, and any sign
+  means "stop now". Typed descriptions can only raise the urgency. On phrases the rules had not
+  seen, the text matching alone scored 18/25, 13/20 and 16/18 on first run, which is why it is
+  only a backup.
+- a one-page mechanic brief, so a mechanic gets a rough idea of the problem from the owner's
+  own records
 
-## What I would do with the programme
+It has 492 unit and component tests and 25 end-to-end tests, run in CI on Linux, macOS and
+Windows with a secret scan of the full history.
 
-_[Owner: plans for the six months, in your words. Possible items from the roadmap: going public,
-real-device testing on iOS and Android, a second language, model packs from freely licensed
-sources, and community-written held-out triage sets.]_
+**[Danial: if Tsugi has users, contributors or mentions by the time you apply, add the real
+numbers here, with links.]**
+
+## How I will use the subscription
+
+I will use it to develop Tsugi so that everyone who uses it can manage their vehicles and their
+maintenance, and so that mechanics get a rough idea of what the problem is from the owner's own
+data.
+
+Concrete next steps already in the repository (from `docs/launch-checklist.md` and the open
+issues):
+
+- a mechanic review of the safety wording (`docs/mechanic-review.md`)
+- testing on real phones, Safari and Firefox
+- a second language and a language picker (issues 4 and 5)
+- a fourth set of unseen triage phrases written by contributors (issue 6)
+- a tyre-age reminder and better photo handling (issues 8 and 13)
+
+**[Danial: anything else you plan, in your words.]**
+
+## Other information
+
+- Tsugi was built with Claude Code as my pair programmer; every commit says so in a
+  `Co-Authored-By` line. I chose the product, its name, its scope and its safety rules, and I
+  test and review the results. Design decisions and their reasons are in `docs/decisions.md`.
+- It is early: not yet reviewed by a mechanic, and not yet tested on real phones, Safari or
+  Firefox.
+- My GitHub account was created on 2 August 2020.
+
+**[Danial: anything else you want the reviewers to know.]**

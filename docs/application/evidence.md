@@ -3,23 +3,43 @@
 Facts about Tsugi that anyone with access to the repository can check. Zeros are stated as
 zeros. This file does not claim that any programme criterion is met: it only lists what exists.
 
+## Position against the programme (22 Dec 2026)
+
+**No qualifying threshold is met today, so applying now is not recommended.** This summary is
+taken from the programme's published criteria; re-read the current page before applying.
+
+| Route or requirement                                                       | Tsugi / owner today                                     |
+| -------------------------------------------------------------------------- | ------------------------------------------------------- |
+| 500+ dependent repositories, or 100+ dependent packages                    | **0** (nothing is published; the repository is private) |
+| 200,000+ monthly downloads                                                 | **0** (nothing is published to npm)                     |
+| 20+ outside contributors                                                   | **0**                                                   |
+| 100+ merged pull requests to other people's repositories in 12 months      | Not counted here (not a Tsugi fact)                     |
+| Core role on a recognised project, or a high criticality score             | **No** for Tsugi                                        |
+| "If you maintain something the ecosystem quietly depends on, apply anyway" | **Not true yet**: nobody depends on Tsugi               |
+| GitHub account at least 2 years old                                        | Yes: created 2 Aug 2020                                 |
+| Public open-source activity in the last 90 days                            | **Not from Tsugi**: the repository is private           |
+
+False information or inflated metrics can disqualify an application, so every number here
+comes from a command listed in the table below. The programme sends its activation link to the
+email address tied to the GitHub account: check it is the same one used for Claude.
+
 ## Project
 
-| Fact                   | Value (22 Dec 2026)                                                                               | How to check                  |
-| ---------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------- |
-| Repository             | github.com/danialfitri/tsugi                                                                      | —                             |
-| Visibility             | **Private**                                                                                       | Repository settings           |
-| Licence                | Apache-2.0 (code), CC BY 4.0 (maintenance data)                                                   | `LICENSE`, `NOTICE`           |
-| First commit           | 21 Dec 2026                                                                                       | `git log --reverse`           |
-| Commits on `main`      | 54                                                                                                | `git rev-list --count HEAD`   |
-| Commit authors         | 1 (the owner), with Claude Code as co-author                                                      | `git log --format='%an %ae'`  |
-| Stars, forks, watchers | **0**, **0**, **0** (the repository is private)                                                   | Repository page               |
-| External contributors  | **0**                                                                                             | Contributors page             |
-| External issues or PRs | **0**. 12 issues were written in the project (11 good-first). One automated Dependabot PR is open | Issues and pull requests tabs |
-| Releases, tags         | **0**                                                                                             | Releases page                 |
-| npm packages published | **0** (all packages are marked `"private": true`)                                                 | `package.json` files          |
-| Deployed site          | **None** (Pages is not enabled)                                                                   | Repository settings           |
-| Users                  | **0 known**. There is no telemetry, so usage cannot be measured                                   | `docs/architecture.md`        |
+| Fact                   | Value (22 Dec 2026)                                                                        | How to check                                              |
+| ---------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| Repository             | github.com/danialfitri/tsugi                                                               | —                                                         |
+| Visibility             | **Private**                                                                                | Repository settings                                       |
+| Licence                | Apache-2.0 (code), CC BY 4.0 (maintenance data)                                            | `LICENSE`, `NOTICE`, `packages/knowledge/data/LICENSE.md` |
+| First commit           | 21 Dec 2026                                                                                | `git log --reverse`                                       |
+| Commits on `main`      | 54                                                                                         | `git rev-list --count HEAD`                               |
+| Commit authors         | 1 (the owner), with Claude Code as co-author                                               | `git log --format='%an %ae'`                              |
+| Stars, forks, watchers | **0**, **0**, **0** (the repository is private)                                            | Repository page                                           |
+| External contributors  | **0**                                                                                      | Contributors page                                         |
+| External issues or PRs | **0**. 12 issues were written in the project (11 good-first). Two automated Dependabot PRs | Issues and pull requests tabs                             |
+| Releases, tags         | **0**                                                                                      | Releases page                                             |
+| npm packages published | **0** (all packages are marked `"private": true`)                                          | `package.json` files                                      |
+| Deployed site          | **None** (Pages is not enabled)                                                            | Repository settings                                       |
+| Users                  | **0 known**. There is no telemetry, so usage cannot be measured                            | `docs/architecture.md`                                    |
 
 ## How it was built
 
@@ -72,6 +92,7 @@ a measure of accuracy on new phrases. The first-run figures above are the honest
 ## Known gaps
 
 - The repository is private; nobody outside the project has used or reviewed Tsugi.
+- No mechanic has reviewed the safety wording yet (`docs/mechanic-review.md` is ready).
 - One real car brand appears in the history of an early test file (replaced the same day).
 - English only. Screen-reader use has been tested automatically (axe), not by a person.
 - The production build has been tested in Chromium-based browsers only (Edge locally, Chromium
