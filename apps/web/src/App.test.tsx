@@ -150,4 +150,19 @@ describe('Settings', () => {
     await user.upload(await screen.findByLabelText('Export file to import'), file);
     expect(await screen.findByRole('status')).toHaveTextContent('Imported 0 vehicles.');
   });
+
+  it('explains a broken file in plain words and changes nothing', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    await seedCar();
+    window.location.hash = '#/settings';
+    render(<App />);
+    const file = new File(['{"schemaVersion": 2, "data": {"vehicles": [{"id": 5}]}}'], 'bad.json', {
+      type: 'application/json',
+    });
+    await user.upload(await screen.findByLabelText('Export file to import'), file);
+    expect(await screen.findByRole('alert')).toHaveTextContent(/could not be imported/);
+    expect(screen.getByText('Technical details')).toBeInTheDocument();
+    expect(await db.vehicles.count()).toBe(1);
+  });
 });

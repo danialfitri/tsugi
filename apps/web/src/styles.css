@@ -1482,3 +1482,14 @@ a {
   margin: 0;
   flex: 1 1 200px;
 }
+
+.error-list details {
+  margin-top: 6px;
+}
+
+.error-list summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}

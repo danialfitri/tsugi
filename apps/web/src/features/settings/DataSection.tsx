@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { exportAll, importAll } from '../../db/repo.ts';
 import { todayIso } from '../../lib/format.ts';
 import { Icon } from '../../ui/Icon.tsx';
-import { ErrorList } from '../../ui/fields.tsx';
 
 function downloadJson(filename: string, data: unknown): void {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -52,6 +51,25 @@ function ExportControls() {
   );
 }
 
+/** A failed import in plain words first, with the validation details folded away. */
+function ImportFailure({ errors }: { errors: string[] }) {
+  const { t } = useTranslation();
+  if (errors.length === 0) return null;
+  return (
+    <div className="error-list" role="alert">
+      <p>{t('settings.importFailed')}</p>
+      <details>
+        <summary>{t('settings.importDetails')}</summary>
+        <ul>
+          {errors.map((error) => (
+            <li key={error}>{error}</li>
+          ))}
+        </ul>
+      </details>
+    </div>
+  );
+}
+
 function ImportControls() {
   const { t } = useTranslation();
   const fileInput = useRef<HTMLInputElement>(null);
@@ -86,7 +104,7 @@ function ImportControls() {
           {message}
         </p>
       )}
-      <ErrorList errors={errors} />
+      <ImportFailure errors={errors} />
     </div>
   );
 }
