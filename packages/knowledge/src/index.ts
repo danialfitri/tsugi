@@ -58,3 +58,5 @@ export function createDefaultServiceItems(vehicleId: string, type: VehicleType):
       safetyLevel: item.safetyLevel,
     }));
 }
+
+export * from './mixups.ts';
