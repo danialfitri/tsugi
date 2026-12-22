@@ -5,21 +5,21 @@ zeros. This file does not claim that any programme criterion is met: it only lis
 
 ## Project
 
-| Fact                   | Value (22 Dec 2026)                                                                        | How to check                  |
-| ---------------------- | ------------------------------------------------------------------------------------------ | ----------------------------- |
-| Repository             | github.com/danialfitri/tsugi                                                               | —                             |
-| Visibility             | **Private**                                                                                | Repository settings           |
-| Licence                | Apache-2.0 (code), CC BY 4.0 (maintenance data)                                            | `LICENSE`, `NOTICE`           |
-| First commit           | 21 Dec 2026                                                                                | `git log --reverse`           |
-| Commits on `main`      | 41                                                                                         | `git rev-list --count HEAD`   |
-| Commit authors         | 1 (the owner), with Claude Code as co-author                                               | `git log --format='%an %ae'`  |
-| Stars, forks, watchers | **0**, **0**, **0** (the repository is private)                                            | Repository page               |
-| External contributors  | **0**                                                                                      | Contributors page             |
-| External issues or PRs | **0**. 10 good-first issues were written by the owner. One automated Dependabot PR is open | Issues and pull requests tabs |
-| Releases, tags         | **0**                                                                                      | Releases page                 |
-| npm packages published | **0** (all packages are marked `"private": true`)                                          | `package.json` files          |
-| Deployed site          | **None** (Pages is not enabled)                                                            | Repository settings           |
-| Users                  | **0 known**. There is no telemetry, so usage cannot be measured                            | `docs/architecture.md`        |
+| Fact                   | Value (22 Dec 2026)                                                                               | How to check                  |
+| ---------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------- |
+| Repository             | github.com/danialfitri/tsugi                                                                      | —                             |
+| Visibility             | **Private**                                                                                       | Repository settings           |
+| Licence                | Apache-2.0 (code), CC BY 4.0 (maintenance data)                                                   | `LICENSE`, `NOTICE`           |
+| First commit           | 21 Dec 2026                                                                                       | `git log --reverse`           |
+| Commits on `main`      | 54                                                                                                | `git rev-list --count HEAD`   |
+| Commit authors         | 1 (the owner), with Claude Code as co-author                                                      | `git log --format='%an %ae'`  |
+| Stars, forks, watchers | **0**, **0**, **0** (the repository is private)                                                   | Repository page               |
+| External contributors  | **0**                                                                                             | Contributors page             |
+| External issues or PRs | **0**. 12 issues were written in the project (11 good-first). One automated Dependabot PR is open | Issues and pull requests tabs |
+| Releases, tags         | **0**                                                                                             | Releases page                 |
+| npm packages published | **0** (all packages are marked `"private": true`)                                                 | `package.json` files          |
+| Deployed site          | **None** (Pages is not enabled)                                                                   | Repository settings           |
+| Users                  | **0 known**. There is no telemetry, so usage cannot be measured                                   | `docs/architecture.md`        |
 
 ## How it was built
 

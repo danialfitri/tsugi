@@ -30,7 +30,8 @@ _[Owner: your own reason, in your words.]_
 - The repository is still **private**: 0 stars, 0 forks, 0 external contributors, 0 releases,
   0 published packages, 0 known users.
 - It was built in two days with Claude Code as pair programmer.
-- Ten good-first issues are written and ready for contributors once it is public.
+- Twelve issues (eleven marked "good first issue") are written and ready for contributors once
+  it is public.
 
 ## What I would do with the programme
 
