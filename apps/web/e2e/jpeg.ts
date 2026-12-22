@@ -144,32 +144,33 @@ export interface JpegInfo {
   height: number;
 }
 
+const u16 = (bytes: Uint8Array, i: number) => ((bytes[i] ?? 0) << 8) | (bytes[i + 1] ?? 0);
+
+function appId(bytes: Uint8Array, i: number, length: number): string {
+  const raw = Buffer.from(bytes.subarray(i + 4, i + 4 + Math.min(length - 2, 16))).toString(
+    'latin1',
+  );
+  return raw.split('\0')[0] ?? '';
+}
+
+const isApp = (marker: number) => marker >= 0xe0 && marker <= 0xef;
+const isFrame = (marker: number) => marker >= 0xc0 && marker <= 0xc3;
+
 /** Lists a JPEG's header segments and reads its size from the frame header. */
 export function inspectJpeg(bytes: Uint8Array): JpegInfo {
-  if (bytes[0] !== 0xff || bytes[1] !== 0xd8) throw new Error('Not a JPEG');
-  const markers: number[] = [];
-  const appIds: { marker: number; id: string }[] = [];
-  let width = 0;
-  let height = 0;
+  if (u16(bytes, 0) !== 0xffd8) throw new Error('Not a JPEG');
+  const info: JpegInfo = { markers: [], appIds: [], width: 0, height: 0 };
   let i = 2;
   while (i + 4 <= bytes.length && bytes[i] === 0xff) {
     const marker = bytes[i + 1] ?? 0;
-    const length = ((bytes[i + 2] ?? 0) << 8) | (bytes[i + 3] ?? 0);
-    markers.push(marker);
-    if (marker >= 0xe0 && marker <= 0xef) {
-      const id = Buffer.from(bytes.subarray(i + 4, i + 4 + Math.min(length - 2, 16))).toString(
-        'latin1',
-      );
-      appIds.push({ marker, id: id.split('\0')[0] ?? '' });
-    }
-    if (marker >= 0xc0 && marker <= 0xc3) {
-      height = ((bytes[i + 5] ?? 0) << 8) | (bytes[i + 6] ?? 0);
-      width = ((bytes[i + 7] ?? 0) << 8) | (bytes[i + 8] ?? 0);
-    }
+    const length = u16(bytes, i + 2);
+    info.markers.push(marker);
+    if (isApp(marker)) info.appIds.push({ marker, id: appId(bytes, i, length) });
+    if (isFrame(marker)) [info.height, info.width] = [u16(bytes, i + 5), u16(bytes, i + 7)];
     if (marker === 0xda) break;
     i += 2 + length;
   }
-  return { markers, appIds, width, height };
+  return info;
 }
 
 /** True if the bytes contain this text anywhere. */
