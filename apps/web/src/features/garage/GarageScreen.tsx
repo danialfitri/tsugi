@@ -10,7 +10,13 @@ import { VehicleForm } from './VehicleForm.tsx';
 function StatusSummary({ vehicleId }: { vehicleId: string }) {
   const { t } = useTranslation();
   const data = useVehicleData(vehicleId);
-  if (!data) return null;
+  // Keep the line's height while loading, so the cards below do not jump when it arrives.
+  if (!data)
+    return (
+      <div className="vehicle-card-meta" aria-hidden="true">
+        <span className="chip is-placeholder">&nbsp;</span>
+      </div>
+    );
   const { currentKm, entries } = scheduleFor(data);
   const overdue = entries.filter((e) => e.status === 'overdue').length;
   const soon = entries.filter((e) => e.status === 'dueSoon').length;

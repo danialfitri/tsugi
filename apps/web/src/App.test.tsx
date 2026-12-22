@@ -27,6 +27,14 @@ describe('Garage', () => {
     expect(screen.getByText('42,000 km')).toBeInTheDocument();
   });
 
+  it('keeps room for each car\'s status line while it loads, so the list does not jump', async () => {
+    await seedCar();
+    const { container } = render(<App />);
+    await screen.findByText('Example Motors Hatch');
+    // Present from the first paint of the card: a hidden placeholder first, then the real line.
+    expect(container.querySelector('.vehicle-card .vehicle-card-meta')).not.toBeNull();
+  });
+
   it('shows form errors instead of saving bad input', async () => {
     const user = userEvent.setup();
     render(<App />);

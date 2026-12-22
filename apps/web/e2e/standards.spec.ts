@@ -235,3 +235,32 @@ test('meets the install criteria: manifest, icons, start URL and a service worke
     ),
   ).toBe(true);
 });
+
+test('the garage does not jump while each vehicle’s status loads (layout shift under 0.1)', async ({
+  page,
+}) => {
+  await addVehicle(page);
+  for (const model of ['Second', 'Third']) {
+    await page.goto('/#/');
+    await page.getByRole('button', { name: /add/i }).first().click();
+    await page.getByLabel('Make').fill('Example Motors');
+    await page.getByLabel('Model').fill(model);
+    await page.getByLabel('Year').fill('2020');
+    await page.getByLabel(/odometer now/i).fill('42000');
+    await page.getByRole('button', { name: 'Add to garage' }).click();
+    await expect(page.getByRole('heading', { name: "What's due next" })).toBeVisible();
+  }
+  await page.goto('/#/');
+  await page.reload();
+  const shift = await page.evaluate(
+    () =>
+      new Promise<number>((resolve) => {
+        let total = 0;
+        new PerformanceObserver((list) =>
+          list.getEntries().forEach((e) => (total += (e as unknown as { value: number }).value)),
+        ).observe({ type: 'layout-shift', buffered: true });
+        setTimeout(() => resolve(total), 2000);
+      }),
+  );
+  expect(shift).toBeLessThan(0.1);
+});

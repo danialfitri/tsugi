@@ -344,6 +344,10 @@ a {
   min-width: 0;
 }
 
+.chip.is-placeholder {
+  visibility: hidden;
+}
+
 .vehicle-card-year {
   font-size: 0.8rem;
   color: var(--text-3);
