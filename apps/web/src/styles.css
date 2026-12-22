@@ -1053,6 +1053,19 @@ a {
   align-self: flex-start;
 }
 
+.photo-item {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.photo-remove {
+  justify-content: center;
+  inline-size: 72px;
+  min-block-size: 44px;
+  padding: 0;
+}
+
 .photo-row {
   display: flex;
   flex-wrap: wrap;
@@ -1491,4 +1504,20 @@ a {
   cursor: pointer;
   padding: 12px 0;
   text-decoration: underline;
+}
+
+.write-error {
+  position: fixed;
+  inset-inline: 12px;
+  inset-block-end: calc(76px + env(safe-area-inset-bottom));
+  z-index: 30;
+  display: grid;
+  gap: 8px;
+  max-inline-size: 560px;
+  margin-inline: auto;
+  padding: 12px 14px;
+  border: 1px solid var(--overdue);
+  border-radius: 12px;
+  background: var(--surface-solid);
+  color: var(--text);
 }

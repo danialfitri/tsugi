@@ -6,6 +6,7 @@ import { exportAll, importAll } from '../../db/repo.ts';
 import { importWarnings } from '../../db/backup.ts';
 import { todayIso } from '../../lib/format.ts';
 import { Icon } from '../../ui/Icon.tsx';
+import { track } from '../../ui/WriteError.tsx';
 
 function downloadJson(filename: string, data: unknown): void {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -47,7 +48,7 @@ function ExportControls() {
         />
         {t('settings.includePhotos')}
       </label>
-      <button type="button" className="button" onClick={() => void onExport()}>
+      <button type="button" className="button" onClick={() => void track(onExport())}>
         <Icon name="download" /> {t('settings.export')}
       </button>
     </div>

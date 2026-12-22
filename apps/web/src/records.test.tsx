@@ -104,6 +104,24 @@ describe('Fluids and parts register', () => {
     await waitFor(async () => expect(await db.registerEntries.count()).toBe(0));
   });
 
+  it('tells the user when deleting an entry fails', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    await seedCar();
+    await addRegisterEntry({
+      id: 'e',
+      vehicleId: 'car-1',
+      category: 'wipers',
+      date: '2025-01-01',
+      odometerKm: 41_000,
+    });
+    vi.spyOn(db.registerEntries, 'delete').mockRejectedValue(new Error('storage blocked'));
+    open('#/vehicle/car-1/register');
+    await user.click(await screen.findByRole('button', { name: 'Delete entry' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('That change could not be saved');
+    expect(await db.registerEntries.count()).toBe(1);
+  });
+
   it('adds a receipt photo through the picker', async () => {
     const user = userEvent.setup();
     vi.spyOn(photos, 'preparePhoto').mockResolvedValue({

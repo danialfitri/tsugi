@@ -3,6 +3,7 @@ import type { ServiceItem } from '@tsugi/schema';
 import { useTranslation } from 'react-i18next';
 import { setItemApplicable } from '../../db/repo.ts';
 import { DueRing } from '../../ui/DueRing.tsx';
+import { track } from '../../ui/WriteError.tsx';
 
 interface DueRowProps {
   entry: ScheduleEntry;
@@ -36,7 +37,7 @@ function DueRow({ entry, item, onLog, onEditInterval }: DueRowProps) {
         <button
           type="button"
           className="button small ghost"
-          onClick={() => void setItemApplicable(item.id, false)}
+          onClick={() => void track(setItemApplicable(item.id, false))}
         >
           {t('due.notApplicable')}
         </button>
@@ -88,7 +89,7 @@ export function NotApplicableList({ items }: { items: ServiceItem[] }) {
             <button
               type="button"
               className="button small ghost"
-              onClick={() => void setItemApplicable(item.id, true)}
+              onClick={() => void track(setItemApplicable(item.id, true))}
             >
               {t('due.restore')}
             </button>

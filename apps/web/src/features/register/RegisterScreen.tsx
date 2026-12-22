@@ -8,6 +8,7 @@ import { Icon } from '../../ui/Icon.tsx';
 import { PhotoThumb } from '../../ui/Photos.tsx';
 import { VehiclePage } from '../../ui/VehiclePage.tsx';
 import { RegisterForm } from './RegisterForm.tsx';
+import { track } from '../../ui/WriteError.tsx';
 
 function pressureText(kpa: number | undefined, unit: string): string | undefined {
   if (kpa === undefined) return undefined;
@@ -44,7 +45,7 @@ function EntryItem({ entry, unit }: { entry: RegisterEntry; unit: 'km' | 'mi' })
   const { t } = useTranslation();
   const title = [entry.brand, entry.product, entry.spec].filter(Boolean).join(' · ');
   const onDelete = () => {
-    if (window.confirm(t('register.deleteConfirm'))) void deleteRegisterEntry(entry.id);
+    if (window.confirm(t('register.deleteConfirm'))) void track(deleteRegisterEntry(entry.id));
   };
   return (
     <li>

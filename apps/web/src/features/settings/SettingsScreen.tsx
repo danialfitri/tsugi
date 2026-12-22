@@ -5,6 +5,7 @@ import { saveSettings } from '../../db/repo.ts';
 import { Icon } from '../../ui/Icon.tsx';
 import { Segmented, SelectField } from '../../ui/fields.tsx';
 import { DataSection } from './DataSection.tsx';
+import { track } from '../../ui/WriteError.tsx';
 
 const CURRENCIES = [
   'USD',
@@ -36,7 +37,7 @@ function PreferencesSection() {
       <Segmented<DistanceUnit>
         label={t('settings.units')}
         value={settings.distanceUnit}
-        onChange={(distanceUnit) => void saveSettings({ distanceUnit })}
+        onChange={(distanceUnit) => void track(saveSettings({ distanceUnit }))}
         options={[
           { value: 'km', label: t('units.km') },
           { value: 'mi', label: t('units.mi') },
@@ -46,13 +47,13 @@ function PreferencesSection() {
       <SelectField
         label={t('settings.currency')}
         value={settings.currency}
-        onChange={(currency) => void saveSettings({ currency })}
+        onChange={(currency) => void track(saveSettings({ currency }))}
         options={CURRENCIES.map((code) => ({ value: code, label: code }))}
       />
       <Segmented<PressureUnit>
         label={t('settings.pressure')}
         value={settings.pressureUnit}
-        onChange={(pressureUnit) => void saveSettings({ pressureUnit })}
+        onChange={(pressureUnit) => void track(saveSettings({ pressureUnit }))}
         options={PRESSURE_UNITS.map((u) => ({ value: u, label: u }))}
       />
     </section>

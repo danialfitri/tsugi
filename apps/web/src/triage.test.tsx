@@ -132,6 +132,15 @@ describe('Issue triage and mechanic brief', () => {
     expect((await screen.findAllByRole('alert'))[0]).toHaveTextContent(/Stop now/);
   });
 
+  it('tells the user when the safety answer cannot be saved', async () => {
+    const user = userEvent.setup();
+    await seedIssue({ redFlags: undefined, dtcCodes: [] });
+    vi.spyOn(db.issues, 'put').mockRejectedValue(new Error('storage blocked'));
+    open('#/vehicle/car-1/issue/i1');
+    await user.click(await screen.findByLabelText('None of these'));
+    expect(await screen.findByText(/That change could not be saved/)).toBeInTheDocument();
+  });
+
   it('shows a saved answer as one line that can be changed', async () => {
     const user = userEvent.setup();
     await seedIssue({ symptoms: 'Wipers streak', dtcCodes: [], title: 'Wipers' });

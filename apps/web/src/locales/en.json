@@ -6,7 +6,9 @@
     "loading": "Loading…",
     "errorTitle": "Something went wrong",
     "errorBody": "This screen could not be shown. Your data on this device is safe. Reload to try again, or go back.",
-    "reload": "Reload"
+    "reload": "Reload",
+    "writeFailed": "That change could not be saved. The browser's storage may be full or blocked. Try again, and if it keeps happening, export your data from Settings.",
+    "dismiss": "Dismiss"
   },
   "common": {
     "close": "Close",
@@ -149,7 +151,8 @@
     "add": "Add photo",
     "addReceipt": "Add receipt photo",
     "privacy": "Photos are shrunk and stripped of location and camera details, and stay on this device.",
-    "failed": "That photo could not be added. Try a different one."
+    "failed": "A photo could not be added. Try a different one.",
+    "remove": "Remove photo {{name}}"
   },
   "register": {
     "title": "Fluids & parts",

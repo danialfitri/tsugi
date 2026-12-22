@@ -6,6 +6,7 @@ import { GarageScreen } from './features/garage/GarageScreen.tsx';
 import { VehicleScreen } from './features/vehicle/VehicleScreen.tsx';
 import { type Route, href, useRoute } from './lib/route.ts';
 import { Icon, type IconName } from './ui/Icon.tsx';
+import { WriteErrorNotice } from './ui/WriteError.tsx';
 
 // Screens beyond the garage load on demand, so the first screen appears quickly.
 const SettingsScreen = lazy(async () => ({
@@ -174,6 +175,7 @@ export function App() {
           <Screen route={route} />
         </Suspense>
       </ErrorBoundary>
+      <WriteErrorNotice />
       <TabBar route={route} />
     </div>
   );

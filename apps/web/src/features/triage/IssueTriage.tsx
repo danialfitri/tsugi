@@ -7,6 +7,7 @@ import { setIssueRedFlags } from '../../db/records.ts';
 import { Notice } from '../../ui/fields.tsx';
 import { RedFlagCheck, RedFlagSummary, focusRedFlagCheck } from './RedFlagCheck.tsx';
 import { useTriageView } from './useTriageView.tsx';
+import { track } from '../../ui/WriteError.tsx';
 
 /** The words triage reads for an issue: title, symptoms and when it happens. */
 export function issueText(issue: Issue, condition: (key: string) => string): string {
@@ -45,14 +46,14 @@ export function IssueTriage({ issue }: { issue: Issue }) {
   const [draft, setDraft] = useState<RedFlagAnswer | undefined>(issue.redFlags);
   const onWorse = () => {
     setDraft(undefined);
-    void saveRedFlags(issue, undefined);
+    void track(saveRedFlags(issue, undefined));
     setEditing(true);
     setTimeout(focusRedFlagCheck);
   };
   const { before, after } = useTriageView(text, issue.redFlags, onWorse, codeLevel(issue.dtcCodes));
   const onAnswer = (answer: RedFlagAnswer | undefined) => {
     setDraft(answer);
-    void saveRedFlags(issue, answer);
+    void track(saveRedFlags(issue, answer));
     // Ticking a danger sign keeps the list open so more can be ticked.
     if (answer?.kind !== 'flags') setEditing(false);
   };

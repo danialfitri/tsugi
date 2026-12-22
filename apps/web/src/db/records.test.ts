@@ -4,7 +4,7 @@ import { seedCar } from '../test/fixtures.ts';
 import { exportAll, importAll } from './backup.ts';
 import { db } from './db.ts';
 import { InputError } from './parse.ts';
-import { deletePhoto, getPhotoBlob, savePhoto } from './photos.ts';
+import { deletePhoto, deleteUnreferencedPhotos, getPhotoBlob, savePhoto } from './photos.ts';
 import {
   addIssueNote,
   addRegisterEntry,
@@ -129,6 +129,18 @@ describe('photos', () => {
     expect((await getPhotoBlob('p1'))?.size).toBe(3);
     await deletePhoto('p1');
     expect(await getPhotoBlob('p1')).toBeUndefined();
+  });
+
+  it('deletes only the photos no saved record points to', async () => {
+    const kept = await savePhoto(photoMeta, new Blob([new Uint8Array([1])]));
+    await savePhoto({ ...photoMeta, id: 'p2' }, new Blob([new Uint8Array([2])]));
+    await savePhoto({ ...photoMeta, id: 'p3' }, new Blob([new Uint8Array([3])]));
+    await saveIssue({ ...issue, photos: [kept] });
+    await deleteUnreferencedPhotos(['p1', 'p2']);
+    expect(await getPhotoBlob('p1')).toBeDefined();
+    expect(await getPhotoBlob('p2')).toBeUndefined();
+    // Photos not named are never touched, even if unreferenced (another form may hold them).
+    expect(await getPhotoBlob('p3')).toBeDefined();
   });
 });
 

@@ -11,6 +11,7 @@ import { VehiclePage } from '../../ui/VehiclePage.tsx';
 import { codeLevel, issueText, saveRedFlags } from './IssueTriage.tsx';
 import { Notice } from '../../ui/fields.tsx';
 import { RedFlagCheck } from './RedFlagCheck.tsx';
+import { track } from '../../ui/WriteError.tsx';
 
 function useBrief(data: VehicleData, issue: Issue, showPrivate: boolean): MechanicBrief {
   const { t } = useTranslation();
@@ -151,7 +152,7 @@ function BriefView({ data, issue }: { data: VehicleData; issue: Issue }) {
   if (!issue.redFlags) {
     return (
       <>
-        <RedFlagCheck value={undefined} onChange={(a) => void saveRedFlags(issue, a)} />
+        <RedFlagCheck value={undefined} onChange={(a) => void track(saveRedFlags(issue, a))} />
         <Notice tone="info">{t('redFlags.required')}</Notice>
       </>
     );

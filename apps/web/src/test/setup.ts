@@ -4,6 +4,7 @@ import { cleanup } from '@testing-library/react';
 import { afterEach, beforeEach, vi } from 'vitest';
 import { db } from '../db/db.ts';
 import '../i18n.ts';
+import { clearWriteFailure } from '../ui/WriteError.tsx';
 
 beforeEach(async () => {
   await db.delete();
@@ -16,4 +17,5 @@ beforeEach(async () => {
 
 afterEach(() => {
   cleanup();
+  clearWriteFailure();
 });

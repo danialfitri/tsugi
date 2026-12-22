@@ -10,6 +10,7 @@ import { VehiclePage } from '../../ui/VehiclePage.tsx';
 import { Segmented, TextField } from '../../ui/fields.tsx';
 import { IssueTriage } from '../triage/IssueTriage.tsx';
 import { IssueForm } from './IssueForm.tsx';
+import { track } from '../../ui/WriteError.tsx';
 
 function Detail({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -109,7 +110,7 @@ function IssueTools({ issue, onEdit }: { issue: Issue; onEdit: () => void }) {
       <button type="button" className="button" onClick={onEdit}>
         <Icon name="edit" /> {t('issues.edit')}
       </button>
-      <button type="button" className="button danger" onClick={() => void onDelete()}>
+      <button type="button" className="button danger" onClick={() => void track(onDelete())}>
         <Icon name="trash" /> {t('issues.delete')}
       </button>
     </div>
@@ -138,7 +139,7 @@ export function IssueScreen({ vehicleId, issueId }: IssueScreenProps) {
             <Segmented
               label={t('issues.statusLabel')}
               value={issue.status}
-              onChange={(s) => void setIssueStatus(issue.id, IssueStatus.parse(s))}
+              onChange={(s) => void track(setIssueStatus(issue.id, IssueStatus.parse(s)))}
               options={IssueStatus.options.map((s) => ({
                 value: s,
                 label: t(`issues.status.${s}`),

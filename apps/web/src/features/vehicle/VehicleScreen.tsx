@@ -12,6 +12,7 @@ import { History } from './History.tsx';
 import { IntervalForm } from './IntervalForm.tsx';
 import { OdometerForm } from './OdometerForm.tsx';
 import { ServiceForm } from './ServiceForm.tsx';
+import { track } from '../../ui/WriteError.tsx';
 
 type Panel =
   | { kind: 'service'; itemId?: string }
@@ -45,7 +46,7 @@ function VehicleHeader({ vehicle, onEdit }: { vehicle: Vehicle; onEdit: () => vo
         <button type="button" className="icon-button" onClick={onEdit}>
           <Icon name="edit" label={t('vehicle.edit')} />
         </button>
-        <button type="button" className="icon-button danger" onClick={() => void onDelete()}>
+        <button type="button" className="icon-button danger" onClick={() => void track(onDelete())}>
           <Icon name="trash" label={t('vehicle.delete')} />
         </button>
       </div>

@@ -17,3 +17,24 @@ export async function getPhotoBlob(id: string): Promise<Blob | undefined> {
 export async function deletePhoto(id: string): Promise<void> {
   await db.photos.delete(id);
 }
+
+/**
+ * Deletes those of the given photos that no saved record points to. Used when a form with a
+ * photo picker closes, so photos picked and then removed, or picked in a cancelled form, do
+ * not stay in storage.
+ */
+export async function deleteUnreferencedPhotos(ids: readonly string[]): Promise<void> {
+  if (ids.length === 0) return;
+  await db.transaction(
+    'rw',
+    [db.photos, db.issues, db.serviceRecords, db.registerEntries],
+    async () => {
+      const used = new Set<string>();
+      const add = (refs: readonly LocalFileRef[]) => refs.forEach((r) => used.add(r.id));
+      await db.issues.each((i) => add(i.photos));
+      await db.serviceRecords.each((r) => add(r.attachments));
+      await db.registerEntries.each((e) => add(e.attachments));
+      await db.photos.bulkDelete(ids.filter((id) => !used.has(id)));
+    },
+  );
+}

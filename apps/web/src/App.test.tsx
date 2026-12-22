@@ -125,6 +125,19 @@ describe('Vehicle page', () => {
 });
 
 describe('Settings', () => {
+  it('says so when a change cannot be saved, instead of failing silently', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(db.settings, 'put').mockRejectedValue(new Error('QuotaExceededError'));
+    window.location.hash = '#/settings';
+    render(<App />);
+    await user.click(await screen.findByRole('radio', { name: 'Miles' }));
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('That change could not be saved');
+    expect(alert).toHaveTextContent('QuotaExceededError');
+    await user.click(within(alert).getByRole('button', { name: 'Dismiss' }));
+    expect(screen.queryByText(/could not be saved/)).toBeNull();
+  });
+
   it('saves the unit and currency', async () => {
     const user = userEvent.setup();
     window.location.hash = '#/settings';
