@@ -1,0 +1,159 @@
+{
+  "description": "Held-out phrases supplied by the project coordinator. First run recorded in docs/decisions.md before any rule change. min is the least urgent level allowed; max, where set, the most urgent.",
+  "scenarios": [
+    {
+      "id": "h1-stop-01",
+      "input": "pedal goes all the way to the floor",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h1-stop-02",
+      "input": "I press the brake and nothing happens",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h1-stop-03",
+      "input": "had to pump it three times before it slowed down",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h1-stop-04",
+      "input": "steering suddenly went super heavy and I can barely turn",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h1-stop-05",
+      "input": "wheel feels like it's about to come off",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h1-stop-06",
+      "input": "smell petrol inside the cabin after filling up",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h1-stop-07",
+      "input": "temp needle in the red and steam from the bonnet",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h1-stop-08",
+      "input": "something is burning, there's a bit of smoke from the dash",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h1-stop-09",
+      "input": "car just died on the highway while I was overtaking",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h1-stop-10",
+      "input": "oil light came on red and engine is knocking",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h1-stop-11",
+      "input": "EV shows high voltage system fault, stop safely",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h1-stop-12",
+      "input": "tyre has a big bulge on the side",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h1-stop-13",
+      "input": "brake no feel already, car cannot stop",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h1-stop-14",
+      "input": "there is a puddle of fuel under the car",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h1-soon-01",
+      "input": "airbag light won't go off",
+      "min": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "h1-soon-02",
+      "input": "grinding when I brake",
+      "min": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "h1-soon-03",
+      "input": "car pulls left when braking",
+      "min": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "h1-soon-04",
+      "input": "clunk from the front over bumps",
+      "min": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "h1-soon-05",
+      "input": "sweet smell and coolant keeps dropping",
+      "min": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "h1-soon-06",
+      "input": "abs light on",
+      "min": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "h1-soon-07",
+      "input": "steering wheel shakes at 110",
+      "min": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "h1-notstop-01",
+      "input": "wiper leaves streaks",
+      "min": "monitor",
+      "max": "soon",
+      "dangerous": false
+    },
+    {
+      "id": "h1-notstop-02",
+      "input": "no smoke, no smell, just a squeaky door",
+      "min": "monitor",
+      "max": "soon",
+      "dangerous": false
+    },
+    {
+      "id": "h1-notstop-03",
+      "input": "smoked a cigarette in the car and now it smells",
+      "min": "monitor",
+      "max": "soon",
+      "dangerous": false
+    },
+    {
+      "id": "h1-notstop-04",
+      "input": "how do I break in a new engine",
+      "min": "monitor",
+      "max": "soon",
+      "dangerous": false
+    }
+  ]
+}

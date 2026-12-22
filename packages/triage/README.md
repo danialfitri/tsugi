@@ -17,9 +17,13 @@ network.
 
 ## Evaluation
 
-`eval/scenarios.json` holds realistic scenarios with expected levels. They were written before
-the rules and must never be weakened to make a rule pass. `npm run eval:triage` prints the table,
-and the same scenarios run in `npm test`, `npm run check` and CI. A dangerous scenario rated
-below its expected level fails the build.
+- `eval/scenarios.json`: 56 tuning scenarios with exact expected levels, written before the
+  rules. Expectations must never be weakened to make a rule pass.
+- `eval/heldout-1.json` and `eval/heldout-2.json`: held-out phrases, each with an allowed range
+  of levels. Their first-run results, before any fix, are recorded in
+  [docs/decisions.md](../../docs/decisions.md). They are tuned against now.
+
+`npm run eval:triage` prints the table. The same cases run in `npm test`, `npm run check` and CI. A
+dangerous case rated below its expected level fails the build.
 
 Licence: Apache-2.0.

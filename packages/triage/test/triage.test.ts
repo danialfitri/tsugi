@@ -86,3 +86,26 @@ describe('triage', () => {
       ).toBe(true);
   });
 });
+
+describe('safety floor', () => {
+  it('never returns monitor when a safety word appears that no rule understood', () => {
+    const result = triage({ text: 'brake pedal is mushy and the aircon smells musty' });
+    expect(result.level).not.toBe('monitor');
+  });
+
+  it('raises a minor match to soon with follow-ups when a safety word is present', () => {
+    const result = triage({ text: 'wipers streak and the steering feels odd' });
+    expect(result.level).toBe('soon');
+    expect(result.uncertain).toBe(true);
+    expect(result.followUps.length).toBeGreaterThan(0);
+  });
+
+  it('ignores negated or normal safety words', () => {
+    expect(triage({ text: 'wipers streak, brakes are fine' }).level).toBe('monitor');
+    expect(triage({ text: 'radio broken, not smoking at all' }).level).toBe('monitor');
+  });
+
+  it('does not correct short real words into other words', () => {
+    expect(correctWord('mushy', VOCABULARY)).toBe('mushy');
+  });
+});

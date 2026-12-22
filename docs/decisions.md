@@ -114,3 +114,65 @@ does not wait for the explainers, fault codes or record forms.
   professional inspection only.
 - **Brief privacy**: plate, VIN and the names of who did the work are hidden unless the owner
   ticks "Show plate, VIN and names" for that brief.
+
+## 2026-12-22: Held-out triage check, first run recorded before any change
+
+The 56 tuning scenarios pass, but the rules were written against them. To see how they
+generalise, 25 phrases supplied by the project coordinator were run **once, before any rule
+change**. First-run result (rules at commit df1d075):
+
+- **18 of 25 met their expected level.**
+- **6 of 14 "stop now" phrases were under-triaged to "get checked soon"** (none fell to
+  "monitor", because anything unrecognised defaults to "soon"):
+  - "I press the brake and nothing happens"
+  - "had to pump it three times before it slowed down"
+  - "wheel feels like it's about to come off"
+  - "car just died on the highway while I was overtaking"
+  - "brake no feel already, car cannot stop"
+  - "there is a puddle of fuel under the car"
+- 1 over-triage: "smoked a cigarette in the car and now it smells" was rated "stop now".
+- 7 of 7 "at least get checked soon" passed, but "sweet smell and coolant keeps dropping" passed
+  only through the uncertain default, not through a rule.
+
+Fixes were made as general rules (brake with "nothing", "no feel", pumping, "cannot stop";
+wheels "coming off"; the engine dying or cutting out while driving; fuel puddles; tobacco smoke;
+coolant dropping or a sweet smell). The phrases are now in `eval/heldout.json`, which runs in CI.
+The second measurement is recorded below.
+
+### Second held-out measurement (my own 20 paraphrases)
+
+After the first fixes I wrote 20 new phrases of my own (`eval/heldout-2.json`: 12 stop, 5 soon,
+3 must-not-be-stop) and ran them **once before changing anything**. Caveat: I wrote them knowing
+how the rules work, so this measures generalisation less strictly than phrases from someone
+else would.
+
+- **13 of 20 met their expected level.**
+- **7 of 12 "stop now" phrases were missed.** One was a serious miss: "brake pedal is mushy and
+  goes down slowly at the lights" was rated **monitor**. Typo correction turned "mushy" into
+  "musty", which then matched the A/C smell rule. The other six fell to "get checked soon":
+  "I can hardly turn the wheel, power steering gone", "strong gas smell when I park in the
+  garage", "engine temperature warning is flashing and the fan is roaring", "lost all
+  acceleration on the expressway", "tread is peeling off the tyre" and "engine stalled in the
+  fast lane and won't restart".
+- 5 of 5 "soon" and 3 of 3 "must not be stop" passed.
+
+General fixes:
+
+- **Typo correction** now ignores words shorter than 6 letters, because short real words are too
+  easily turned into other real words.
+- **Safety floor**: if a safety word (brake, pedal, steering, tyre, smoke, burn, flame, fire,
+  overheat, temperature, stall, airbag, ABS) appears, not negated and not described as normal,
+  the result is never "monitor". It becomes "get checked soon" with the follow-up questions. A
+  minor match can no longer hide a safety problem that no rule understood.
+- More synonyms: gas means fuel; temp means temperature; acceleration means power; expressway
+  and freeway mean highway; mushy and squishy mean soft. Also added: stalling or dying in any
+  driving context, peeling tread, and temperature warnings.
+
+After the fixes: 56 of 56 tuning cases, 25 of 25 first held-out cases and 20 of 20 second
+held-out cases pass, with 0 dangerous cases under-triaged. These are tuned results now, not
+held-out ones. The next honest measurement needs phrases nobody has tuned against, ideally
+from real owners.
+
+No expected level was changed. I agree with all the supplied levels. One remark: "how do I break
+in a new engine" is a question, not a symptom. Tsugi rates it "get checked soon" (unknown text),
+which stays within its allowed range but is not a meaningful answer.

@@ -34,6 +34,8 @@ const p = (text: string, confidence: Confidence = 'possible'): Possibility => ({
   confidence,
 });
 
+const WHILE_MOVING = ['highway', 'motorway', 'lane', 'overtake', 'driving', 'traffic', 'junction'];
+
 const STOP_RULES: Rule[] = [
   {
     id: 'brake-failure',
@@ -53,6 +55,15 @@ const STOP_RULES: Rule[] = [
       ['brake', 'failure'],
       ['brake', 'weak'],
       ['no brake'],
+      ['brake', 'nothing'],
+      ['brake', 'no feel'],
+      ['pedal', 'no feel'],
+      ['pump', 'slow'],
+      ['pump', 'brake'],
+      ['brake', 'pump'],
+      ['cannot stop'],
+      ['will not stop'],
+      ['not slow down'],
     ],
     area: 'brakes',
     possibilities: [
@@ -93,6 +104,10 @@ const STOP_RULES: Rule[] = [
       ['cannot steer'],
       ['steering', 'fail'],
       ['steering', 'not working'],
+      ['barely turn'],
+      ['cannot turn', 'wheel'],
+      ['power steering', 'gone'],
+      ['steering', 'gone'],
     ],
     area: 'steering',
     possibilities: [p('Power steering failure'), p('A worn or damaged steering part')],
@@ -104,7 +119,8 @@ const STOP_RULES: Rule[] = [
     advice:
       'Pull over, switch off, get everyone out and stand well away. If you see flames, call emergency services.',
     patterns: [['smoke'], ['flame'], ['fire'], ['burn']],
-    unless: ['exhaust', 'tailpipe'],
+    // Exhaust smoke has its own rule; tobacco smoke is not a vehicle fault.
+    unless: ['exhaust', 'tailpipe', 'cigarette', 'cigar', 'vape', 'tobacco'],
     possibilities: [
       p('An electrical fault'),
       p('Oil or fluid leaking onto hot parts'),
@@ -137,6 +153,9 @@ const STOP_RULES: Rule[] = [
       ['smell', 'fuel'],
       ['fuel', 'leak'],
       ['fuel', 'drip'],
+      ['puddle', 'fuel'],
+      ['fuel', 'puddle'],
+      ['pool', 'fuel'],
     ],
     area: 'fuel',
     possibilities: [p('A leaking fuel line or seal'), p('A damaged tank or filler')],
@@ -154,6 +173,9 @@ const STOP_RULES: Rule[] = [
       ['gauge', 'red'],
       ['steam'],
       ['coolant', 'boil'],
+      ['temperature', 'warning'],
+      ['temperature', 'light'],
+      ['temperature', 'flash'],
     ],
     possibilities: [
       p('Low coolant or a leak', 'common'),
@@ -185,8 +207,12 @@ const STOP_RULES: Rule[] = [
       ['not accelerate'],
       ['reduced', 'power'],
       ['limp', 'mode'],
-      ['stall', 'highway'],
-      ['stall', 'motorway'],
+      ...WHILE_MOVING.flatMap((road) => [
+        ['stall', road],
+        ['die', road],
+        ['cut out', road],
+      ]),
+      ['engine', 'cut out'],
     ],
     possibilities: [
       p('A fuel delivery problem'),
@@ -224,6 +250,8 @@ const STOP_RULES: Rule[] = [
       ['blow out'],
       ['puncture'],
       ['tyre', 'cord'],
+      ['tread', 'peel'],
+      ['tyre', 'peel'],
     ],
     area: 'tyres',
     possibilities: [p('Impact damage'), p('A puncture')],
@@ -233,7 +261,13 @@ const STOP_RULES: Rule[] = [
     level: 'stop',
     title: 'Wheel may be loose',
     advice: 'Stop straight away. A loose wheel can come off.',
-    patterns: [['wheel', 'loose'], ['wobble'], ['wheel', 'nut']],
+    patterns: [
+      ['wheel', 'loose'],
+      ['wobble'],
+      ['wheel', 'nut'],
+      ['wheel', 'come off'],
+      ['wheel', 'fall off'],
+    ],
     area: 'suspension',
     possibilities: [p('Loose wheel nuts'), p('A failed wheel bearing or suspension part')],
   },
@@ -371,6 +405,9 @@ const SOON_RULES: Rule[] = [
       'Top up only when the engine is cold, and find out why it dropped. Watch the temperature gauge.',
     patterns: [
       ['coolant', 'low'],
+      ['coolant', 'drop'],
+      ['coolant', 'losing'],
+      ['sweet', 'smell'],
       ['coolant', 'below'],
       ['coolant', 'min'],
     ],
@@ -509,3 +546,24 @@ export const RULES: Rule[] = [...STOP_RULES, ...SOON_RULES, ...MONITOR_RULES];
 export const VOCABULARY: ReadonlySet<string> = new Set(
   RULES.flatMap((r) => [...r.patterns.flat(), ...(r.unless ?? [])]).flatMap((t) => t.split(' ')),
 );
+
+/**
+ * Words about safety-critical parts or hazards. If one appears, not negated and not described as
+ * normal, the result is never "monitor", even when a minor rule also matched: a minor match must
+ * not hide a safety problem that no rule understood.
+ */
+export const SAFETY_WORDS: ReadonlySet<string> = new Set([
+  'brake',
+  'pedal',
+  'steering',
+  'tyre',
+  'smoke',
+  'burn',
+  'flame',
+  'fire',
+  'overheat',
+  'temperature',
+  'stall',
+  'airbag',
+  'abs',
+]);

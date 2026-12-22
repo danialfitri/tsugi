@@ -4,6 +4,7 @@ import {
   type ProfessionalArea,
   RULES,
   type Rule,
+  SAFETY_WORDS,
   type TriageLevel,
   VOCABULARY,
 } from './rules.ts';
@@ -71,6 +72,19 @@ function ruleMatches(rule: Rule, clauses: Clause[]): boolean {
   );
 }
 
+/** A safety word that is not negated within the three words before it. */
+function mentionsSafetyWord(clauses: Clause[]): boolean {
+  return clauses.some(
+    (clause) =>
+      !clause.normal &&
+      clause.words.some(
+        (word, i) =>
+          SAFETY_WORDS.has(word) &&
+          !clause.words.slice(Math.max(0, i - 3), i).some((w) => NEGATORS.has(w)),
+      ),
+  );
+}
+
 function rulesFromAnswers(answers: TriageInput['answers']): Set<string> {
   return new Set(FOLLOW_UPS.filter((f) => answers?.[f.id] === 'yes').map((f) => f.ruleId));
 }
@@ -80,8 +94,13 @@ function unique<T>(items: T[], key: (item: T) => string): T[] {
   return items.filter((item) => !seen.has(key(item)) && seen.add(key(item)));
 }
 
-function pendingFollowUps(matched: Rule[], level: TriageLevel, input: TriageInput): FollowUp[] {
-  const vague = matched.length === 0 || matched.some((r) => r.askFollowUps);
+function pendingFollowUps(
+  matched: Rule[],
+  level: TriageLevel,
+  input: TriageInput,
+  floored: boolean,
+): FollowUp[] {
+  const vague = floored || matched.length === 0 || matched.some((r) => r.askFollowUps);
   if (level === 'stop' || !vague) return [];
   return FOLLOW_UPS.filter((f) => input.answers?.[f.id] === undefined);
 }
@@ -96,8 +115,10 @@ export function triage(input: TriageInput): TriageResult {
   const matched = RULES.filter((r) => fromAnswers.has(r.id) || ruleMatches(r, clauses)).sort(
     (a, b) => RANK[b.level] - RANK[a.level],
   );
-  const uncertain = matched.length === 0;
-  const level: TriageLevel = matched[0]?.level ?? 'soon';
+  const ruleLevel: TriageLevel = matched[0]?.level ?? 'soon';
+  const floored = ruleLevel === 'monitor' && mentionsSafetyWord(clauses);
+  const uncertain = matched.length === 0 || floored;
+  const level: TriageLevel = floored ? 'soon' : ruleLevel;
   return {
     level,
     headline: uncertain ? HEADLINES.uncertain : HEADLINES[level],
@@ -110,7 +131,7 @@ export function triage(input: TriageInput): TriageResult {
       matched.flatMap((r) => (r.area ? [r.area] : [])),
       (a) => a,
     ),
-    followUps: pendingFollowUps(matched, level, input),
+    followUps: pendingFollowUps(matched, level, input, floored),
     uncertain,
   };
 }

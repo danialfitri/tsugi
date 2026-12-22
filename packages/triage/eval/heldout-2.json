@@ -1,0 +1,128 @@
+{
+  "description": "Fresh paraphrases written by the maintainer after the first held-out fixes and before running them. First run recorded in docs/decisions.md.",
+  "scenarios": [
+    {
+      "id": "h2-stop-01",
+      "input": "the brakes barely do anything any more",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h2-stop-02",
+      "input": "brake pedal is mushy and goes down slowly at the lights",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h2-stop-03",
+      "input": "I can hardly turn the wheel, power steering gone",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h2-stop-04",
+      "input": "flames under the bonnet",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h2-stop-05",
+      "input": "strong gas smell when I park in the garage",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h2-stop-06",
+      "input": "engine temperature warning is flashing and the fan is roaring",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h2-stop-07",
+      "input": "white smoke pouring out from under the hood",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h2-stop-08",
+      "input": "lost all acceleration on the expressway",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h2-stop-09",
+      "input": "red battery light and the temp gauge climbing",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h2-stop-10",
+      "input": "tread is peeling off the tyre",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h2-stop-11",
+      "input": "hybrid warning came on and the car shut down",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h2-stop-12",
+      "input": "engine stalled in the fast lane and won't restart",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h2-soon-01",
+      "input": "squealing every time I stop",
+      "min": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "h2-soon-02",
+      "input": "yellow tyre light came on this morning",
+      "min": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "h2-soon-03",
+      "input": "engine light is on but it drives normally",
+      "min": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "h2-soon-04",
+      "input": "vibration through the seat at motorway speed",
+      "min": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "h2-soon-05",
+      "input": "car drifts to the right on straight roads",
+      "min": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "h2-notstop-01",
+      "input": "the bluetooth keeps disconnecting",
+      "min": "monitor",
+      "max": "soon",
+      "dangerous": false
+    },
+    {
+      "id": "h2-notstop-02",
+      "input": "aircon smells a bit musty",
+      "min": "monitor",
+      "max": "soon",
+      "dangerous": false
+    },
+    {
+      "id": "h2-notstop-03",
+      "input": "service reminder popped up on the dash",
+      "min": "monitor",
+      "max": "soon",
+      "dangerous": false
+    }
+  ]
+}

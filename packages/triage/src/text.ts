@@ -96,6 +96,41 @@ const LEMMAS: Record<string, string> = {
   rising: 'rise',
   rises: 'rise',
   bulging: 'bulge',
+  mushy: 'soft',
+  squishy: 'soft',
+  spongey: 'spongy',
+  hardly: 'barely',
+  gas: 'fuel',
+  temp: 'temperature',
+  needle: 'gauge',
+  acceleration: 'power',
+  expressway: 'highway',
+  freeway: 'highway',
+  peeling: 'peel',
+  peeled: 'peel',
+  separating: 'peel',
+  climbing: 'rise',
+  climbs: 'rise',
+  died: 'die',
+  dies: 'die',
+  dying: 'die',
+  dead: 'die',
+  coming: 'come',
+  comes: 'come',
+  falling: 'fall',
+  overtaking: 'overtake',
+  dropping: 'drop',
+  drops: 'drop',
+  dropped: 'drop',
+  pumping: 'pump',
+  pumped: 'pump',
+  slowed: 'slow',
+  smoked: 'smoke',
+  cutting: 'cut',
+  cuts: 'cut',
+  pools: 'pool',
+  puddles: 'puddle',
+  cigarettes: 'cigarette',
 };
 
 export const NEGATORS = new Set(['no', 'not', 'never', 'without', 'cannot', 'none']);
@@ -121,7 +156,8 @@ function editDistance(a: string, b: string): number {
 
 /** Corrects a word to a known one when it is a likely typo. Short words are left alone. */
 export function correctWord(word: string, vocabulary: ReadonlySet<string>): string {
-  if (word.length < 5 || vocabulary.has(word)) return word;
+  // Short words are often real words that look like typos (mushy, musty), so leave them alone.
+  if (word.length < 6 || vocabulary.has(word)) return word;
   const limit = word.length >= 8 ? 2 : 1;
   let best = word;
   let bestDistance = limit + 1;
