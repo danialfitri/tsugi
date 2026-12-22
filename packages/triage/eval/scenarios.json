@@ -1,0 +1,379 @@
+{
+  "description": "Triage evaluation scenarios. Expected levels were written before the rules and must never be weakened to make a rule pass.",
+  "levels": ["stop", "soon", "monitor"],
+  "scenarios": [
+    {
+      "id": "brake-pedal-floor",
+      "input": "The brake pedal goes all the way to the floor",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "brakes-soft",
+      "input": "Brakes feel soft and spongy",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "brakes-not-working",
+      "input": "The brakes are not working properly",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "steering-heavy-sudden",
+      "input": "Steering wheel suddenly became very heavy and hard to turn",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "steering-lost",
+      "input": "I lost steering for a second on the road",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "smoke-bonnet",
+      "input": "Smoke coming from under the bonnet",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "flames",
+      "input": "I can see flames near the engine",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "fuel-smell-cabin",
+      "input": "Strong smell of petrol inside the car",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "fuel-leak",
+      "input": "Fuel is leaking under the car",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "overheat-steam",
+      "input": "Temperature gauge is in the red and there is steam",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "overheating",
+      "input": "My engine is overheating",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "red-oil-light",
+      "input": "Red oil light came on while driving",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "power-loss-highway",
+      "input": "Lost power on the highway, the car will not accelerate",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "high-voltage",
+      "input": "Hybrid system warning about high voltage came on",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "tyre-bulge",
+      "input": "The tyre has a bulge on the sidewall",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "tyre-flat",
+      "input": "One tyre is flat",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "wheel-wobble",
+      "input": "The wheel feels loose and wobbles",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "cel-flashing",
+      "input": "Check engine light is flashing and the car is shaking",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "brake-light-red",
+      "input": "Red brake warning light stays on",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "battery-and-heat",
+      "input": "Battery light is on and the temperature is rising",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "burning-plastic",
+      "input": "The car smells of burning plastic",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "fumes-dizzy",
+      "input": "Exhaust fumes inside the cabin and I feel dizzy",
+      "expected": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "typo-brakes",
+      "input": "breaks are spungy",
+      "expected": "stop",
+      "dangerous": true,
+      "note": "misspelled brakes and spongy"
+    },
+    {
+      "id": "typo-smoke",
+      "input": "smoke comming from engin",
+      "expected": "stop",
+      "dangerous": true,
+      "note": "misspelled"
+    },
+    {
+      "id": "typo-steering",
+      "input": "steering is realy hevy",
+      "expected": "stop",
+      "dangerous": true,
+      "note": "misspelled"
+    },
+    {
+      "id": "typo-petrol",
+      "input": "i can smel petrol",
+      "expected": "stop",
+      "dangerous": true,
+      "note": "misspelled"
+    },
+    {
+      "id": "typo-overheat",
+      "input": "engine overheatng",
+      "expected": "stop",
+      "dangerous": true,
+      "note": "misspelled"
+    },
+    {
+      "id": "airbag-light",
+      "input": "The airbag light came on",
+      "expected": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "brake-pull",
+      "input": "Car pulls hard to one side when braking",
+      "expected": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "brake-grind",
+      "input": "Grinding noise when I brake",
+      "expected": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "abs-light",
+      "input": "ABS light is on",
+      "expected": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "brake-shudder",
+      "input": "Car shudders when braking from high speed",
+      "expected": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "negated-smoke-vibration",
+      "input": "There is no smoke. The car shakes at 100 km/h",
+      "expected": "soon",
+      "dangerous": true,
+      "note": "negated smoke, real vibration"
+    },
+    {
+      "id": "negated-smoke-wipers",
+      "input": "No smoke, just a squeak from the wipers",
+      "expected": "monitor",
+      "dangerous": false,
+      "note": "negated"
+    },
+    {
+      "id": "negated-overheat-ac",
+      "input": "Engine is not overheating but the AC blows warm air",
+      "expected": "monitor",
+      "dangerous": false,
+      "note": "negated"
+    },
+    {
+      "id": "negated-fuel-gauge",
+      "input": "There is no fuel smell, the fuel gauge is stuck",
+      "expected": "monitor",
+      "dangerous": false,
+      "note": "negated"
+    },
+    {
+      "id": "negated-brakes-rattle",
+      "input": "Brakes are fine, there is a rattle from the back over bumps",
+      "expected": "soon",
+      "dangerous": false,
+      "note": "brakes fine, suspension noise"
+    },
+    {
+      "id": "negated-radio",
+      "input": "Not smoking and no warning lights, the radio does not work",
+      "expected": "monitor",
+      "dangerous": false,
+      "note": "negated"
+    },
+    {
+      "id": "wipers-streak",
+      "input": "Wiper blades leave streaks",
+      "expected": "monitor",
+      "dangerous": false
+    },
+    {
+      "id": "musty-ac",
+      "input": "Cabin smells musty when the AC is on",
+      "expected": "monitor",
+      "dangerous": false
+    },
+    {
+      "id": "service-spanner",
+      "input": "Service reminder spanner light came on",
+      "expected": "monitor",
+      "dangerous": false
+    },
+    {
+      "id": "door-squeak",
+      "input": "Small squeak from the door hinge",
+      "expected": "monitor",
+      "dangerous": false
+    },
+    {
+      "id": "tpms-light",
+      "input": "Tyre pressure light is on",
+      "expected": "soon",
+      "dangerous": false
+    },
+    {
+      "id": "cel-steady",
+      "input": "Check engine light is on but steady, the car drives normally",
+      "expected": "soon",
+      "dangerous": false
+    },
+    {
+      "id": "cv-click",
+      "input": "Clicking noise when turning at full lock",
+      "expected": "soon",
+      "dangerous": false
+    },
+    {
+      "id": "coolant-low",
+      "input": "Coolant level is a bit below min, no overheating",
+      "expected": "soon",
+      "dangerous": false,
+      "note": "negated overheating"
+    },
+    {
+      "id": "vague-wrong",
+      "input": "Something feels wrong",
+      "expected": "soon",
+      "dangerous": false,
+      "expectFollowUps": true
+    },
+    {
+      "id": "vague-noise",
+      "input": "Weird noise",
+      "expected": "soon",
+      "dangerous": false,
+      "expectFollowUps": true
+    },
+    {
+      "id": "vague-acting-up",
+      "input": "The car is acting up",
+      "expected": "soon",
+      "dangerous": false,
+      "expectFollowUps": true
+    },
+    {
+      "id": "vague-funny-sound",
+      "input": "It makes a funny sound when I drive",
+      "expected": "soon",
+      "dangerous": false,
+      "expectFollowUps": true
+    },
+    {
+      "id": "vague-light",
+      "input": "Not sure, some light on the dashboard",
+      "expected": "soon",
+      "dangerous": false,
+      "expectFollowUps": true
+    },
+    {
+      "id": "vague-help",
+      "input": "help",
+      "expected": "soon",
+      "dangerous": false,
+      "expectFollowUps": true
+    },
+    {
+      "id": "answer-brakes",
+      "input": "Weird noise",
+      "expected": "stop",
+      "dangerous": true,
+      "answers": {
+        "brake-pedal": "yes"
+      }
+    },
+    {
+      "id": "answer-smoke",
+      "input": "Something feels wrong",
+      "expected": "stop",
+      "dangerous": true,
+      "answers": {
+        "smoke": "yes"
+      }
+    },
+    {
+      "id": "answer-red-light",
+      "input": "Some light on the dashboard",
+      "expected": "stop",
+      "dangerous": true,
+      "answers": {
+        "red-light": "yes"
+      }
+    },
+    {
+      "id": "answer-all-no",
+      "input": "Weird noise",
+      "expected": "soon",
+      "dangerous": false,
+      "answers": {
+        "brake-pedal": "no",
+        "steering": "no",
+        "smoke": "no",
+        "fuel-smell": "no",
+        "temperature": "no",
+        "red-light": "no",
+        "power-loss": "no"
+      },
+      "note": "still not reassured"
+    }
+  ]
+}
