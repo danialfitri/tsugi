@@ -11,6 +11,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@tsugi/dtc": "^0.0.0",
     "@tsugi/knowledge": "^0.0.0",
     "@tsugi/scheduler": "^0.0.0",
     "@tsugi/schema": "^0.0.0",

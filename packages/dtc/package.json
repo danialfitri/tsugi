@@ -1,0 +1,11 @@
+{
+  "name": "@tsugi/dtc",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Explains OBD-II fault code structure and common generic codes, in Tsugi's own words.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}
