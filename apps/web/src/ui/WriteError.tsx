@@ -7,13 +7,14 @@ import { InputError } from '../db/parse.ts';
  * show their own errors through useSubmit; everything else goes through track() so a failed
  * save is never silent.
  */
-let failure: string[] | undefined;
+let failure: { key: string; details: string[] } | undefined;
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((l) => l());
 
-export function reportWriteFailure(error: unknown): void {
-  failure =
+export function reportWriteFailure(error: unknown, key = 'app.writeFailed'): void {
+  const details =
     error instanceof InputError ? error.errors : [String((error as Error)?.message ?? error)];
+  failure = { key, details };
   notify();
 }
 
@@ -23,11 +24,11 @@ export function clearWriteFailure(): void {
 }
 
 /** Runs a write and reports it if it fails. Resolves either way. */
-export async function track(write: Promise<unknown>): Promise<void> {
+export async function track(write: Promise<unknown>, key?: string): Promise<void> {
   try {
     await write;
   } catch (error) {
-    reportWriteFailure(error);
+    reportWriteFailure(error, key);
   }
 }
 
@@ -38,16 +39,16 @@ const subscribe = (listener: () => void) => {
 
 export function WriteErrorNotice() {
   const { t } = useTranslation();
-  const details = useSyncExternalStore(subscribe, () => failure);
-  if (!details) return null;
+  const current = useSyncExternalStore(subscribe, () => failure);
+  if (!current) return null;
   return (
     <div className="write-error" role="alert">
-      <p>{t('app.writeFailed')}</p>
+      <p>{t(current.key)}</p>
       <details>
         <summary>{t('settings.importDetails')}</summary>
         <ul>
-          {details.map((d) => (
-            <li key={d}>{d}</li>
+          {current.details.map((d, i) => (
+            <li key={i}>{d}</li>
           ))}
         </ul>
       </details>

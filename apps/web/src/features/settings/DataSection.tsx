@@ -48,7 +48,11 @@ function ExportControls() {
         />
         {t('settings.includePhotos')}
       </label>
-      <button type="button" className="button" onClick={() => void track(onExport())}>
+      <button
+        type="button"
+        className="button"
+        onClick={() => void track(onExport(), 'app.exportFailed')}
+      >
         <Icon name="download" /> {t('settings.export')}
       </button>
     </div>
@@ -83,13 +87,13 @@ async function runImport(
 ): Promise<{ errors: string[]; message: string }> {
   const checked = parseExport(json);
   if (!checked.ok) return { errors: checked.errors, message: '' };
-  const warnings = await importWarnings(checked.value);
-  const text = [
-    t('settings.importConfirm'),
-    ...warnings.map((w) => t(`settings.importLoses.${w}`)),
-  ];
-  if (!window.confirm(text.join('\n\n'))) return { errors: [], message: '' };
   try {
+    const warnings = await importWarnings(checked.value);
+    const text = [
+      t('settings.importConfirm'),
+      ...warnings.map((w) => t(`settings.importLoses.${w}`)),
+    ];
+    if (!window.confirm(text.join('\n\n'))) return { errors: [], message: '' };
     await importAll(json);
     return {
       errors: [],
@@ -103,6 +107,15 @@ async function runImport(
 /** Bigger files are refused before reading, so the page does not freeze or run out of memory. */
 export const MAX_IMPORT_BYTES = 500 * 1024 * 1024;
 
+/** Reads the chosen file and imports it. Never throws: every failure comes back as errors. */
+async function readAndImport(file: File, t: Translate) {
+  if (file.size > MAX_IMPORT_BYTES) return { errors: [t('settings.importTooBig')], message: '' };
+  return file.text().then(
+    (json) => runImport(json, t),
+    (error: unknown) => ({ errors: [String(error)], message: '' }),
+  );
+}
+
 function ImportControls() {
   const { t } = useTranslation();
   const fileInput = useRef<HTMLInputElement>(null);
@@ -113,10 +126,7 @@ function ImportControls() {
     event.target.value = '';
     if (!file) return;
     setMessage('');
-    const outcome =
-      file.size > MAX_IMPORT_BYTES
-        ? { errors: [t('settings.importTooBig')], message: '' }
-        : await runImport(await file.text(), t);
+    const outcome = await readAndImport(file, t);
     setErrors(outcome.errors);
     setMessage(outcome.message);
   };

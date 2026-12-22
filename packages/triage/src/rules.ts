@@ -34,7 +34,18 @@ const p = (text: string, confidence: Confidence = 'possible'): Possibility => ({
   confidence,
 });
 
-const WHILE_MOVING = ['highway', 'motorway', 'lane', 'overtake', 'driving', 'traffic', 'junction'];
+const WHILE_MOVING = [
+  'highway',
+  'motorway',
+  'lane',
+  'overtake',
+  'driving',
+  'traffic',
+  'junction',
+  'bend',
+  'corner',
+  'roundabout',
+];
 
 const STOP_RULES: Rule[] = [
   {
@@ -113,10 +124,11 @@ const STOP_RULES: Rule[] = [
       ['steering', 'not respond'],
       ['wheel', 'not respond'],
       ['lost control'],
-      ['could not hold'],
-      ['cannot hold', 'car'],
-      ['could not control'],
-      ['cannot control'],
+      // "Could not hold it" only counts with a word about the car's direction, so that
+      // "the battery could not hold a charge" is not read as a steering failure.
+      ...['could not hold', 'cannot hold', 'could not control', 'cannot control'].flatMap((h) =>
+        ['side', 'lane', 'road', 'steer', 'steering', 'wheel', 'straight'].map((w) => [h, w]),
+      ),
     ],
     area: 'steering',
     possibilities: [p('Power steering failure'), p('A worn or damaged steering part')],
@@ -225,8 +237,7 @@ const STOP_RULES: Rule[] = [
         ['cut out', road],
       ]),
       ['engine', 'cut out'],
-      ['engine', 'cut off'],
-      ['engine', 'die', 'while'],
+      ['engine', 'cut off', 'while'],
     ],
     possibilities: [
       p('A fuel delivery problem'),

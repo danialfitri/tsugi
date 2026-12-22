@@ -19,11 +19,19 @@ test('an app update replaces the cached version and keeps every record', async (
   await expect
     .poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)))
     .toBe(true);
-  const before = await page.evaluate(
-    async () => (await navigator.serviceWorker.getRegistration())?.active?.scriptURL,
-  );
+  // Record when a new worker is found and when it takes control, to prove an update happened.
+  await page.evaluate(async () => {
+    const w = window as unknown as { __found: boolean; __took: boolean };
+    w.__found = false;
+    w.__took = false;
+    const reg = await navigator.serviceWorker.getRegistration();
+    reg?.addEventListener('updatefound', () => (w.__found = true));
+    navigator.serviceWorker.addEventListener('controllerchange', () => (w.__took = true));
+  });
   const original = readFileSync(swFile, 'utf8');
   try {
+    // Other tests running at the same moment may also see this update; it is harmless, because
+    // the file still works and only one cache entry changes.
     // Publish a "new version": change one precache revision. The length stays the same, because
     // the preview server remembers each file's size from when it started.
     writeFileSync(
@@ -36,7 +44,8 @@ test('an app update replaces the cached version and keeps every record', async (
         () =>
           page.evaluate(async () => {
             const reg = await navigator.serviceWorker.getRegistration();
-            return !reg?.installing && !reg?.waiting && Boolean(reg?.active);
+            const w = window as unknown as { __found: boolean; __took: boolean };
+            return w.__found && w.__took && !reg?.installing && !reg?.waiting;
           }),
         { timeout: 20_000 },
       )
@@ -45,7 +54,6 @@ test('an app update replaces the cached version and keeps every record', async (
     await page.reload();
     await expect(page.getByRole('heading', { name: 'Garage', exact: true })).toBeVisible();
     await expect(page.getByText('Example Motors Hatch')).toBeVisible();
-    expect(before).toBeTruthy();
   } finally {
     writeFileSync(swFile, original);
   }
@@ -71,7 +79,7 @@ test('two open tabs see each other’s changes and neither loses a record', asyn
     await expect(tab.getByRole('dialog')).toBeHidden();
   }
   for (const tab of [page, second]) {
-    await expect(tab.getByText('DOT 4', { exact: false }).first()).toBeVisible();
-    await expect(tab.getByText('DOT 4 LV', { exact: false }).first()).toBeVisible();
+    await expect(tab.getByText('DOT 4', { exact: true }).first()).toBeVisible();
+    await expect(tab.getByText('DOT 4 LV', { exact: true }).first()).toBeVisible();
   }
 });

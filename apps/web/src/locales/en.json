@@ -8,6 +8,7 @@
     "errorBody": "This screen could not be shown. Your data on this device is safe. Reload to try again, or go back.",
     "reload": "Reload",
     "writeFailed": "That change could not be saved. The browser's storage may be full or blocked. Try again, and if it keeps happening, export your data from Settings.",
+    "exportFailed": "The export could not be made. Nothing was changed on this device. Try again, or try without photos.",
     "dismiss": "Dismiss"
   },
   "common": {

@@ -12,13 +12,20 @@ function plainMessage(issue: z.core.$ZodIssue): string {
   if (issue.code === 'too_small' && issue.origin === 'string' && issue.minimum === 1) {
     return 'This is required';
   }
-  if (issue.code === 'too_small' && issue.origin === 'number') {
-    return `Must be ${String(issue.minimum)} or more`;
-  }
-  if (issue.code === 'too_big' && issue.origin === 'number') {
-    return `Must be ${String(issue.maximum)} or less`;
+  if ((issue.code === 'too_small' || issue.code === 'too_big') && issue.origin === 'number') {
+    return numberLimit(
+      issue.code === 'too_small',
+      issue.inclusive !== false,
+      issue.code === 'too_small' ? issue.minimum : issue.maximum,
+    );
   }
   return issue.message;
+}
+
+function numberLimit(atLeast: boolean, inclusive: boolean, limit: unknown): string {
+  const n = String(limit);
+  if (atLeast) return inclusive ? `Must be ${n} or more` : `Must be more than ${n}`;
+  return inclusive ? `Must be ${n} or less` : `Must be less than ${n}`;
 }
 
 /** Checks unknown input against a schema and returns readable error messages. */

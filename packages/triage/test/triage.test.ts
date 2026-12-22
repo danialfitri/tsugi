@@ -143,3 +143,26 @@ describe('stop rules', () => {
     expect(result.textLevel).toBe('stop');
   });
 });
+
+describe('review findings (22 Dec 2026)', () => {
+  it.each([
+    "the engine wouldn't stop smoking",
+    "it wouldn't stop leaking fuel",
+    "couldn't stop it overheating",
+  ])('"not stop" does not cancel the danger: %s', (text) => {
+    expect(triage({ text }).textLevel).toBe('stop');
+  });
+
+  it.each([
+    "battery couldn't hold a charge",
+    "car battery can't hold a charge",
+    "can't control the heater fan",
+    "couldn't hold idle",
+    'battery died while the engine was off',
+    "engine won't cut off",
+  ])('is not a steering or power-loss stop: %s', (text) => {
+    const ids = triage({ text }).matched.map((m) => m.id);
+    expect(ids).not.toContain('steering-loss');
+    expect(ids).not.toContain('power-loss');
+  });
+});

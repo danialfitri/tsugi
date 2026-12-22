@@ -172,6 +172,16 @@ describe('Settings', () => {
     expect(await screen.findByRole('status')).toHaveTextContent('Imported 0 vehicles.');
   });
 
+  it('says the export failed, not that a change could not be saved', async () => {
+    const user = userEvent.setup();
+    await seedCar();
+    vi.spyOn(db.weeklyChecks, 'toArray').mockRejectedValue(new Error('storage blocked'));
+    window.location.hash = '#/settings';
+    render(<App />);
+    await user.click(await screen.findByRole('button', { name: 'Export data' }));
+    expect(await screen.findByText(/The export could not be made/)).toBeInTheDocument();
+  });
+
   it('refuses a file too big to be an export without reading it', async () => {
     const user = userEvent.setup();
     await seedCar();

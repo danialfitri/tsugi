@@ -148,9 +148,15 @@ const NORMAL = new Set(['fine', 'ok', 'okay', 'normal', 'good']);
 /** How many words before a term a negator still applies to it ("no" in "no warning light"). */
 export const NEGATION_WINDOW = 3;
 
+/** After a negator, these flip it round: "would not stop smoking" still means smoking. */
+const NEGATION_BREAKERS = new Set(['stop', 'quit', 'keep', 'end']);
+
 /** A negator within the few words before position `i`. */
 export function negatedAt(words: string[], i: number): boolean {
-  return words.slice(Math.max(0, i - NEGATION_WINDOW), i).some((w) => NEGATORS.has(w));
+  for (let k = Math.max(0, i - NEGATION_WINDOW); k < i; k++) {
+    if (NEGATORS.has(words[k] ?? '') && !NEGATION_BREAKERS.has(words[k + 1] ?? '')) return true;
+  }
+  return false;
 }
 
 /**

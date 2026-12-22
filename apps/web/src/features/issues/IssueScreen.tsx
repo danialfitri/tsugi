@@ -64,8 +64,7 @@ function Timeline({ issue }: { issue: Issue }) {
   const onAdd = async (event: { preventDefault: () => void }) => {
     event.preventDefault();
     if (!note.trim()) return;
-    await addIssueNote(issue.id, todayIso(), note.trim());
-    setNote('');
+    await track(addIssueNote(issue.id, todayIso(), note.trim()).then(() => setNote('')));
   };
   return (
     <section aria-labelledby="timeline-heading">
@@ -139,7 +138,11 @@ export function IssueScreen({ vehicleId, issueId }: IssueScreenProps) {
             <Segmented
               label={t('issues.statusLabel')}
               value={issue.status}
-              onChange={(s) => void track(setIssueStatus(issue.id, IssueStatus.parse(s)))}
+              onChange={(s) =>
+                void track(
+                  Promise.resolve().then(() => setIssueStatus(issue.id, IssueStatus.parse(s))),
+                )
+              }
               options={IssueStatus.options.map((s) => ({
                 value: s,
                 label: t(`issues.status.${s}`),

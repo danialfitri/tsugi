@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Vehicle, validate, withoutPrivateDetails } from '../src/index.ts';
+import { ServiceItem, Vehicle, validate, withoutPrivateDetails } from '../src/index.ts';
 import { vehicleInput } from './fixtures.ts';
 
 describe('Vehicle', () => {
@@ -57,5 +57,19 @@ describe('plain error messages', () => {
     expect(result.errors).toContain('make: Keep this to 60 characters or fewer');
     expect(result.errors).toContain('model: This is required');
     expect(result.errors.some((e) => e.startsWith('year: Must be'))).toBe(true);
+  });
+});
+
+describe('plain error messages for limits that exclude the value', () => {
+  it('says "more than 0" when 0 itself is not allowed', () => {
+    const result = validate(ServiceItem, {
+      id: 'i',
+      vehicleId: 'v',
+      name: 'Oil',
+      category: 'engine',
+      intervalKm: 0,
+    });
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.errors).toContain('intervalKm: Must be more than 0');
   });
 });

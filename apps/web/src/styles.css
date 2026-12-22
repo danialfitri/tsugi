@@ -868,6 +868,12 @@ html {
     gap: 4px;
     padding: 0 10px;
   }
+
+  .tab > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 
 .tab.is-active {

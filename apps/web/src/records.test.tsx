@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { App } from './App.tsx';
 import { db } from './db/db.ts';
-import { addRegisterEntry } from './db/records.ts';
+import { addRegisterEntry, saveIssue } from './db/records.ts';
 import * as photos from './lib/photos.ts';
 import { seedCar } from './test/fixtures.ts';
 
@@ -276,6 +276,25 @@ describe('Issues', () => {
     expect(await screen.findByText('Louder in the rain')).toBeInTheDocument();
     await user.click(screen.getByLabelText('Resolved'));
     await waitFor(async () => expect((await db.issues.toArray())[0]?.status).toBe('resolved'));
+  });
+
+  it('tells the user when a timeline note cannot be saved, and keeps the typed note', async () => {
+    const user = userEvent.setup();
+    await seedCar();
+    await saveIssue({
+      id: 'i1',
+      vehicleId: 'car-1',
+      title: 'Rattle',
+      symptoms: 'Rattle over bumps',
+      createdAt: '2026-12-01T08:00:00Z',
+      redFlags: { kind: 'none' },
+    });
+    open('#/vehicle/car-1/issue/i1');
+    await user.type(await screen.findByLabelText('Add a dated note'), 'Checked the exhaust');
+    vi.spyOn(db.issues, 'put').mockRejectedValue(new Error('storage blocked'));
+    await user.click(screen.getByRole('button', { name: 'Add note' }));
+    expect(await screen.findByText(/That change could not be saved/)).toBeInTheDocument();
+    expect(screen.getByLabelText('Add a dated note')).toHaveValue('Checked the exhaust');
   });
 
   it('edits and deletes an issue', async () => {

@@ -189,7 +189,9 @@ test('keyboard focus is always visible and never hidden behind the tab bar (WCAG
         bar !== undefined &&
         !el.closest('.tab-bar') &&
         box.top >= bar.top &&
-        box.bottom <= bar.bottom + 1;
+        box.bottom <= bar.bottom + 1 &&
+        box.left >= bar.left &&
+        box.right <= bar.right;
       const onScreen = box.bottom > 0 && box.top < innerHeight && !underBar;
       return {
         visible,
@@ -206,6 +208,7 @@ test('with reduced motion asked for, nothing animates for long (WCAG 2.3.3)', as
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.getByRole('button', { name: /add your first vehicle/i }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
   const longest = await page.evaluate(() =>
     Math.max(
       0,
@@ -246,7 +249,9 @@ test('meets the install criteria: manifest, icons, start URL and a service worke
 
 test('the garage does not jump while each vehicle’s status loads (layout shift under 0.1)', async ({
   page,
+  browserName,
 }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium reports layout shifts');
   await addVehicle(page);
   for (const model of ['Second', 'Third']) {
     await page.goto('/#/');

@@ -3,6 +3,8 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { getPhotoBlob, savePhoto } from '../db/photos.ts';
+import { saveIssue } from '../db/records.ts';
+import { seedCar } from '../test/fixtures.ts';
 import { PhotoPicker } from './Photos.tsx';
 
 const meta = (id: string) => ({
@@ -35,6 +37,24 @@ describe('PhotoPicker', () => {
       expect(await getPhotoBlob('a')).toBeUndefined();
       expect(await getPhotoBlob('b')).toBeUndefined();
     });
+  });
+
+  it('never deletes a photo that a saved record uses when the form closes', async () => {
+    await seedCar();
+    const kept = await savePhoto(meta('kept'), new Blob([new Uint8Array([1])]));
+    await saveIssue({
+      id: 'i1',
+      vehicleId: 'car-1',
+      title: 'Rattle',
+      symptoms: 'Rattle over bumps',
+      createdAt: '2026-12-01T08:00:00Z',
+      photos: [kept],
+    });
+    // An edit form that shows the saved photo, then closes without saving a change.
+    const { unmount } = render(<Form initial={[kept]} />);
+    unmount();
+    await new Promise((done) => setTimeout(done, 20));
+    expect(await getPhotoBlob('kept')).toBeDefined();
   });
 
   it('keeps the photos that did save when one file in a multi-pick fails', async () => {
