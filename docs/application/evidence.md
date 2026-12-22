@@ -32,7 +32,7 @@ email address tied to the GitHub account: check it is the same one used for Clau
 | Licence                | Apache-2.0 (code), CC BY 4.0 (maintenance data)                                            | `LICENSE`, `NOTICE`, `packages/knowledge/data/LICENSE.md` |
 | First commit           | 21 Dec 2026                                                                                | `git log --reverse`                                       |
 | Commits on `main`      | 54                                                                                         | `git rev-list --count HEAD`                               |
-| Commit authors         | 1 (the owner), with Claude Code as co-author                                               | `git log --format='%an %ae'`                              |
+| Commit authors         | Commits are made under the owner's account; every one credits Claude, who wrote the code   | `git log --format='%an %ae'`                              |
 | Stars, forks, watchers | **0**, **0**, **0** (the repository is private)                                            | Repository page                                           |
 | External contributors  | **0**                                                                                      | Contributors page                                         |
 | External issues or PRs | **0**. 12 issues were written in the project (11 good-first). Two automated Dependabot PRs | Issues and pull requests tabs                             |
@@ -43,9 +43,11 @@ email address tied to the GitHub account: check it is the same one used for Clau
 
 ## How it was built
 
-Tsugi was written in pair-programming sessions with Claude Code (every commit carries a
-`Co-Authored-By` trailer). The owner chose the product, name, scope and safety rules, and
-reviewed the results. Design decisions and their reasons are logged in `docs/decisions.md`.
+Claude (Claude Code) wrote the code, tests and maintenance content, working to the owner's
+brief. The owner set the goals, the safety requirements, the scope and the look, and decides
+what ships. The owner does not write code and, as of 22 Dec 2026, has not yet tested the app.
+Every commit credits Claude in a `Co-Authored-By` line. Design decisions and their
+reasons are logged in `docs/decisions.md`.
 
 ## What exists
 
@@ -55,7 +57,7 @@ reviewed the results. Design decisions and their reasons are logged in `docs/dec
   brief.
 - Five TypeScript packages: `schema`, `scheduler`, `knowledge`, `dtc`, `triage`.
 - 47 explainers and generic schedules under CC BY 4.0; 218 generic fault code descriptions, all
-  written for the project.
+  written by Claude for the project, and not yet reviewed by a mechanic.
 - Documentation: README, CONTRIBUTING plus six guides, architecture, assets, decisions,
   security policy, code of conduct and changelog.
 

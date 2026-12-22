@@ -29,7 +29,7 @@ What exists is a working v0.1 that runs entirely on the owner's device:
 - a "what's due next" list, a service and odometer log, and a register of fluids and parts with
   mix-up warnings and tyre age
 - a weekly check, an issue log, 47 plain-language explainers and 218 generic fault code
-  descriptions, all written for the project
+  descriptions, all written by Claude for the project, and not yet reviewed by a mechanic
 - a symptom checker built around safety: owners first answer eight danger signs, and any sign
   means "stop now". Typed descriptions can only raise the urgency. On phrases the rules had not
   seen, the text matching alone scored 18/25, 13/20 and 16/18 on first run, which is why it is
@@ -62,9 +62,9 @@ issues):
 
 ## Other information
 
-- Tsugi was built with Claude Code as my pair programmer; every commit says so in a
-  `Co-Authored-By` line. I chose the product, its name, its scope and its safety rules, and I
-  test and review the results. Design decisions and their reasons are in `docs/decisions.md`.
+- Claude wrote the code, tests and maintenance content, working to my brief. I set the goals,
+  the safety requirements, the scope and the look, and I decide what ships. I don't write code
+  myself. Every commit credits Claude.
 - It is early: not yet reviewed by a mechanic, and not yet tested on real phones, Safari or
   Firefox.
 - My GitHub account was created on 2 August 2020.

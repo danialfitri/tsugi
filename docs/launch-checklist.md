@@ -6,21 +6,21 @@ listed here rather than done automatically.
 
 Commands are for PowerShell or Git Bash on the machine where `gh` is logged in as the owner.
 
-| #   | Step                                    | Who                           | Needs Dan's OK |
-| --- | --------------------------------------- | ----------------------------- | -------------- |
-| 1   | Test the app and list what feels wrong  | Dan                           | n/a (his own)  |
-| 2   | Fix what Dan finds                      | Claude                        | yes            |
-| 3   | Mechanic review of the safety wording   | A mechanic, then Claude fixes | yes            |
-| 4   | Decide about the old fixture in history | Dan                           | yes            |
-| 5   | Make the repository public              | Dan (or Claude on his word)   | yes            |
-| 6   | Private vulnerability reporting         | Claude on Dan's word          | yes            |
-| 7   | Secret scanning and Dependabot alerts   | Claude on Dan's word          | yes            |
-| 8   | Branch protection for `main`            | Claude on Dan's word          | yes            |
-| 9   | GitHub Pages                            | Claude on Dan's word          | yes            |
-| 10  | v0.1.0 release and tag                  | Claude on Dan's word          | yes            |
-| 11  | npm scope check and first publish       | Dan (account), then Claude    | yes            |
-| 12  | OpenSSF Scorecard                       | Claude on Dan's word          | yes            |
-| 13  | Apply to Claude for Open Source         | Dan                           | n/a (his own)  |
+| #   | Step                                    | Who                           | Needs Dan's OK  |
+| --- | --------------------------------------- | ----------------------------- | --------------- |
+| 1   | Test the app and list what feels wrong  | Dan                           | n/a (Dan's own) |
+| 2   | Fix what Dan finds                      | Claude                        | yes             |
+| 3   | Mechanic review of the safety wording   | A mechanic, then Claude fixes | yes             |
+| 4   | Decide about the old fixture in history | Dan                           | yes             |
+| 5   | Make the repository public              | Dan (or Claude on Dan's word) | yes             |
+| 6   | Private vulnerability reporting         | Claude on Dan's word          | yes             |
+| 7   | Secret scanning and Dependabot alerts   | Claude on Dan's word          | yes             |
+| 8   | Branch protection for `main`            | Claude on Dan's word          | yes             |
+| 9   | GitHub Pages                            | Claude on Dan's word          | yes             |
+| 10  | v0.1.0 release and tag                  | Claude on Dan's word          | yes             |
+| 11  | npm scope check and first publish       | Dan (account), then Claude    | yes             |
+| 12  | OpenSSF Scorecard                       | Claude on Dan's word          | yes             |
+| 13  | Apply to Claude for Open Source         | Dan                           | n/a (Dan's own) |
 
 ## 1. Dan tests
 

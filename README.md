@@ -159,5 +159,8 @@ Code: [Apache-2.0](LICENSE). Maintenance data (schedules and explainers):
 [CC BY 4.0](packages/knowledge/data/LICENSE.md). See
 [NOTICE](NOTICE) and [docs/decisions.md](docs/decisions.md).
 
+Tsugi's code, tests and maintenance content were written by Claude (Claude Code), working to
+the maintainer's brief; every commit credits it.
+
 Tsugi is not a substitute for a qualified mechanic. If you are ever unsure whether it is safe
 to drive, do not drive.
