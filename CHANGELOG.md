@@ -13,7 +13,7 @@ uses [Semantic Versioning](https://semver.org/).
   follow-up questions and is never rated as minor.
 - Mechanic brief: one page to print, save as PDF or copy as text. Plate, VIN and names are
   hidden by default.
-- `@tsugi/triage` package with 56 tuning scenarios and three held-out sets (63 phrases), all
+- `@tsugi/triage` package with 62 tuning scenarios and three held-out sets (63 phrases), all
   run in CI. First-run results on unseen phrases were 18/25, 13/20 and 16/18. These are recorded
   in docs/decisions.md and the README, because text matching is a backup only.
 - Safety check before any triage result: eight danger signs. Any of them means "stop now", and
@@ -53,3 +53,21 @@ uses [Semantic Versioning](https://semver.org/).
 - Export files are now schema version 2. Version 1 files are still imported.
 - Selected and primary buttons use darker blue fills to meet WCAG AA contrast.
 - A saved safety-check answer on an issue shows as one line with "Change answer".
+
+### Fixed (from an independent code review)
+
+- Text triage no longer drops danger words when a clause also says something is "fine" or has
+  a "no" earlier on. Fault codes rated "stop" now raise the result.
+- The mechanic brief stays hidden until the safety check is answered.
+- Exports leave out the names of who did the work by default, and photos no longer keep their
+  original file names.
+- Imports check that ids are unique and records belong to a vehicle in the file. They warn
+  before removing photos, plates or VINs the file lacks, and always report a failure.
+- Linked writes are atomic, every write is validated, a double click cannot save past services
+  twice, and deleting an issue deletes its photos.
+- A malformed link or a screen that fails to load no longer leaves a blank page.
+- An unchanged odometer reading shown in miles is no longer refused.
+- Focus stays inside open sheets and returns sensibly after a save. Each screen sets the tab
+  title and moves focus to its heading. Field hints are linked to their inputs.
+- Tyre rotation is marked "professional recommended". The garage says "Nothing due" instead
+  of "All good".

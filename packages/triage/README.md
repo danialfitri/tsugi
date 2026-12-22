@@ -17,7 +17,7 @@ network.
 
 ## Evaluation
 
-- `eval/scenarios.json`: 56 tuning scenarios with exact expected levels, written before the
+- `eval/scenarios.json`: 62 tuning scenarios (6 added after a code review) with exact expected levels, written before the
   rules. Expectations must never be weakened to make a rule pass.
 - `eval/heldout-1.json` and `eval/heldout-2.json`: held-out phrases, each with an allowed range
   of levels. Their first-run results, before any fix, are recorded in

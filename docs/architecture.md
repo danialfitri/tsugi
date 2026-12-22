@@ -58,16 +58,30 @@ real browser.
    sure", or no answer, is at least "get checked soon".
 2. **Text rules** (`@tsugi/triage` `rules.ts`): keyword patterns per clause, with typo fixes and
    negation. They can only raise the level.
-3. **Evaluation:** `eval/` holds tuning scenarios and held-out sets. CI fails if any dangerous
+3. **Fault codes:** a code with "stop" seriousness raises the level too, never lowers it.
+4. **Evaluation:** `eval/` holds tuning scenarios and held-out sets. CI fails if any dangerous
    case is under-triaged.
 
-Every screen uses the same `useTriageView` hook, so no route can show a result without the
-safety check.
+The symptom checker, the issue page and the weekly check all use the same `useTriageView` hook,
+which shows no result until the safety check is answered. The mechanic brief stays hidden until
+the issue has an answer, and the issue form will not save without one. Tests check each route.
+
+## Reliability
+
+- Writes that belong together run in one IndexedDB transaction (for example, an issue opened
+  from a weekly check and the link between them).
+- A screen that fails to render or load shows a "Something went wrong" page with a reload
+  button, and a malformed link falls back to the garage.
+- After a screen change, the tab title names the screen and focus moves to its heading.
 
 ## Export format
 
 `ExportEnvelope` has a `schemaVersion` (currently 2). Older files are migrated on import
-(`migrateV1`), and files from a newer version are refused with a clear message.
+(`migrateV1`), and files from a newer version are refused with a clear message. Imports also
+check that ids are unique and every record belongs to a vehicle in the same file
+(`checkIntegrity`). Before replacing data, the app warns if the file lacks photos, plates or VINs
+that the device has. Exports leave out plate, VIN and names of who did the work unless the owner
+ticks the option.
 
 ## Checks
 

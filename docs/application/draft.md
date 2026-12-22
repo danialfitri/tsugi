@@ -17,7 +17,7 @@ _[Owner: your own reason, in your words.]_
 
 ## What exists today (22 Dec 2026)
 
-- A working installable web app and five reusable TypeScript packages, with 466 unit and
+- A working installable web app and five reusable TypeScript packages, with 492 unit and
   component tests and 25 end-to-end tests passing on Linux, macOS and Windows in CI.
 - 47 plain-language explainers, generic schedules and 218 fault code descriptions, all written
   for the project and openly licensed.

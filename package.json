@@ -24,6 +24,7 @@
     "validate:data": "node packages/knowledge/scripts/validate-data.ts",
     "dev": "npm run dev -w @tsugi/web",
     "build": "npm run build -w @tsugi/web",
+    "preview": "npm run preview -w @tsugi/web",
     "e2e": "playwright test -c apps/web/playwright.config.ts",
     "eval:triage": "node packages/triage/scripts/eval.ts",
     "icons": "node scripts/render-icons.ts",

@@ -39,11 +39,11 @@ reviewed the results. Design decisions and their reasons are logged in `docs/dec
 - Documentation: README, CONTRIBUTING plus six guides, architecture, assets, decisions,
   security policy, code of conduct and changelog.
 
-## Quality checks (22 Dec 2026, commit 472f874 and later)
+## Quality checks (22 Dec 2026)
 
 | Check                           | Result                                                           |
 | ------------------------------- | ---------------------------------------------------------------- |
-| Unit and component tests        | 466 passing (`npm run check`)                                    |
+| Unit and component tests        | 492 passing (`npm run check`)                                    |
 | Coverage thresholds             | Packages 95%; web 80% lines / 75% branches                       |
 | End-to-end tests (Playwright)   | 25 passing at phone and desktop size, incl. axe and offline      |
 | CI                              | Linux, macOS and Windows checks + e2e + secret scan: all passing |
@@ -62,7 +62,10 @@ before any tuning:
 | Held-out set 2 (20 paraphrases) | 13 / 20   | 5 of 12                   |
 | Held-out set 3 (18 phrases)     | 16 / 18   | 8 of 10                   |
 
-After the rules were tuned, all 119 evaluation cases pass (56 tuning scenarios plus the 63
+On 22 Dec 2026, an independent code review added 6 phrases to the tuning set. Their first run was
+1 of 6 correct, with 4 dangerous under-triages. The cause is in `docs/decisions.md`.
+
+After the rules were tuned, all 125 evaluation cases pass (62 tuning scenarios plus the 63
 held-out phrases). That figure only shows the rules fit phrases they have now seen. It is not
 a measure of accuracy on new phrases. The first-run figures above are the honest estimate.
 

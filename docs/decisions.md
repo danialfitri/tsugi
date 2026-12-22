@@ -268,3 +268,33 @@ One expectation was changed: I had expected "My brakes are good, no problems" to
 "monitor". It matches no rule, so the existing safe default ("unclear text is at least soon")
 applies. I raised the expectation to "soon", the safer level, to match that design. Expectations are
 never lowered. The red-flag check still decides first in the app, either way.
+
+## 2026-12-22: Independent code review
+
+A separate read-only review pass over the whole codebase reported 18 findings. Fixed:
+
+- triage text gaps (see the entry above)
+- fault codes not raising the level
+- the brief showing a result before the safety check
+- names in default exports
+- imports that silently drop photos or plates, or fail without a message
+- writes that skipped validation or were not atomic
+- the backfill double save
+- orphaned issue photos
+- the blank page on a bad link or failed load
+- the odometer rounding refusal
+- the dialog focus trap, page titles and hint linking
+- "All good" wording
+- tyre rotation's safety level
+- the missing root `preview` script and two wrong claims in `docs/architecture.md`
+
+Left for later and filed as issues:
+
+- a way to remove a photo from the picker before saving, and cleanup of photos picked into a
+  form that is then cancelled
+- error messages for the few remaining single-field writes (deleting a register entry, saving
+  the safety answer), which fail only if the browser's storage itself fails
+
+Process note: while counting fault codes, the reviewer ran `npx tsx` once. This put the
+`tsx` package into npm's user-level download cache, outside the repository. Nothing in the
+repository changed, and nothing was installed globally.
