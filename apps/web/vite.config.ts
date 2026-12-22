@@ -38,7 +38,7 @@ function contentSecurityPolicy(): Plugin {
 const pwa = VitePWA({
   registerType: 'autoUpdate',
   injectRegister: 'script-defer',
-  includeAssets: ['icon.svg'],
+  includeAssets: ['icon.svg', 'icons/apple-touch-icon.png'],
   manifest: {
     name: 'Tsugi',
     short_name: 'Tsugi',
@@ -47,13 +47,36 @@ const pwa = VitePWA({
     background_color: '#0a0c10',
     display: 'standalone',
     start_url: '/',
-    icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }],
+    icons: [
+      { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+      { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      {
+        src: 'icons/icon-maskable-512.png',
+        sizes: '512x512',
+        type: 'image/png',
+        purpose: 'maskable',
+      },
+    ],
   },
-  workbox: { globPatterns: ['**/*.{js,css,html,svg,webmanifest}'] },
+  workbox: { globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'] },
 });
+
+/** Libraries every screen needs, split so a change to app code does not invalidate them. */
+const VENDOR_CHUNKS: Record<string, RegExp> = {
+  react: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+  zod: /node_modules[\\/]zod[\\/]/,
+  dexie: /node_modules[\\/]dexie/,
+  i18n: /node_modules[\\/](i18next|react-i18next)[\\/]/,
+};
+
+function vendorChunk(id: string): string | undefined {
+  return Object.entries(VENDOR_CHUNKS).find(([, pattern]) => pattern.test(id))?.[0];
+}
 
 export default defineConfig({
   plugins: [react(), contentSecurityPolicy(), pwa],
   server: { host: '127.0.0.1', port: 5173, strictPort: true },
   preview: { host: '127.0.0.1', port: 4173, strictPort: true },
+  build: { rollupOptions: { output: { manualChunks: vendorChunk } } },
 });

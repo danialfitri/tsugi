@@ -6,7 +6,10 @@
   "license": "(Apache-2.0 AND CC-BY-4.0)",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./schedules": "./src/schedules.ts",
+    "./mixups": "./src/mixups.ts",
+    "./explainers": "./src/explainers.ts"
   },
   "dependencies": {
     "@tsugi/schema": "^0.0.0",

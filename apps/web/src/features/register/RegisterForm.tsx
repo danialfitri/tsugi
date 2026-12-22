@@ -1,4 +1,4 @@
-import { checkMixups } from '@tsugi/knowledge';
+import { checkMixups } from '@tsugi/knowledge/mixups';
 import {
   FLUID_CATEGORIES,
   type LocalFileRef,

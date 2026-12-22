@@ -1,4 +1,4 @@
-import { createDefaultServiceItems } from '@tsugi/knowledge';
+import { createDefaultServiceItems } from '@tsugi/knowledge/schedules';
 import { OdometerWentBackwardsError, latestOdometerKm } from '@tsugi/scheduler';
 import {
   AppSettings,
