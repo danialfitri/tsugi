@@ -148,6 +148,12 @@ html {
   font-weight: 750;
   letter-spacing: -0.035em;
   line-height: 1.05;
+  /* Long names break rather than push the page sideways (WCAG 1.4.10). */
+  overflow-wrap: anywhere;
+}
+
+/* Room for the add button only on the screen that has one. */
+.screen-header:has(.header-action) h1 {
   padding-right: 120px;
 }
 

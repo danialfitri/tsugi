@@ -298,3 +298,22 @@ test('normal use never triggers a Content Security Policy violation (no eval, no
   }
   expect(violations).toEqual([]);
 });
+
+test('reflows at 320 CSS pixels even with a wide system font and larger text (WCAG 1.4.10, 1.4.12)', async ({
+  page,
+}) => {
+  // Linux and some phones use wider fonts than the test machine; this simulates them.
+  const screens = await seedAllScreens(page);
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const [name, url] of screens) {
+    await openScreen(page, url);
+    for (const font of ['Verdana', 'Courier New']) {
+      await page.evaluate((font) => {
+        document.documentElement.style.fontFamily = font;
+        document.body.style.fontFamily = font;
+        document.documentElement.style.fontSize = '18px';
+      }, font);
+      await test.step(`${name} in ${font}`, () => expectNoSideScroll(page));
+    }
+  }
+});
