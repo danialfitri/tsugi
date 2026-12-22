@@ -1,5 +1,6 @@
 import type { Issue, RegisterEntry, ServiceItem, ServiceRecord, Vehicle } from '@tsugi/schema';
 import type { ProfessionalArea } from './rules.ts';
+import { redFlagLabel } from './redflags.ts';
 import type { TriageResult } from './triage.ts';
 
 export const HIDDEN = 'Hidden';
@@ -36,6 +37,8 @@ export interface MechanicBrief {
   title: string;
   date: string;
   urgency: string;
+  /** The owner's answer to the danger-sign check. */
+  safetyCheck: string;
   vehicle: BriefLine[];
   symptoms: BriefLine[];
   timeline: BriefLine[];
@@ -70,6 +73,20 @@ const AREA_QUESTIONS: Record<ProfessionalArea, string> = {
   airbags:
     'Which part of the airbag system is at fault, and will the airbags work until it is fixed?',
 };
+
+/** The danger-sign answer in words, for the mechanic. */
+export function safetyCheckText(triage: TriageResult): string {
+  switch (triage.redFlagStatus) {
+    case 'flagged':
+      return `Danger signs reported: ${triage.flagged.map(redFlagLabel).join('; ')}.`;
+    case 'none':
+      return 'Owner reported none of the listed danger signs.';
+    case 'unsure':
+      return 'Owner was not sure whether any danger sign is present.';
+    default:
+      return 'The danger-sign check was not answered.';
+  }
+}
 
 const line = (label: string, value: string | undefined): BriefLine[] =>
   value ? [{ label, value }] : [];
@@ -128,6 +145,7 @@ export function buildMechanicBrief(input: BriefInput): MechanicBrief {
     title: issue.title,
     date: format.date(input.today),
     urgency: triage.headline,
+    safetyCheck: safetyCheckText(triage),
     vehicle: vehicleLines(input),
     symptoms: symptomLines(input),
     timeline: issue.timeline.map((t) => ({ label: format.date(t.date), value: t.note })),
@@ -155,6 +173,7 @@ export function briefToText(brief: MechanicBrief): string {
     brief.date,
     '',
     brief.urgency,
+    brief.safetyCheck,
     ...section('Vehicle', pairs(brief.vehicle)),
     ...section('Symptoms', pairs(brief.symptoms)),
     ...section('Timeline', pairs(brief.timeline)),

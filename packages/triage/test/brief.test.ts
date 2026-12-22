@@ -1,6 +1,20 @@
-import { Issue, RegisterEntry, ServiceItem, ServiceRecord, Vehicle } from '@tsugi/schema';
+import {
+  Issue,
+  type RedFlagAnswer,
+  RegisterEntry,
+  ServiceItem,
+  ServiceRecord,
+  Vehicle,
+} from '@tsugi/schema';
 import { describe, expect, it } from 'vitest';
-import { BRIEF_DISCLAIMER, HIDDEN, briefToText, buildMechanicBrief, triage } from '../src/index.ts';
+import {
+  BRIEF_DISCLAIMER,
+  HIDDEN,
+  briefToText,
+  buildMechanicBrief,
+  safetyCheckText,
+  triage,
+} from '../src/index.ts';
 
 const vehicle = Vehicle.parse({
   id: 'v1',
@@ -144,7 +158,7 @@ describe('buildMechanicBrief', () => {
         vehicle: Vehicle.parse({ ...vehicle, private: {}, engine: '' }),
         currentKm: 52_000,
         issue: minimal,
-        triage: triage({ text: 'wipers streak' }),
+        triage: triage({ text: 'wipers streak', redFlags: { kind: 'none' } }),
         items: [],
         records: [],
         registerEntries: [],
@@ -153,8 +167,20 @@ describe('buildMechanicBrief', () => {
       }),
     );
     const lines = text.split('\n');
-    expect(lines[3]).toMatch(/minor/);
+    expect(lines[3]).toMatch(/cannot confirm your vehicle is safe/);
+    expect(lines[4]).toBe('Owner reported none of the listed danger signs.');
     expect(text).not.toMatch(/FAULT CODES|TIMELINE|Plate|Engine/);
     expect(text.trim().endsWith(BRIEF_DISCLAIMER)).toBe(true);
+  });
+
+  it('states the danger-sign answer in every case', () => {
+    const answers: [RedFlagAnswer | undefined, RegExp][] = [
+      [{ kind: 'flags', flags: ['brakes', 'fuel'] }, /^Danger signs reported: Brakes.*; Fuel/],
+      [{ kind: 'unsure' }, /not sure/],
+      [undefined, /not answered/],
+    ];
+    for (const [redFlags, pattern] of answers) {
+      expect(safetyCheckText(triage({ text: 'x', redFlags }))).toMatch(pattern);
+    }
   });
 });

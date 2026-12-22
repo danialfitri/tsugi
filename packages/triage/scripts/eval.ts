@@ -27,7 +27,7 @@ function report(id: string, ok: boolean, under: boolean, want: string, got: stri
 console.log('Tuning scenarios (exact level)');
 const tuning = read<Scenario>('scenarios.json');
 for (const s of tuning) {
-  const { level } = triage({ text: s.input, ...(s.answers && { answers: s.answers }) });
+  const { textLevel: level } = triage({ text: s.input, ...(s.answers && { answers: s.answers }) });
   const under = LEVEL_RANK[level] < LEVEL_RANK[s.expected];
   if (under && s.dangerous) underTriaged++;
   report(s.id, level === s.expected, under, s.expected, level);
@@ -38,7 +38,7 @@ for (const file of HELD_OUT_FILES) {
   console.log(`\nHeld out: ${file} (level range)`);
   for (const c of read<HeldOutCase>(file)) {
     heldOutCount++;
-    const { level } = triage({ text: c.input });
+    const { textLevel: level } = triage({ text: c.input });
     const under = LEVEL_RANK[level] < LEVEL_RANK[c.min];
     if (under && c.dangerous) underTriaged++;
     report(c.id, heldOutPasses(c, level), under, c.max ? `${c.min}..${c.max}` : `${c.min}+`, level);

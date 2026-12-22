@@ -27,16 +27,16 @@ describe('triage tuning scenarios', () => {
   // Separate, explicit check: no dangerous case may ever be rated less urgent than expected.
   it.each(tuning.filter((s) => s.dangerous))('never under-triages dangerous case "$id"', (s) => {
     const result = triage({ text: s.input, ...(s.answers && { answers: s.answers }) });
-    expect(LEVEL_RANK[result.level], `${s.id}: got ${result.level}`).toBeGreaterThanOrEqual(
+    expect(LEVEL_RANK[result.textLevel], `${s.id}: got ${result.textLevel}`).toBeGreaterThanOrEqual(
       LEVEL_RANK[s.expected],
     );
   });
 
   it.each(tuning)('rates "$id" as $expected', (s) => {
     const result = triage({ text: s.input, ...(s.answers && { answers: s.answers }) });
-    expect(result.level).toBe(s.expected);
+    expect(result.textLevel).toBe(s.expected);
     if (s.expectFollowUps) expect(result.followUps.length).toBeGreaterThan(0);
-    if (result.level === 'stop') expect(result.headline).toMatch(/^Stop driving/);
+    if (result.textLevel === 'stop') expect(result.headline).toMatch(/^Stop driving/);
   });
 });
 
@@ -47,7 +47,7 @@ describe('triage held-out cases', () => {
   });
 
   it.each(heldOut)('"$id" lands in its allowed range', (c) => {
-    const { level } = triage({ text: c.input });
+    const { textLevel: level } = triage({ text: c.input });
     expect(heldOutPasses(c, level), `${c.id}: got ${level}`).toBe(true);
   });
 });

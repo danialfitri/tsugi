@@ -8,3 +8,4 @@ export * from './check.ts';
 export * from './export.ts';
 export * from './validate.ts';
 export * from './settings.ts';
+export * from './redflags.ts';

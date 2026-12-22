@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { RedFlagAnswer } from './redflags.ts';
 import { Id, IsoDate, IsoDateTime, Kilometres, LocalFileRef, Notes } from './common.ts';
 
 export const OdometerReading = z.object({
@@ -91,6 +92,8 @@ export const Issue = z.object({
   status: IssueStatus.default('open'),
   createdAt: IsoDateTime,
   photos: z.array(LocalFileRef).default([]),
+  /** The latest answer to the red-flag check. Missing on issues saved before it existed. */
+  redFlags: RedFlagAnswer.optional(),
 });
 
 export type OdometerReading = z.infer<typeof OdometerReading>;

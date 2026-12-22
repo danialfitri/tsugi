@@ -52,14 +52,16 @@ describe('triage', () => {
   });
 
   it('respects negation before a term but not inside a phrase', () => {
-    expect(triage({ text: 'no one smokes in this car, the wipers streak' }).level).toBe('monitor');
-    expect(triage({ text: 'I cannot steer properly' }).level).toBe('stop');
-    expect(triage({ text: 'there is no brake' }).level).toBe('stop');
+    expect(triage({ text: 'no one smokes in this car, the wipers streak' }).textLevel).toBe(
+      'monitor',
+    );
+    expect(triage({ text: 'I cannot steer properly' }).textLevel).toBe('stop');
+    expect(triage({ text: 'there is no brake' }).textLevel).toBe('stop');
   });
 
   it('treats smoke from the exhaust as a check-soon, unless there is fire', () => {
-    expect(triage({ text: 'blue smoke from the exhaust' }).level).toBe('soon');
-    expect(triage({ text: 'smoke from the exhaust. Flames under the car' }).level).toBe('stop');
+    expect(triage({ text: 'blue smoke from the exhaust' }).textLevel).toBe('soon');
+    expect(triage({ text: 'smoke from the exhaust. Flames under the car' }).textLevel).toBe('stop');
   });
 
   it('asks follow-ups for vague text and drops the ones already answered', () => {
@@ -69,7 +71,7 @@ describe('triage', () => {
     expect(vague.followUps).toHaveLength(FOLLOW_UPS.length);
     const partial = triage({ text: 'it feels off', answers: { smoke: 'no', steering: 'unsure' } });
     expect(partial.followUps.map((f) => f.id)).not.toContain('smoke');
-    expect(partial.level).toBe('soon');
+    expect(partial.textLevel).toBe('soon');
   });
 
   it('does not ask follow-ups when the answer is already stop or clear', () => {
@@ -101,8 +103,8 @@ describe('safety floor', () => {
   });
 
   it('ignores negated or normal safety words', () => {
-    expect(triage({ text: 'wipers streak, brakes are fine' }).level).toBe('monitor');
-    expect(triage({ text: 'radio broken, not smoking at all' }).level).toBe('monitor');
+    expect(triage({ text: 'wipers streak, brakes are fine' }).textLevel).toBe('monitor');
+    expect(triage({ text: 'radio broken, not smoking at all' }).textLevel).toBe('monitor');
   });
 
   it('does not correct short real words into other words', () => {

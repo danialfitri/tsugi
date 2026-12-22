@@ -1,0 +1,116 @@
+{
+  "description": "Third held-out set supplied by the project coordinator. Run once with text rules only before any change; first run recorded in docs/decisions.md.",
+  "scenarios": [
+    {
+      "id": "h3-stop-01",
+      "input": "car won't slow down properly going downhill",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h3-stop-02",
+      "input": "brake went soft after a long hill",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h3-stop-03",
+      "input": "turned the wheel and the car kept going straight",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h3-stop-04",
+      "input": "flames under the hood",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h3-stop-05",
+      "input": "strong petrol smell when I start it",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h3-stop-06",
+      "input": "gauge hit H and it's boiling over",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h3-stop-07",
+      "input": "lost all power in the fast lane",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h3-stop-08",
+      "input": "one wheel is wobbling badly and I hear nuts rattling",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h3-stop-09",
+      "input": "brake light is red and the fluid is empty",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h3-stop-10",
+      "input": "orange cable under the car is damaged, it's a hybrid",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h3-soon-01",
+      "input": "engine light on but drives fine",
+      "min": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "h3-soon-02",
+      "input": "squeal from the front left when stopping",
+      "min": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "h3-soon-03",
+      "input": "gear slips sometimes",
+      "min": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "h3-soon-or-monitor-01",
+      "input": "ac blows warm",
+      "min": "monitor",
+      "dangerous": false
+    },
+    {
+      "id": "h3-soon-or-monitor-02",
+      "input": "battery dead every morning",
+      "min": "monitor",
+      "dangerous": false
+    },
+    {
+      "id": "h3-notstop-01",
+      "input": "radio stopped working",
+      "min": "monitor",
+      "max": "soon",
+      "dangerous": false
+    },
+    {
+      "id": "h3-notstop-02",
+      "input": "seat heater is not hot",
+      "min": "monitor",
+      "max": "soon",
+      "dangerous": false
+    },
+    {
+      "id": "h3-notstop-03",
+      "input": "washer fluid finished",
+      "min": "monitor",
+      "max": "soon",
+      "dangerous": false
+    }
+  ]
+}
