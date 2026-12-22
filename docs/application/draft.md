@@ -41,7 +41,7 @@ Before going public it went through a release test pass (`docs/test-report.md`):
 component tests, and 29 end-to-end tests run in Chromium, Firefox and WebKit at four screen
 sizes, with checks against WCAG 2.2 AA, the OWASP ASVS level 1 items that apply, PWA install
 and offline use, and data safety. The pass found 16 defects, including three safety-related
-triage gaps; each was fixed with a test that fails without the fix. An independent review and
+triage gaps; each was fixed and given a regression test. An independent review and
 a mutation check of the safety rules were part of it.
 
 **[Danial: if Tsugi has users, contributors or mentions by the time you apply, add the real

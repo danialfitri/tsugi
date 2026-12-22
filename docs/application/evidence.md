@@ -25,21 +25,21 @@ email address tied to the GitHub account: check it is the same one used for Clau
 
 ## Project
 
-| Fact                   | Value (22 Dec 2026)                                                                        | How to check                                              |
-| ---------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| Repository             | github.com/danialfitri/tsugi                                                               | —                                                         |
-| Visibility             | **Private**                                                                                | Repository settings                                       |
-| Licence                | Apache-2.0 (code), CC BY 4.0 (maintenance data)                                            | `LICENSE`, `NOTICE`, `packages/knowledge/data/LICENSE.md` |
-| First commit           | 21 Dec 2026                                                                                | `git log --reverse`                                       |
-| Commits on `main`      | @@COMMITS@@                                                                                | `git rev-list --count HEAD`                               |
-| Commit authors         | Commits are made under the owner's account; every one credits Claude, who wrote the code   | `git log --format='%an %ae'`                              |
-| Stars, forks, watchers | **0**, **0**, **0** (the repository is private)                                            | Repository page                                           |
-| External contributors  | **0**                                                                                      | Contributors page                                         |
-| External issues or PRs | **0**. 12 issues were written in the project (11 good-first). Two automated Dependabot PRs | Issues and pull requests tabs                             |
-| Releases, tags         | **0**                                                                                      | Releases page                                             |
-| npm packages published | **0** (all packages are marked `"private": true`)                                          | `package.json` files                                      |
-| Deployed site          | **None** (Pages is not enabled)                                                            | Repository settings                                       |
-| Users                  | **0 known**. There is no telemetry, so usage cannot be measured                            | `docs/architecture.md`                                    |
+| Fact                   | Value (22 Dec 2026)                                                                                                 | How to check                                              |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Repository             | github.com/danialfitri/tsugi                                                                                        | —                                                         |
+| Visibility             | **Private**                                                                                                         | Repository settings                                       |
+| Licence                | Apache-2.0 (code), CC BY 4.0 (maintenance data)                                                                     | `LICENSE`, `NOTICE`, `packages/knowledge/data/LICENSE.md` |
+| First commit           | 21 Dec 2026                                                                                                         | `git log --reverse`                                       |
+| Commits on `main`      | 70                                                                                                                  | `git rev-list --count HEAD`                               |
+| Commit authors         | Commits are made under the owner's account; every one credits Claude, who wrote the code                            | `git log --format='%an %ae'`                              |
+| Stars, forks, watchers | **0**, **0**, **0** (the repository is private)                                                                     | Repository page                                           |
+| External contributors  | **0**                                                                                                               | Contributors page                                         |
+| External issues or PRs | **0**. 12 issues were written in the project (11 good-first). Two automated Dependabot PRs (one merged, one closed) | Issues and pull requests tabs                             |
+| Releases, tags         | **0**                                                                                                               | Releases page                                             |
+| npm packages published | **0** (all packages are marked `"private": true`)                                                                   | `package.json` files                                      |
+| Deployed site          | **None** (Pages is not enabled)                                                                                     | Repository settings                                       |
+| Users                  | **0 known**. There is no telemetry, so usage cannot be measured                                                     | `docs/architecture.md`                                    |
 
 ## How it was built
 
@@ -63,18 +63,18 @@ reasons are logged in `docs/decisions.md`.
 
 ## Quality checks (22 Dec 2026)
 
-| Check                           | Result                                                                                                                                     |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Unit and component tests        | 561 passing (`npm run check`), also in 4 time zones                                                                                        |
-| Coverage thresholds             | Packages 95%; web 80% lines / 75% branches                                                                                                 |
-| End-to-end tests (Playwright)   | 29 tests in Chromium, Firefox and WebKit at 4 screen sizes in CI: @@E2E@@                                                                  |
-| Accessibility                   | axe (WCAG 2.2 AA tags) on 13 screens and 5 dialogs in both themes: 0 violations; reflow, target size, focus and reduced-motion checks pass |
-| Security                        | 0 requests to other origins; strict CSP; stored-XSS attempts shown as text                                                                 |
-| CI                              | Linux, macOS and Windows checks + e2e in 3 browsers + secret scan: all passing                                                             |
-| `npm audit --omit=dev`          | 0 vulnerabilities                                                                                                                          |
-| `npm audit` (incl. build tools) | 4 moderate, build-time only (see `docs/decisions.md`)                                                                                      |
-| Licences of shipped packages    | 13 packages, all MIT or Apache-2.0 (`npm run licences`)                                                                                    |
-| Full test report                | `docs/test-report.md`: 16 defects found and fixed, each with a regression test                                                             |
+| Check                           | Result                                                                                                                                                       |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Unit and component tests        | 561 passing (`npm run check`), also in 4 time zones                                                                                                          |
+| Coverage thresholds             | Packages 95%; web 80% lines / 75% branches                                                                                                                   |
+| End-to-end tests (Playwright)   | 29 tests in Chromium, Firefox and WebKit at 4 screen sizes in CI: all passing (Chromium 56/56, Firefox 55/55, WebKit 55/55; one Chromium-only check skipped) |
+| Accessibility                   | axe (WCAG 2.2 AA tags) on 13 screens and 5 dialogs in both themes: 0 violations; reflow, target size, focus and reduced-motion checks pass                   |
+| Security                        | 0 requests to other origins; strict CSP; stored-XSS attempts shown as text                                                                                   |
+| CI                              | Linux, macOS and Windows checks + e2e in 3 browsers + secret scan: all passing                                                                               |
+| `npm audit --omit=dev`          | 0 vulnerabilities                                                                                                                                            |
+| `npm audit` (incl. build tools) | 4 moderate, build-time only (see `docs/decisions.md`)                                                                                                        |
+| Licences of shipped packages    | 13 packages, all MIT or Apache-2.0 (`npm run licences`)                                                                                                      |
+| Full test report                | `docs/test-report.md`: 16 defects found and fixed, each with a regression test                                                                               |
 
 ## Triage accuracy: first-run figures
 

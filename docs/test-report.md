@@ -3,13 +3,13 @@
 |               |                                                                                                                                                                               |
 | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Date          | 22 December 2026                                                                                                                                                              |
-| Commit tested | `@@COMMIT@@` on `main` (CI run @@RUN@@)                                                                                                                                       |
+| Commit tested | `266bdb1` on `main` (CI run 51061688189, all 7 jobs green). Later commits change only documentation.                                                                          |
 | Tested by     | Claude (Claude Code), who also wrote the code. One independent review was done by a separate Claude reviewer that had not written the code. No person has tested the app yet. |
-| Local machine | Windows 11, Node 26.14.0, npm 11.21.3, Microsoft Edge 159 (Chromium) through Playwright 1.66.1, axe-core 4.14.1                                                               |
+| Local machine | Windows 11, Node 26.14.0, npm 11.21.3, Microsoft Edge 159 (Chromium) through Playwright 1.66.1, Vitest 5.1.2, axe-core 4.14.1                                                 |
 | CI            | GitHub Actions: checks on Ubuntu, macOS and Windows; end-to-end on Ubuntu with Playwright's Chromium, Firefox and WebKit                                                      |
 
 **Verdict: nothing found blocks making the repository public.** Every blocker and serious
-defect found in this pass was fixed, and each fix has a test that fails without it. What
+defect found in this pass was fixed, and each fix has a regression test. What
 remains is listed under "Known remaining issues" and "Not tested". The biggest of those: no
 real phone, no screen-reader user, no mechanic and no outside person has used Tsugi yet.
 
@@ -18,7 +18,7 @@ real phone, no screen-reader user, no mechanic and no outside person has used Ts
 | Area                                           | Result                         | Notes                                                                        |
 | ---------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------- |
 | 1. Functional and regression                   | **Pass**                       | 561 unit and component tests; every v0.1 feature traced to at least one test |
-| 2. Browsers and sizes                          | **@@BROWSERS@@**               | Chromium, Firefox and WebKit at 4 sizes in CI                                |
+| 2. Browsers and sizes                          | **Pass**                       | Chromium, Firefox and WebKit at 4 sizes in CI                                |
 | 3. Accessibility (WCAG 2.2 AA, automated part) | **Pass**                       | axe on 13 screens and 5 dialogs in both themes, plus 7 targeted checks       |
 | 4. PWA and offline                             | **Pass**                       | Install criteria, offline reload, update from an older cached version        |
 | 5. Data safety                                 | **Pass**                       | Upgrades, broken and hostile files, storage failures, time zones, rounding   |
@@ -29,7 +29,9 @@ real phone, no screen-reader user, no mechanic and no outside person has used Ts
 
 ## Defects found and fixed in this pass
 
-Each has a regression test that fails without the fix.
+Each defect has a regression test (16 is itself a test fix). For 1, 2, 7, 8, 9, 10, 11 and 14,
+I ran the test without the fix and saw it fail. For the rest, the test was written against the
+failure described.
 
 | #   | Severity           | Defect                                                                                                                                                              | Fix and test                                                                                        |
 | --- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
@@ -73,7 +75,8 @@ then all unit, component and end-to-end tests were run.
 
 **Result.** 561 unit and component tests pass (426 in the packages, 135 in the web app);
 `npm run check` (lint, types, format, data validation, triage eval, tests with coverage
-thresholds) passes. Gaps found while tracing were filled in this pass: removing photos,
+thresholds) passes. Dependabot PR #12 (Vitest 5, jest-dom 8) was merged once it passed CI;
+the tested commit includes it. Gaps found while tracing were filled in this pass: removing photos,
 failed writes outside forms, BOM files, huge files, app update, two tabs.
 
 **Does not prove:** that the features are what an owner needs, or easy to use. Tests check
@@ -87,7 +90,7 @@ heavy specs (photos, offline, accessibility, standards, data) run at large-phone
 browser. Firefox and WebKit run in CI only: downloading those browsers locally was not
 approved.
 
-**Result.** @@BROWSER_RESULT@@
+**Result.** CI run 51061688189: **Chromium 56/56; Firefox 55/55; WebKit 55/55**, with no failures and no retries. In Firefox and WebKit, the one layout-shift check is skipped by design, because only Chromium reports layout shifts. Two tests were flaky in Firefox on earlier runs: the CSP test waited on a console message instead of the browser's violation event, and the axe test sometimes stalled in an extra blank page that axe opens. Both were fixed without weakening them. A deliberate contrast failure is still reported. Locally, all specs pass in Edge (Chromium) at the four sizes.
 
 The matrix found real defects 9, 10 and 11 above, which the single-browser run had missed.
 
@@ -148,7 +151,7 @@ for an unused site, or a long offline period.
 - Storage full or blocked: every write outside a form now shows an alert (defect 6).
 - Two tabs open; an interrupted save leaves the old record (transactions).
 - Dates: local "today" in UTC+13 and UTC−3:30 (Auckland, St John's), São Paulo, UTC; leap day;
-  DST change days. The whole suite was run in 4 time zones: @@TZ@@.
+  DST change days. The whole suite was run in 4 time zones: 561/561 in each of Pacific/Auckland, America/Sao_Paulo, America/St_Johns and UTC.
 - km/mi rounding is stable after repeated conversion.
 
 **Does not prove:** behaviour with a real full disk on a phone, with years of real data, or
@@ -237,7 +240,6 @@ are listed below with a reason.
 - The layout-shift e2e check only runs in Chromium (other browsers do not report it); a
   component test covers the fix everywhere.
 - 4 moderate `npm audit` findings in build tools (not shipped).
-- PR #12 (Dependabot: Vitest 5, jest-dom 8) is not merged: @@PR12@@
 
 ## Not tested: needs real devices or people
 
