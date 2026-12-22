@@ -1,0 +1,75 @@
+# Evidence (as of 22 December 2026)
+
+Facts about Tsugi that anyone with access to the repository can check. Zeros are stated as
+zeros. This file does not claim that any programme criterion is met: it only lists what exists.
+
+## Project
+
+| Fact                   | Value (22 Dec 2026)                                                                        | How to check                  |
+| ---------------------- | ------------------------------------------------------------------------------------------ | ----------------------------- |
+| Repository             | github.com/danialfitri/tsugi                                                               | —                             |
+| Visibility             | **Private**                                                                                | Repository settings           |
+| Licence                | Apache-2.0 (code), CC BY 4.0 (maintenance data)                                            | `LICENSE`, `NOTICE`           |
+| First commit           | 21 Dec 2026                                                                                | `git log --reverse`           |
+| Commits on `main`      | 41                                                                                         | `git rev-list --count HEAD`   |
+| Commit authors         | 1 (the owner), with Claude Code as co-author                                               | `git log --format='%an %ae'`  |
+| Stars, forks, watchers | **0**, **0**, **0** (the repository is private)                                            | Repository page               |
+| External contributors  | **0**                                                                                      | Contributors page             |
+| External issues or PRs | **0**. 10 good-first issues were written by the owner. One automated Dependabot PR is open | Issues and pull requests tabs |
+| Releases, tags         | **0**                                                                                      | Releases page                 |
+| npm packages published | **0** (all packages are marked `"private": true`)                                          | `package.json` files          |
+| Deployed site          | **None** (Pages is not enabled)                                                            | Repository settings           |
+| Users                  | **0 known**. There is no telemetry, so usage cannot be measured                            | `docs/architecture.md`        |
+
+## How it was built
+
+Tsugi was written in pair-programming sessions with Claude Code (every commit carries a
+`Co-Authored-By` trailer). The owner chose the product, name, scope and safety rules, and
+reviewed the results. Design decisions and their reasons are logged in `docs/decisions.md`.
+
+## What exists
+
+- A local-first web app (installable PWA): garage, "what's due next", service and odometer log,
+  fluids & parts register, photos with metadata stripped, backfill, weekly check, issues,
+  explainers, fault-code lookup, symptom triage with a red-flag safety check, and a mechanic
+  brief.
+- Five TypeScript packages: `schema`, `scheduler`, `knowledge`, `dtc`, `triage`.
+- 47 explainers and generic schedules under CC BY 4.0; 218 generic fault code descriptions, all
+  written for the project.
+- Documentation: README, CONTRIBUTING plus six guides, architecture, assets, decisions,
+  security policy, code of conduct and changelog.
+
+## Quality checks (22 Dec 2026, commit 472f874 and later)
+
+| Check                           | Result                                                           |
+| ------------------------------- | ---------------------------------------------------------------- |
+| Unit and component tests        | 466 passing (`npm run check`)                                    |
+| Coverage thresholds             | Packages 95%; web 80% lines / 75% branches                       |
+| End-to-end tests (Playwright)   | 25 passing at phone and desktop size, incl. axe and offline      |
+| CI                              | Linux, macOS and Windows checks + e2e + secret scan: all passing |
+| `npm audit --omit=dev`          | 0 vulnerabilities                                                |
+| `npm audit` (incl. build tools) | 4 moderate, build-time only (see `docs/decisions.md`)            |
+
+## Triage accuracy: first-run figures
+
+Text matching is a **backup**. The red-flag safety check decides first, and any danger sign
+means "stop now". These are the text rules' results on phrases they had **not** seen, recorded
+before any tuning:
+
+| Set                             | First run | Stop-level phrases caught |
+| ------------------------------- | --------- | ------------------------- |
+| Held-out set 1 (25 phrases)     | 18 / 25   | 8 of 14                   |
+| Held-out set 2 (20 paraphrases) | 13 / 20   | 5 of 12                   |
+| Held-out set 3 (18 phrases)     | 16 / 18   | 8 of 10                   |
+
+After the rules were tuned, all 119 evaluation cases pass (56 tuning scenarios plus the 63
+held-out phrases). That figure only shows the rules fit phrases they have now seen. It is not
+a measure of accuracy on new phrases. The first-run figures above are the honest estimate.
+
+## Known gaps
+
+- The repository is private; nobody outside the project has used or reviewed Tsugi.
+- One real car brand appears in the history of an early test file (replaced the same day).
+- English only. Screen-reader use has been tested automatically (axe), not by a person.
+- The production build has been tested in Chromium-based browsers only (Edge locally, Chromium
+  in CI), not in Safari or Firefox.
