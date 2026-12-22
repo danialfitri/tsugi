@@ -225,3 +225,17 @@ text. The only header segments left are JFIF and the browser encoder's own stand
 colour profile (ICC), which describes colours, not the photo or the person. A photo tagged
 as rotated is stored upright with the rotation applied, and an unreadable file stores nothing
 and shows an error.
+
+## 2026-12-22: History scan before going public
+
+I scanned every commit for secrets, email addresses, and car, oil, tyre and game brand names:
+
+- Authors and committers: one identity, the GitHub noreply address. The other emails in the
+  history are the `Co-Authored-By` trailer and an npm package author's address in
+  `package-lock.json` (public registry metadata).
+- Secrets: none found. Matches were package names (`js-tokens`) and workflow wording. gitleaks
+  in CI also passes on the full history.
+- Brands: one real car brand was used as a test fixture value in commit 444c69a and was replaced
+  by "Example Motors" in 59f63d7 the same day. It is not in any current file. Removing it from
+  history would mean rewriting history, which needs the owner's decision before the repository
+  goes public.
