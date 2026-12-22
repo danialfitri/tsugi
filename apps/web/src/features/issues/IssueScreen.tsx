@@ -8,6 +8,7 @@ import { Icon } from '../../ui/Icon.tsx';
 import { PhotoThumb } from '../../ui/Photos.tsx';
 import { VehiclePage } from '../../ui/VehiclePage.tsx';
 import { Segmented, TextField } from '../../ui/fields.tsx';
+import { IssueTriage } from '../triage/IssueTriage.tsx';
 import { IssueForm } from './IssueForm.tsx';
 
 function Detail({ label, children }: { label: string; children: ReactNode }) {
@@ -118,12 +119,10 @@ function IssueTools({ issue, onEdit }: { issue: Issue; onEdit: () => void }) {
 interface IssueScreenProps {
   vehicleId: string;
   issueId: string;
-  /** Shown above everything else, so an urgent message is the first thing read. */
-  renderTriage?: (issue: Issue) => ReactNode;
 }
 
 /** One issue: urgent advice first, then details, status, timeline and the mechanic brief. */
-export function IssueScreen({ vehicleId, issueId, renderTriage }: IssueScreenProps) {
+export function IssueScreen({ vehicleId, issueId }: IssueScreenProps) {
   const { t } = useTranslation();
   const [editing, setEditing] = useState(false);
   const back = { href: href({ name: 'issues', vehicleId }), label: t('issues.title') };
@@ -134,7 +133,7 @@ export function IssueScreen({ vehicleId, issueId, renderTriage }: IssueScreenPro
         if (!issue) return <p className="empty-note">{t('issues.notFound')}</p>;
         return (
           <>
-            {renderTriage?.(issue)}
+            <IssueTriage issue={issue} />
             <h2 className="issue-title">{issue.title}</h2>
             <Segmented
               label={t('issues.statusLabel')}

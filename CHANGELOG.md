@@ -8,6 +8,13 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Symptom checker (Learn → Something wrong?) and triage on every issue: stop now, get checked
+  soon or monitor, using fixed rules. The urgent message always comes first. Vague text gets
+  follow-up questions and is never rated as minor.
+- Mechanic brief: one page to print, save as PDF or copy as text. Plate, VIN and names are
+  hidden by default.
+- `@tsugi/triage` package with 56 evaluation scenarios run in CI.
+
 - Monorepo scaffold with npm workspaces, TypeScript, ESLint, Prettier and Vitest.
 - `@tsugi/schema`: validated data shapes for vehicles, service items, service records,
   fluids, odometer readings and issues, plus a versioned export envelope.

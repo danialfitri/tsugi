@@ -1264,3 +1264,121 @@ a {
 .code-text {
   font-family: ui-monospace, 'SF Mono', Consolas, monospace;
 }
+
+/* ---- Triage and mechanic brief ---- */
+
+.triage-result {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.triage-result .notice {
+  margin: 0;
+}
+
+.triage-level {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.advice-list {
+  list-style: none;
+  margin: 0;
+}
+
+.advice-list li + li {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.confidence {
+  color: var(--text-2);
+}
+
+.brief {
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 12px 0 24px;
+}
+
+.brief-title {
+  margin: 4px 0 8px;
+}
+
+.brief-urgency {
+  font-weight: 650;
+  margin: 0 0 8px;
+}
+
+.brief-section h2 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+  margin: 18px 0 6px;
+}
+
+.brief-section dl,
+.brief-section ul {
+  margin: 0;
+}
+
+.brief-line {
+  display: grid;
+  grid-template-columns: minmax(96px, 30%) 1fr;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.brief-line dt {
+  color: var(--text-2);
+}
+
+.brief-line dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.brief-disclaimer {
+  margin-top: 18px;
+  font-size: 0.9rem;
+  color: var(--text-2);
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --text: #000;
+    --text-2: #333;
+    --line: #ccc;
+    --surface-solid: #fff;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .tab-bar,
+  .back-link,
+  .no-print,
+  .screen-header {
+    display: none !important;
+  }
+
+  .screen {
+    padding: 0;
+  }
+
+  .brief {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+}

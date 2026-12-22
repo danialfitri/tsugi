@@ -35,6 +35,13 @@ const DtcScreen = lazy(async () => ({
   default: (await import('./features/learn/DtcScreen.tsx')).DtcScreen,
 }));
 
+const TriageScreen = lazy(async () => ({
+  default: (await import('./features/triage/TriageScreen.tsx')).TriageScreen,
+}));
+const BriefScreen = lazy(async () => ({
+  default: (await import('./features/triage/BriefScreen.tsx')).BriefScreen,
+}));
+
 const LEARN_ROUTES: Route['name'][] = ['learn', 'triage', 'explainer', 'dtc'];
 
 function TabLink({
@@ -102,11 +109,14 @@ function VehicleSection({ route }: { route: Extract<Route, { vehicleId: string }
 }
 
 function IssueRoute({ route }: { route: Extract<Route, { issueId: string }> }) {
+  if (route.name === 'brief')
+    return <BriefScreen vehicleId={route.vehicleId} issueId={route.issueId} />;
   return <IssueScreen vehicleId={route.vehicleId} issueId={route.issueId} />;
 }
 
 function LearnSection({ route }: { route: Route }) {
   if (route.name === 'explainer') return <ExplainerScreen id={route.id} />;
+  if (route.name === 'triage') return <TriageScreen />;
   if (route.name === 'dtc') return <DtcScreen key={route.code ?? ''} code={route.code} />;
   return <LearnScreen />;
 }

@@ -100,3 +100,17 @@ codes whose meaning we were unsure of were left out.
 
 All screens except the garage and vehicle page are loaded with `React.lazy`, so the first screen
 does not wait for the explainers, fault codes or record forms.
+
+## 2026-12-22: Triage is fixed rules, scenarios first
+
+- **Decision**: `@tsugi/triage` uses fixed keyword rules (clause splitting, typo correction,
+  negation) with no AI and no network. The 56 evaluation scenarios were committed before any
+  rule (commit 29820fb) and are never weakened to make a rule pass.
+- **Why**: safety advice must be predictable, testable and work offline. A dangerous case that is
+  under-triaged fails `npm run eval:triage`, `npm test` and CI.
+- **Uncertainty**: text that matches nothing is rated "get checked soon", never "monitor", and
+  shows follow-up questions. A "yes" to a follow-up raises the level.
+- **No DIY**: brakes, steering, airbags, fuel, high voltage, suspension and tyres are flagged for
+  professional inspection only.
+- **Brief privacy**: plate, VIN and the names of who did the work are hidden unless the owner
+  ticks "Show plate, VIN and names" for that brief.
