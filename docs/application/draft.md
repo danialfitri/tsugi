@@ -32,13 +32,17 @@ What exists is a working v0.1 that runs entirely on the owner's device:
   descriptions, all written by Claude for the project, and not yet reviewed by a mechanic
 - a symptom checker built around safety: owners first answer eight danger signs, and any sign
   means "stop now". Typed descriptions can only raise the urgency. On phrases the rules had not
-  seen, the text matching alone scored 18/25, 13/20 and 16/18 on first run, which is why it is
-  only a backup.
+  seen, the text matching alone scored 18/25, 13/20, 16/18 and 11/14 on first run, which is why
+  it is only a backup.
 - a one-page mechanic brief, so a mechanic gets a rough idea of the problem from the owner's
   own records
 
-It has 492 unit and component tests and 25 end-to-end tests, run in CI on Linux, macOS and
-Windows with a secret scan of the full history.
+Before going public it went through a release test pass (`docs/test-report.md`): 561 unit and
+component tests, and 29 end-to-end tests run in Chromium, Firefox and WebKit at four screen
+sizes, with checks against WCAG 2.2 AA, the OWASP ASVS level 1 items that apply, PWA install
+and offline use, and data safety. The pass found 16 defects, including three safety-related
+triage gaps; each was fixed with a test that fails without the fix. An independent review and
+a mutation check of the safety rules were part of it.
 
 **[Danial: if Tsugi has users, contributors or mentions by the time you apply, add the real
 numbers here, with links.]**
@@ -53,10 +57,10 @@ Concrete next steps already in the repository (from `docs/launch-checklist.md` a
 issues):
 
 - a mechanic review of the safety wording (`docs/mechanic-review.md`)
-- testing on real phones, Safari and Firefox
+- testing on real phones (iPhone Safari and Android)
 - a second language and a language picker (issues 4 and 5)
-- a fourth set of unseen triage phrases written by contributors (issue 6)
-- a tyre-age reminder and better photo handling (issues 8 and 13)
+- a fifth set of unseen triage phrases, written by contributors rather than by Claude (issue 6)
+- a tyre-age reminder (issue 8)
 
 **[Danial: anything else you plan, in your words.]**
 
@@ -65,8 +69,8 @@ issues):
 - Claude wrote the code, tests and maintenance content, working to my brief. I set the goals,
   the safety requirements, the scope and the look, and I decide what ships. I don't write code
   myself. Every commit credits Claude.
-- It is early: not yet reviewed by a mechanic, and not yet tested on real phones, Safari or
-  Firefox.
+- It is early: not yet reviewed by a mechanic, and not yet tested on real phones or by any
+  outside user. Automated tests run in Chromium, Firefox and WebKit.
 - My GitHub account was created on 2 August 2020.
 
 **[Danial: anything else you want the reviewers to know.]**

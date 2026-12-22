@@ -111,11 +111,12 @@ Tsugi is not a mechanic and cannot inspect your vehicle. When something seems wr
    urgent, never less, and it misses things. On phrases it had never seen, its first runs caught
    only some of the "stop now" cases:
 
-   | Set                       | First-run result | "Stop now" phrases caught |
-   | ------------------------- | ---------------- | ------------------------- |
-   | Held-out set 1 (supplied) | 18 of 25         | 8 of 14                   |
-   | Held-out set 2 (my own)   | 13 of 20         | 5 of 12                   |
-   | Held-out set 3 (supplied) | 16 of 18         | 8 of 10                   |
+   | Set                                | First-run result | "Stop now" phrases caught |
+   | ---------------------------------- | ---------------- | ------------------------- |
+   | Held-out set 1 (supplied)          | 18 of 25         | 8 of 14                   |
+   | Held-out set 2 (my own)            | 13 of 20         | 5 of 12                   |
+   | Held-out set 3 (supplied)          | 16 of 18         | 8 of 10                   |
+   | Held-out set 4 (written by Claude) | 11 of 14         | 5 of 8                    |
 
    After fixes, all of those phrases pass, but only because the rules were then tuned against
    them. Details are in [docs/decisions.md](docs/decisions.md).

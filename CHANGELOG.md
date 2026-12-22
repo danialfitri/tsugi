@@ -13,8 +13,8 @@ uses [Semantic Versioning](https://semver.org/).
   follow-up questions and is never rated as minor.
 - Mechanic brief: one page to print, save as PDF or copy as text. Plate, VIN and names are
   hidden by default.
-- `@tsugi/triage` package with 62 tuning scenarios and three held-out sets (63 phrases), all
-  run in CI. First-run results on unseen phrases were 18/25, 13/20 and 16/18. These are recorded
+- `@tsugi/triage` package with 62 tuning scenarios and four held-out sets (77 phrases), all
+  run in CI. First-run results on unseen phrases were 18/25, 13/20, 16/18 and 11/14. These are recorded
   in docs/decisions.md and the README, because text matching is a backup only.
 - Safety check before any triage result: eight danger signs. Any of them means "stop now", and
   "not sure" is never rated below "get checked soon". Text can only raise the level. Used by the

@@ -8,7 +8,11 @@ async function expectNoAxeViolations(page: Page, where: string) {
   await page.waitForFunction(() =>
     document.getAnimations().every((a) => a.playState !== 'running'),
   );
+  // Legacy mode runs axe wholly inside this page. The default opens a second blank page to
+  // merge results from frames; Tsugi has no frames, and that extra step sometimes stalled in
+  // Firefox on CI. The rules and the page checked are the same.
   const results = await new AxeBuilder({ page })
+    .setLegacyMode(true)
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze();
   const summary = results.violations.map(

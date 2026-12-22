@@ -31,7 +31,7 @@ email address tied to the GitHub account: check it is the same one used for Clau
 | Visibility             | **Private**                                                                                | Repository settings                                       |
 | Licence                | Apache-2.0 (code), CC BY 4.0 (maintenance data)                                            | `LICENSE`, `NOTICE`, `packages/knowledge/data/LICENSE.md` |
 | First commit           | 21 Dec 2026                                                                                | `git log --reverse`                                       |
-| Commits on `main`      | 54                                                                                         | `git rev-list --count HEAD`                               |
+| Commits on `main`      | @@COMMITS@@                                                                                | `git rev-list --count HEAD`                               |
 | Commit authors         | Commits are made under the owner's account; every one credits Claude, who wrote the code   | `git log --format='%an %ae'`                              |
 | Stars, forks, watchers | **0**, **0**, **0** (the repository is private)                                            | Repository page                                           |
 | External contributors  | **0**                                                                                      | Contributors page                                         |
@@ -63,14 +63,18 @@ reasons are logged in `docs/decisions.md`.
 
 ## Quality checks (22 Dec 2026)
 
-| Check                           | Result                                                           |
-| ------------------------------- | ---------------------------------------------------------------- |
-| Unit and component tests        | 492 passing (`npm run check`)                                    |
-| Coverage thresholds             | Packages 95%; web 80% lines / 75% branches                       |
-| End-to-end tests (Playwright)   | 25 passing at phone and desktop size, incl. axe and offline      |
-| CI                              | Linux, macOS and Windows checks + e2e + secret scan: all passing |
-| `npm audit --omit=dev`          | 0 vulnerabilities                                                |
-| `npm audit` (incl. build tools) | 4 moderate, build-time only (see `docs/decisions.md`)            |
+| Check                           | Result                                                                                                                                     |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Unit and component tests        | 561 passing (`npm run check`), also in 4 time zones                                                                                        |
+| Coverage thresholds             | Packages 95%; web 80% lines / 75% branches                                                                                                 |
+| End-to-end tests (Playwright)   | 29 tests in Chromium, Firefox and WebKit at 4 screen sizes in CI: @@E2E@@                                                                  |
+| Accessibility                   | axe (WCAG 2.2 AA tags) on 13 screens and 5 dialogs in both themes: 0 violations; reflow, target size, focus and reduced-motion checks pass |
+| Security                        | 0 requests to other origins; strict CSP; stored-XSS attempts shown as text                                                                 |
+| CI                              | Linux, macOS and Windows checks + e2e in 3 browsers + secret scan: all passing                                                             |
+| `npm audit --omit=dev`          | 0 vulnerabilities                                                                                                                          |
+| `npm audit` (incl. build tools) | 4 moderate, build-time only (see `docs/decisions.md`)                                                                                      |
+| Licences of shipped packages    | 13 packages, all MIT or Apache-2.0 (`npm run licences`)                                                                                    |
+| Full test report                | `docs/test-report.md`: 16 defects found and fixed, each with a regression test                                                             |
 
 ## Triage accuracy: first-run figures
 
@@ -83,13 +87,15 @@ before any tuning:
 | Held-out set 1 (25 phrases)     | 18 / 25   | 8 of 14                   |
 | Held-out set 2 (20 paraphrases) | 13 / 20   | 5 of 12                   |
 | Held-out set 3 (18 phrases)     | 16 / 18   | 8 of 10                   |
+| Held-out set 4 (14 phrases)     | 11 / 14   | 5 of 8                    |
 
 On 22 Dec 2026, an independent code review added 6 phrases to the tuning set. Their first run was
 1 of 6 correct, with 4 dangerous under-triages. The cause is in `docs/decisions.md`.
 
-After the rules were tuned, all 125 evaluation cases pass (62 tuning scenarios plus the 63
+After the rules were tuned, all 139 evaluation cases pass (62 tuning scenarios plus the 77
 held-out phrases). That figure only shows the rules fit phrases they have now seen. It is not
-a measure of accuracy on new phrases. The first-run figures above are the honest estimate.
+a measure of accuracy on new phrases. The first-run figures above are the honest estimate. A mutation check (23 deliberate faults)
+caught 21 before and 23 after every stop rule got its own test.
 
 ## Known gaps
 
@@ -97,5 +103,5 @@ a measure of accuracy on new phrases. The first-run figures above are the honest
 - No mechanic has reviewed the safety wording yet (`docs/mechanic-review.md` is ready).
 - One real car brand appears in the history of an early test file (replaced the same day).
 - English only. Screen-reader use has been tested automatically (axe), not by a person.
-- The production build has been tested in Chromium-based browsers only (Edge locally, Chromium
-  in CI), not in Safari or Firefox.
+- Not tested on real phones. Automated tests run in Chromium, Firefox and WebKit; WebKit on
+  Linux is not Safari on an iPhone.
