@@ -6,6 +6,7 @@ import {
   parseOptionalNumber,
   toDisplayDistance,
   todayIso,
+  typedDistanceKm,
 } from './format.ts';
 import { type Route, href, parseRoute } from './route.ts';
 
@@ -82,5 +83,12 @@ describe('format helpers', () => {
 describe('malformed hashes', () => {
   it('keeps a bad escape as typed instead of throwing', () => {
     expect(parseRoute('#/vehicle/%E0')).toEqual({ name: 'vehicle', id: '%E0' });
+  });
+});
+
+describe('typed odometer readings', () => {
+  it('keeps the known reading when the shown value is left unchanged', () => {
+    expect(typedDistanceKm(toDisplayDistance(80_001, 'mi'), 80_001, 'mi')).toBe(80_001);
+    expect(typedDistanceKm(50_000, 80_001, 'mi')).toBeCloseTo(80_467, 0);
   });
 });

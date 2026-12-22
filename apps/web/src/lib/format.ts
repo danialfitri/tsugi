@@ -40,3 +40,12 @@ export function parseOptionalNumber(text: string): number | undefined {
   const value = Number(trimmed);
   return Number.isFinite(value) ? value : Number.NaN;
 }
+
+/**
+ * Converts a typed distance to km, but returns `knownKm` unchanged when the typed value is just
+ * that distance as displayed. Otherwise rounding to miles could turn an unchanged reading into
+ * a slightly lower one.
+ */
+export function typedDistanceKm(typed: number, knownKm: number, unit: DistanceUnit): number {
+  return typed === toDisplayDistance(knownKm, unit) ? knownKm : fromDisplayDistance(typed, unit);
+}

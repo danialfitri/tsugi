@@ -2,11 +2,11 @@ import type { Vehicle } from '@tsugi/schema';
 import { useTranslation } from 'react-i18next';
 import { addOdometerReading } from '../../db/repo.ts';
 import {
-  fromDisplayDistance,
   newId,
   parseOptionalNumber,
   toDisplayDistance,
   todayIso,
+  typedDistanceKm,
 } from '../../lib/format.ts';
 import { ErrorList, FormActions, TextField } from '../../ui/fields.tsx';
 import { Sheet } from '../../ui/Sheet.tsx';
@@ -30,7 +30,7 @@ function useOdometerForm({ vehicle, currentKm, onDone }: OdometerFormProps) {
       id: newId(),
       vehicleId: vehicle.id,
       date: form.values.date,
-      odometerKm: reading === undefined ? undefined : fromDisplayDistance(reading, unit),
+      odometerKm: reading === undefined ? undefined : typedDistanceKm(reading, currentKm, unit),
     });
     onDone();
   });
