@@ -3,7 +3,10 @@
     "name": "Tsugi",
     "tagline": "What's due next",
     "navigation": "Main",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "errorTitle": "Something went wrong",
+    "errorBody": "This screen could not be shown. Your data on this device is safe. Reload to try again, or go back.",
+    "reload": "Reload"
   },
   "common": {
     "close": "Close",

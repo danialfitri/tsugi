@@ -78,3 +78,9 @@ describe('format helpers', () => {
     expect(parseOptionalNumber('abc')).toBeNaN();
   });
 });
+
+describe('malformed hashes', () => {
+  it('keeps a bad escape as typed instead of throwing', () => {
+    expect(parseRoute('#/vehicle/%E0')).toEqual({ name: 'vehicle', id: '%E0' });
+  });
+});

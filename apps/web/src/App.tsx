@@ -1,5 +1,6 @@
 import { Suspense, lazy } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ErrorBoundary } from './ui/ErrorBoundary.tsx';
 import { GarageScreen } from './features/garage/GarageScreen.tsx';
 import { VehicleScreen } from './features/vehicle/VehicleScreen.tsx';
 import { type Route, href, useRoute } from './lib/route.ts';
@@ -143,9 +144,11 @@ export function App() {
   const route = useRoute();
   return (
     <div className="app">
-      <Suspense fallback={<Loading />}>
-        <Screen route={route} />
-      </Suspense>
+      <ErrorBoundary resetKey={JSON.stringify(route)}>
+        <Suspense fallback={<Loading />}>
+          <Screen route={route} />
+        </Suspense>
+      </ErrorBoundary>
       <TabBar route={route} />
     </div>
   );

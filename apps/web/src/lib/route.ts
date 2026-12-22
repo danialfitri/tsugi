@@ -33,13 +33,18 @@ function learnRoute([kind, id]: string[]): Route | null {
   return null;
 }
 
+/** Decodes a path part; a malformed escape such as "%E0" is kept as typed instead of throwing. */
+function safeDecode(part: string): string {
+  try {
+    return decodeURIComponent(part);
+  } catch {
+    return part;
+  }
+}
+
 /** Reads a hash such as `#/vehicle/abc` into a route. Unknown hashes go to the garage. */
 export function parseRoute(hash: string): Route {
-  const [head = '', ...rest] = hash
-    .replace(/^#\/?/, '')
-    .split('/')
-    .filter(Boolean)
-    .map(decodeURIComponent);
+  const [head = '', ...rest] = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(safeDecode);
   if (SIMPLE.includes(head) && rest.length === 0) return { name: head } as Route;
   const route =
     (head === 'vehicle' && vehicleRoute(rest)) || (head === 'learn' && learnRoute(rest));
