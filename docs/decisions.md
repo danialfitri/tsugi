@@ -190,3 +190,38 @@ Run once with the rules at commit 2ab6db2, before any change (`eval/heldout-3.js
 Across the three first runs, free text caught 8/14, 5/12 and 8/10 of the "stop now" phrases.
 That is why text matching is now a backup and not the main safety net: see the red-flag check
 below.
+
+## 2026-12-22: Dependency audit
+
+- `npm audit --omit=dev`: **0 vulnerabilities** in what ships to users.
+- `npm audit` (all): **4 moderate**, all in build tooling only: `glob` (GHSA-3g3m-2fjr-6pw4)
+  and `minimatch` (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4), pulled in by `workbox-build`,
+  which `vite-plugin-pwa` uses to generate the service worker. They run only while building,
+  on our own files. They never run in the browser.
+- npm's suggested fix downgrades `vite-plugin-pwa` by a major version, so I did not apply it. An
+  override to glob 13 did not resolve cleanly. Decision: wait for an upstream `workbox-build`
+  release, which Dependabot will offer. Revisit before any public release.
+- Licences of installed packages: MIT, ISC, Apache-2.0, BSD-2/3, BlueOak-1.0.0, CC-BY-4.0 and
+  MPL-2.0. The MPL-2.0 packages (`axe-core`, `@axe-core/playwright`, `lightningcss`) are
+  development tools and are not shipped. Packages with no licence field are our own workspace
+  packages.
+
+## 2026-12-22: Accessibility checks found and fixed
+
+- axe found white text on the selected segment button at 3.0:1 contrast. Primary buttons used
+  the same colours on a gradient, which axe cannot measure. Both now use fills of at least
+  4.5:1 against white (WCAG AA).
+- While a screen loaded, a second `<main>` was rendered. The loading placeholder is now a status
+  region.
+- `e2e/a11y.spec.ts` checks 15 screen states in dark and light for WCAG 2.1 A and AA, plus
+  keyboard-only use. It runs in CI.
+
+## 2026-12-22: Photo privacy, proven in a real browser
+
+`e2e/photos.spec.ts` uploads a JPEG we generate, with EXIF camera make and model, orientation,
+GPS position and an XMP packet. It reads the stored bytes back from IndexedDB. The stored file
+is downscaled (3000×2000 to 1600×1067) and has no EXIF/APP1 segment and no camera, GPS or XMP
+text. The only header segments left are JFIF and the browser encoder's own standard sRGB
+colour profile (ICC), which describes colours, not the photo or the person. A photo tagged
+as rotated is stored upright with the rotation applied, and an unreadable file stores nothing
+and shows an error.

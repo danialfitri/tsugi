@@ -13,8 +13,18 @@ uses [Semantic Versioning](https://semver.org/).
   follow-up questions and is never rated as minor.
 - Mechanic brief: one page to print, save as PDF or copy as text. Plate, VIN and names are
   hidden by default.
-- `@tsugi/triage` package with 56 evaluation scenarios run in CI.
-
+- `@tsugi/triage` package with 56 tuning scenarios and three held-out sets (63 phrases), all
+  run in CI. First-run results on unseen phrases were 18/25, 13/20 and 16/18. These are recorded
+  in docs/decisions.md and the README, because text matching is a backup only.
+- Safety check before any triage result: eight danger signs. Any of them means "stop now", and
+  "not sure" is never rated below "get checked soon". Text can only raise the level. Used by the
+  symptom checker, every issue, the weekly check and the mechanic brief.
+- End-to-end tests for every main flow at phone and desktop size, a real-browser photo privacy
+  test, an offline test and axe accessibility checks (dark and light), all run in CI.
+- Secret scanning of the full history in CI. GitHub Actions are pinned by commit.
+- PNG and maskable app icons; screens and libraries load on demand (main chunk 556 kB to 63 kB).
+- Contributor guides, architecture notes, ASSETS.md, issue and pull request templates.
+- Workflows for Pages, npm release and OpenSSF Scorecard, prepared but manual-only and not run.
 - Monorepo scaffold with npm workspaces, TypeScript, ESLint, Prettier and Vitest.
 - `@tsugi/schema`: validated data shapes for vehicles, service items, service records,
   fluids, odometer readings and issues, plus a versioned export envelope.
@@ -41,3 +51,5 @@ uses [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - Export files are now schema version 2. Version 1 files are still imported.
+- Selected and primary buttons use darker blue fills to meet WCAG AA contrast.
+- A saved safety-check answer on an issue shows as one line with "Change answer".

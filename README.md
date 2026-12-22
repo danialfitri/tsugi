@@ -1,17 +1,24 @@
 # Tsugi
 
-**Tsugi** (次, "next") is a free, open-source, local-first car and motorcycle maintenance tracker.
-It answers one question: **what is due next?**
+**Tsugi** (次, "next") is a free, open-source, local-first maintenance app for cars and
+motorcycles. It answers one question: **what is due next?** It also keeps a proper record of
+what went into your vehicle, and helps you describe a problem clearly to a mechanic.
 
-- Works offline as an installable web app (PWA).
-- Your data stays on your device. No account, no telemetry, no network calls.
-- Plain, versioned export so your records are always yours.
+- **Private:** your data stays on your device. No account, no telemetry, no network calls.
+- **Offline:** an installable web app (PWA) that works with no signal at all.
+- **Yours:** plain, versioned JSON export and import.
+- **Honest:** generic starting intervals that always point to your owner's manual, and a
+  safety check that never claims your vehicle is safe.
 
-> Status: early development. Runs locally; not published anywhere yet.
+> **Status:** v0.1 in development. It runs locally and is not published anywhere yet.
 
 <p>
-  <img src="docs/screenshots/01-garage-dark-phone.png" alt="Garage screen in dark mode on a phone" width="240">
-  <img src="docs/screenshots/04-settings-light-phone.png" alt="Settings screen in light mode on a phone" width="240">
+  <img src="docs/screenshots/02-due-list-dark-phone.png" alt="What's due next for a sample car, in dark mode on a phone" width="220">
+  <img src="docs/screenshots/06-safety-check-dark-phone.png" alt="The safety check showing Stop now after a danger sign was ticked" width="220">
+  <img src="docs/screenshots/05-register-dark-phone.png" alt="Fluids and parts register with an engine oil entry" width="220">
+</p>
+<p>
+  <img src="docs/screenshots/03-due-list-light-desktop.png" alt="Vehicle page in light mode on a desktop screen" width="680">
 </p>
 
 ## Try it on your computer
@@ -25,17 +32,53 @@ npm run dev
 
 Open <http://127.0.0.1:5173> in your browser. Add a vehicle, and Tsugi lists what is due next.
 
-## What it does today
+To try the production build (offline support and the strict security policy are only active
+there):
 
-- **Garage:** add, edit and delete cars and motorcycles.
+```sh
+npm run build
+npm run preview
+```
+
+Then open <http://127.0.0.1:4173>.
+
+## What it does
+
+**Keep on top of maintenance**
+
+- **Garage:** cars and motorcycles, with plate and VIN kept private by default.
 - **What's due next:** every service item with a progress ring and a plain sentence, such as
   "Due in 1,200 km or by 12 Mar 2027, whichever comes first". Overdue items come first.
-- **Log services and odometer readings.** Mark items as not needed, or change their intervals to
-  match your owner's manual.
-- **Settings:** distance unit, currency, export and import (plate and VIN left out unless you
-  choose), and a safety note.
+- **Log services and odometer readings**, adjust intervals to your owner's manual, or mark
+  items as not needed.
+- **Add past services** from a paper service book in one go.
 
-Starting intervals are generic. Always check your owner's manual.
+**Keep a proper record**
+
+- **Fluids & parts register:** brand, product, spec, amount, cost, who did it, and receipt
+  photos. It warns about risky mix-ups, such as silicone and glycol brake fluid, and works out
+  tyre age from the DOT date code.
+- **Weekly check:** a two-minute walk-round of oil, coolant, tyres, lights, wipers and warning
+  lights.
+- **Issues:** what happens, when it happens, fault codes, what you tried, photos and a dated
+  timeline.
+- **Photos** are shrunk and stripped of location and camera data before they are stored. A
+  real-browser test proves this.
+
+**Understand your vehicle**
+
+- **Learn:** 47 plain-language explainers for fluids, parts and warning lights.
+- **Fault code lookup:** how any code is built, plus 218 common generic codes described in
+  Tsugi's own words. Manufacturer-specific codes are never guessed.
+- **Mechanic brief:** one page to print, save as PDF or copy as text. It covers the vehicle,
+  symptoms, timeline, codes, recent service history, fluids, possibilities to investigate and
+  questions to ask. Plate, VIN and names are hidden by default.
+
+<p>
+  <img src="docs/screenshots/08-mechanic-brief-light-phone.png" alt="A mechanic brief for a grinding noise when braking" width="220">
+  <img src="docs/screenshots/09-learn-dark-phone.png" alt="The Learn tab with explainers and tools" width="220">
+  <img src="docs/screenshots/04-settings-light-phone.png" alt="Settings in light mode" width="220">
+</p>
 
 ## Something wrong? How triage works, and its limits
 
@@ -76,22 +119,39 @@ Tsugi is not a mechanic and cannot inspect your vehicle. When something seems wr
 
 ## Repository layout
 
-| Path                 | What it is                                                    |
-| -------------------- | ------------------------------------------------------------- |
-| `apps/web`           | The web app: React, Vite, Dexie (on-device storage), i18next. |
-| `packages/schema`    | `@tsugi/schema`: data shapes and validation.                  |
-| `packages/scheduler` | `@tsugi/scheduler`: works out when each service is due.       |
-| `packages/knowledge` | `@tsugi/knowledge`: generic starting schedules (CC BY 4.0).   |
-| `docs/`              | Decisions, developer setup and screenshots.                   |
+| Path                 | What it is                                                        |
+| -------------------- | ----------------------------------------------------------------- |
+| `apps/web`           | The web app: React, Vite, Dexie (on-device storage), i18next.     |
+| `packages/schema`    | `@tsugi/schema`: data shapes, validation and the export format.   |
+| `packages/scheduler` | `@tsugi/scheduler`: works out when each service is due.           |
+| `packages/knowledge` | `@tsugi/knowledge`: schedules, explainers, mix-ups (CC BY 4.0).   |
+| `packages/dtc`       | `@tsugi/dtc`: fault-code anatomy and generic code descriptions.   |
+| `packages/triage`    | `@tsugi/triage`: safety check, text rules and the mechanic brief. |
+| `docs/`              | Architecture, decisions, guides and screenshots.                  |
+
+See [docs/architecture.md](docs/architecture.md) for how it fits together.
 
 ## Checks
 
 ```sh
-npm run check   # lint, type-check, format, data validation and unit/component tests
-npm run e2e     # three end-to-end tests in a real browser
+npm run check         # lint, types, format, data validation, triage evaluation, unit tests
+npm run e2e           # end-to-end tests on the production build (phone and desktop sizes)
+npm run eval:triage   # the triage evaluation table on its own
 ```
+
+CI runs all of these on Linux, macOS and Windows, plus a secret scan of the full history.
+
+## Contributing
+
+Contributions are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the guides in
+[docs/contributing](docs/contributing/README.md). Everything must be original work: no copied
+manuals, code lists or brand assets. See [ASSETS.md](ASSETS.md) for every asset and its
+licence.
 
 ## Licence
 
-Code: [Apache-2.0](LICENSE). Maintenance data (service intervals and similar): CC BY 4.0.
-See [docs/decisions.md](docs/decisions.md).
+Code: [Apache-2.0](LICENSE). Maintenance data (schedules and explainers): CC BY 4.0. See
+[NOTICE](NOTICE) and [docs/decisions.md](docs/decisions.md).
+
+Tsugi is not a substitute for a qualified mechanic. If you are ever unsure whether it is safe
+to drive, do not drive.
