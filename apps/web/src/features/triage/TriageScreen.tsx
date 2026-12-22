@@ -1,10 +1,11 @@
-import { type Answer, triage } from '@tsugi/triage';
+import type { RedFlagAnswer } from '@tsugi/schema';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { href } from '../../lib/route.ts';
 import { Icon } from '../../ui/Icon.tsx';
 import { TextAreaField } from '../../ui/fields.tsx';
-import { TriageResultView } from './TriageResultView.tsx';
+import { RedFlagCheck, focusRedFlagCheck } from './RedFlagCheck.tsx';
+import { useTriageView } from './useTriageView.tsx';
 
 function BackToLearn() {
   const { t } = useTranslation();
@@ -15,18 +16,15 @@ function BackToLearn() {
   );
 }
 
-/** Describe a symptom in your own words and see how urgent it may be. */
+/** Safety check first, then an optional description; the result appears once the check is answered. */
 export function TriageScreen() {
   const { t } = useTranslation();
+  const [redFlags, setRedFlags] = useState<RedFlagAnswer>();
   const [text, setText] = useState('');
-  const [submitted, setSubmitted] = useState('');
-  const [answers, setAnswers] = useState<Record<string, Answer>>({});
-  const onSubmit = (event: { preventDefault: () => void }) => {
-    event.preventDefault();
-    setSubmitted(text);
-    setAnswers({});
-  };
-  const result = submitted.trim() ? triage({ text: submitted, answers }) : null;
+  const { before, after } = useTriageView(text, redFlags, () => {
+    setRedFlags(undefined);
+    focusRedFlagCheck();
+  });
   return (
     <main className="screen">
       <header className="screen-header">
@@ -34,25 +32,18 @@ export function TriageScreen() {
         <h1>{t('triage.title')}</h1>
       </header>
       <p className="section-hint">{t('triage.intro')}</p>
-      <form className="card" onSubmit={onSubmit}>
+      {before}
+      <RedFlagCheck value={redFlags} onChange={setRedFlags} />
+      <div className="card">
         <TextAreaField
           label={t('triage.input')}
           hint={t('triage.inputHint')}
           value={text}
           onChange={setText}
-          rows={4}
+          rows={3}
         />
-        <button type="submit" className="button primary" disabled={!text.trim()}>
-          {t('triage.check')}
-        </button>
-      </form>
-      {result && (
-        <TriageResultView
-          result={result}
-          answers={answers}
-          onAnswer={(id, a) => setAnswers((prev) => ({ ...prev, [id]: a }))}
-        />
-      )}
+      </div>
+      {after}
     </main>
   );
 }

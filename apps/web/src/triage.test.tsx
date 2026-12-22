@@ -2,6 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { App } from './App.tsx';
+import { db } from './db/db.ts';
 import { saveIssue } from './db/records.ts';
 import { seedCar } from './test/fixtures.ts';
 
@@ -19,44 +20,88 @@ async function seedIssue(overrides: Record<string, unknown> = {}) {
     symptoms: 'The brake pedal feels spongy',
     dtcCodes: ['P0217'],
     createdAt: '2026-12-01T08:00:00Z',
+    redFlags: { kind: 'none' },
     ...overrides,
   });
 }
 
+const RESULT_LEVELS = /^(Stop now|Get checked soon|Monitor)$/;
+
 describe('Symptom checker', () => {
-  it('shows the urgent message first for a dangerous symptom', async () => {
+  it('shows no result until the safety check is answered, whatever is typed', async () => {
     const user = userEvent.setup();
     open('#/triage');
-    await user.type(await screen.findByLabelText('What is happening?'), 'smoke from the engine');
-    await user.click(screen.getByRole('button', { name: 'Check urgency' }));
-    const alerts = screen.getAllByRole('alert');
-    expect(alerts[0]).toHaveTextContent(/Stop now.*Stop driving/);
-    expect(screen.getByText(/possibilities, not a diagnosis/)).toBeInTheDocument();
+    const check = await screen.findByRole('group', { name: /Safety first/ });
+    await user.type(screen.getByLabelText('What is happening?'), 'wipers streak');
+    expect(screen.queryByText(RESULT_LEVELS)).not.toBeInTheDocument();
+    expect(screen.getByText(/Answer the safety check first:/)).toBeInTheDocument();
+    await user.click(within(check).getByLabelText('None of these'));
+    expect(screen.getByRole('note', { name: '' })).toBeInTheDocument();
+    expect(screen.getAllByRole('note')[0]).toHaveTextContent(/Monitor.*cannot confirm/);
+    expect(screen.getByRole('heading', { name: 'If it gets worse' })).toBeInTheDocument();
   });
 
-  it('asks follow-ups for vague text and raises the level on a yes', async () => {
+  it('a red flag means stop now even when the text is minor, and the alert comes first', async () => {
     const user = userEvent.setup();
     open('#/triage');
-    await user.type(await screen.findByLabelText('What is happening?'), 'weird noise');
-    await user.click(screen.getByRole('button', { name: 'Check urgency' }));
-    expect(screen.getByRole('note')).toHaveTextContent(/cannot tell how serious/);
-    const question = screen.getByRole('group', { name: /brake pedal feel soft/ });
-    await user.click(within(question).getByLabelText('Yes'));
+    await user.type(await screen.findByLabelText('What is happening?'), 'just a squeaky door');
+    await user.click(screen.getByLabelText('Fuel smell or fuel leaking'));
+    const alert = screen.getAllByRole('alert')[0];
+    expect(alert).toHaveTextContent(/Stop now.*Stop driving/);
+    const check = screen.getByRole('group', { name: /Safety first/ });
+    expect(alert?.compareDocumentPosition(check)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(screen.queryByRole('heading', { name: 'If it gets worse' })).not.toBeInTheDocument();
+  });
+
+  it('"None of these" and "Not sure" clear the danger signs, and the other way round', async () => {
+    const user = userEvent.setup();
+    open('#/triage');
+    await user.click(await screen.findByLabelText('Smoke, flames or a burning smell'));
+    await user.click(screen.getByLabelText('Not sure'));
+    expect(screen.getByLabelText('Smoke, flames or a burning smell')).not.toBeChecked();
+    expect(screen.getAllByRole('note')[0]).toHaveTextContent(/Get checked soon/);
+    expect(screen.getByRole('heading', { name: 'A few questions' })).toBeInTheDocument();
+    await user.click(screen.getByLabelText('Steering heavy, loose or not responding'));
+    expect(screen.getByLabelText('Not sure')).not.toBeChecked();
     expect(screen.getAllByRole('alert')[0]).toHaveTextContent(/Stop driving/);
-    expect(screen.getByText(/does not give do-it-yourself steps/)).toBeInTheDocument();
+    await user.click(screen.getByLabelText('Steering heavy, loose or not responding'));
+    expect(screen.getByText(/Answer the safety check first:/)).toBeInTheDocument();
   });
 
-  it('labels minor issues as monitor without hiding the caveat', async () => {
+  it('text can raise the level but never lower it', async () => {
     const user = userEvent.setup();
     open('#/triage');
-    await user.type(await screen.findByLabelText('What is happening?'), 'wipers streak');
-    await user.click(screen.getByRole('button', { name: 'Check urgency' }));
-    expect(screen.getAllByRole('note')[0]).toHaveTextContent(/Monitor.*If anything changes/);
+    await user.click(await screen.findByLabelText('None of these'));
+    await user.type(screen.getByLabelText('What is happening?'), 'smoke from the engine');
+    expect(screen.getAllByRole('alert')[0]).toHaveTextContent(/Stop now/);
+  });
+
+  it('"It got worse" reopens the safety check', async () => {
+    const user = userEvent.setup();
+    open('#/triage');
+    await user.click(await screen.findByLabelText('None of these'));
+    await user.click(screen.getByRole('button', { name: /It got worse/ }));
+    expect(screen.getByLabelText('None of these')).not.toBeChecked();
+    expect(screen.getByLabelText('Brakes weak, soft or not stopping the car')).toHaveFocus();
+    expect(screen.getByText(/Answer the safety check first:/)).toBeInTheDocument();
+  });
+
+  it('can be used with the keyboard alone', async () => {
+    const user = userEvent.setup();
+    open('#/triage');
+    await screen.findByRole('group', { name: /Safety first/ });
+    const first = screen.getByLabelText('Brakes weak, soft or not stopping the car');
+    first.focus();
+    await user.keyboard(' ');
+    expect(first).toBeChecked();
+    expect(screen.getAllByRole('alert')[0]).toHaveTextContent(/Stop now/);
+    await user.tab();
+    expect(screen.getByLabelText('Steering heavy, loose or not responding')).toHaveFocus();
   });
 });
 
 describe('Issue triage and mechanic brief', () => {
-  it('puts triage and serious code warnings above the issue details', async () => {
+  it('puts the serious code warning and a stop result above the issue details', async () => {
     await seedIssue();
     open('#/vehicle/car-1/issue/i1');
     const alerts = await screen.findAllByRole('alert');
@@ -66,16 +111,56 @@ describe('Issue triage and mechanic brief', () => {
     expect(alerts[1]?.compareDocumentPosition(heading)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
-  it('builds a brief with private details hidden until asked', async () => {
+  it('asks the safety check first on an issue saved without it, and saves the answer', async () => {
+    const user = userEvent.setup();
+    await seedIssue({
+      symptoms: 'Wipers streak',
+      dtcCodes: [],
+      redFlags: undefined,
+      title: 'Wipers',
+    });
+    open('#/vehicle/car-1/issue/i1');
+    expect(await screen.findByText(/Answer the safety check first:/)).toBeInTheDocument();
+    expect(screen.queryByText(RESULT_LEVELS)).not.toBeInTheDocument();
+    await user.click(screen.getByLabelText('Wheel or tyre loose, bulging or damaged'));
+    await waitFor(async () =>
+      expect((await db.issues.get('i1'))?.redFlags).toEqual({
+        kind: 'flags',
+        flags: ['wheel-tyre'],
+      }),
+    );
+    expect((await screen.findAllByRole('alert'))[0]).toHaveTextContent(/Stop now/);
+  });
+
+  it('"It got worse" on an issue clears the saved answer', async () => {
+    const user = userEvent.setup();
+    await seedIssue({ symptoms: 'Wipers streak', dtcCodes: [], title: 'Wipers' });
+    open('#/vehicle/car-1/issue/i1');
+    await user.click(await screen.findByRole('button', { name: /It got worse/ }));
+    await waitFor(async () => expect((await db.issues.get('i1'))?.redFlags).toBeUndefined());
+  });
+
+  it('builds a brief with the safety answer and private details hidden until asked', async () => {
     const user = userEvent.setup();
     await seedIssue();
     open('#/vehicle/car-1/issue/i1/brief');
     const brief = await screen.findByRole('article', { name: 'Mechanic brief' });
+    expect(brief).toHaveTextContent('Owner reported none of the listed danger signs.');
     expect(brief).toHaveTextContent('Plate');
     expect(brief).not.toHaveTextContent('TEST 1');
     expect(brief).toHaveTextContent(/not instructions to replace parts/);
     await user.click(screen.getByLabelText('Show plate, VIN and names'));
     expect(brief).toHaveTextContent('TEST 1');
+  });
+
+  it('asks the safety check on the brief page when it was never answered', async () => {
+    const user = userEvent.setup();
+    await seedIssue({ redFlags: undefined });
+    open('#/vehicle/car-1/issue/i1/brief');
+    const brief = await screen.findByRole('article', { name: 'Mechanic brief' });
+    expect(brief).toHaveTextContent('The danger-sign check was not answered.');
+    await user.click(screen.getByLabelText('Not sure'));
+    await waitFor(() => expect(brief).toHaveTextContent(/not sure whether any danger sign/));
   });
 
   it('copies the brief as text and prints', async () => {

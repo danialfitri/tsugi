@@ -1,6 +1,7 @@
 import { type Answer, NO_DIY_NOTE, type TriageResult } from '@tsugi/triage';
 import { useTranslation } from 'react-i18next';
 import { Notice, Segmented } from '../../ui/fields.tsx';
+import { EscalationNote } from './RedFlagCheck.tsx';
 
 const TONE = { stop: 'danger', soon: 'caution', monitor: 'info' } as const;
 
@@ -71,10 +72,12 @@ interface TriageResultViewProps {
   result: TriageResult;
   answers: Record<string, Answer>;
   onAnswer: (id: string, answer: Answer) => void;
+  /** Re-opens the safety check, for "it got worse". */
+  onWorse: () => void;
 }
 
 /** The urgent message always comes first, then follow-up questions, advice and possibilities. */
-export function TriageResultView({ result, answers, onAnswer }: TriageResultViewProps) {
+export function TriageResultView({ result, answers, onAnswer, onWorse }: TriageResultViewProps) {
   const { t } = useTranslation();
   return (
     <div className="triage-result">
@@ -84,6 +87,8 @@ export function TriageResultView({ result, answers, onAnswer }: TriageResultView
       </Notice>
       <FollowUps result={result} answers={answers} onAnswer={onAnswer} />
       <Details result={result} />
+      {result.level !== 'stop' && <EscalationNote onWorse={onWorse} />}
+      <p className="section-hint">{t('redFlags.textBackup')}</p>
       <p className="section-hint">{t('triage.disclaimer')}</p>
     </div>
   );

@@ -176,3 +176,17 @@ from real owners.
 No expected level was changed. I agree with all the supplied levels. One remark: "how do I break
 in a new engine" is a question, not a symptom. Tsugi rates it "get checked soon" (unknown text),
 which stays within its allowed range but is not a meaningful answer.
+
+### Third held-out measurement (coordinator's set, text rules only)
+
+Run once with the rules at commit 2ab6db2, before any change (`eval/heldout-3.json`):
+
+- **16 of 18 met their expected range.**
+- **8 of 10 "stop now" phrases were caught. Two dangerous misses were rated "get checked soon"**:
+  "turned the wheel and the car kept going straight" and "gauge hit H and it's boiling over".
+- 5 of 18 passed only through the "unknown text means get checked soon" default, not through a
+  rule.
+
+Across the three first runs, free text caught 8/14, 5/12 and 8/10 of the "stop now" phrases.
+That is why text matching is now a backup and not the main safety net: see the red-flag check
+below.

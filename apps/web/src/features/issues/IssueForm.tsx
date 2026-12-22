@@ -13,6 +13,7 @@ import {
   TextField,
 } from '../../ui/fields.tsx';
 import { useSubmit } from '../../ui/useForm.ts';
+import { RedFlagCheck } from '../triage/RedFlagCheck.tsx';
 import { CONDITIONS, type IssueValues, initialIssueValues, issueInput } from './issueModel.ts';
 
 interface IssueFormProps {
@@ -34,6 +35,7 @@ function IssueFields({
 }) {
   return (
     <>
+      <RedFlagCheck value={values.redFlags} onChange={set('redFlags')} />
       <IssueWhatFields values={values} set={set} />
       <IssueMoreFields values={values} set={set} />
       <PhotoPicker vehicleId={vehicleId} photos={values.photos} onChange={set('photos')} />
@@ -93,6 +95,7 @@ export function IssueForm({ vehicleId, issue, onDone }: IssueFormProps) {
   const [values, setValues] = useState<IssueValues>(() => initialIssueValues(issue));
   const set: Setter = (field) => (value) => setValues((v) => ({ ...v, [field]: value }));
   const { errors, busy, submit } = useSubmit(async () => {
+    if (!values.redFlags) throw new Error(t('redFlags.required'));
     const saved = await saveIssue(issueInput(values, vehicleId, issue, new Date()));
     onDone();
     if (!issue) navigate({ name: 'issue', vehicleId, issueId: saved.id });

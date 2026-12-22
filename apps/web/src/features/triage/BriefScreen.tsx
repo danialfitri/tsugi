@@ -8,7 +8,8 @@ import { formatDate, formatDistance, todayIso } from '../../lib/format.ts';
 import { href } from '../../lib/route.ts';
 import { Icon } from '../../ui/Icon.tsx';
 import { VehiclePage } from '../../ui/VehiclePage.tsx';
-import { issueText } from './IssueTriage.tsx';
+import { issueText, saveRedFlags } from './IssueTriage.tsx';
+import { RedFlagCheck } from './RedFlagCheck.tsx';
 
 function useBrief(data: VehicleData, issue: Issue, showPrivate: boolean): MechanicBrief {
   const { t } = useTranslation();
@@ -17,7 +18,7 @@ function useBrief(data: VehicleData, issue: Issue, showPrivate: boolean): Mechan
     vehicle: data.vehicle,
     currentKm: scheduleFor(data).currentKm,
     issue,
-    triage: triage({ text: issueText(issue, condition) }),
+    triage: triage({ text: issueText(issue, condition), redFlags: issue.redFlags }),
     items: data.items,
     records: data.records,
     registerEntries: data.registerEntries,
@@ -74,6 +75,7 @@ function BriefPage({ brief }: { brief: MechanicBrief }) {
         </p>
         <h2 className="brief-title">{brief.title}</h2>
         <p className="brief-urgency">{brief.urgency}</p>
+        <p className="brief-safety">{brief.safetyCheck}</p>
       </header>
       <Lines title={t('brief.vehicle')} lines={brief.vehicle} />
       <Lines title={t('brief.symptoms')} lines={brief.symptoms} />
@@ -143,6 +145,11 @@ function BriefView({ data, issue }: { data: VehicleData; issue: Issue }) {
   const brief = useBrief(data, issue, showPrivate);
   return (
     <>
+      {!issue.redFlags && (
+        <div className="no-print">
+          <RedFlagCheck value={undefined} onChange={(a) => void saveRedFlags(issue, a)} />
+        </div>
+      )}
       <BriefTools brief={brief} showPrivate={showPrivate} setShowPrivate={setShowPrivate} />
       <BriefPage brief={brief} />
     </>

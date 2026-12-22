@@ -37,6 +37,43 @@ Open <http://127.0.0.1:5173> in your browser. Add a vehicle, and Tsugi lists wha
 
 Starting intervals are generic. Always check your owner's manual.
 
+## Something wrong? How triage works, and its limits
+
+Tsugi is not a mechanic and cannot inspect your vehicle. When something seems wrong:
+
+1. **Safety check first.** Before any result, you tick any danger sign that is happening now:
+   - brakes weak, soft or not stopping the car
+   - steering heavy, loose or not responding
+   - smoke, flames or a burning smell
+   - fuel smell or leak
+   - temperature in the red, or steam
+   - a red oil-pressure or brake light, or any high-voltage warning
+   - the engine cutting out or losing power while driving
+   - a wheel or tyre that is loose, bulging or damaged
+
+   You can also tick "None of these" or "Not sure". **Any danger sign means stop now**, whatever
+   else you type. "Not sure" is never below "get checked soon". The same check is used by the
+   symptom checker, new and saved issues, the weekly check and the mechanic brief.
+
+2. **Your description is a backup only.** Simple word matching can only make the result _more_
+   urgent, never less, and it misses things. On phrases it had never seen, its first runs caught
+   only some of the "stop now" cases:
+
+   | Set                       | First-run result | "Stop now" phrases caught |
+   | ------------------------- | ---------------- | ------------------------- |
+   | Held-out set 1 (supplied) | 18 of 25         | 8 of 14                   |
+   | Held-out set 2 (my own)   | 13 of 20         | 5 of 12                   |
+   | Held-out set 3 (supplied) | 16 of 18         | 8 of 10                   |
+
+   After fixes, all of those phrases pass, but only because the rules were then tuned against
+   them. Details are in [docs/decisions.md](docs/decisions.md).
+
+3. **No result means "safe to drive".** Below "stop now", Tsugi lists what would make it urgent,
+   with a button back to the safety check.
+
+4. Brakes, steering, airbags, fuel, high voltage, suspension and tyres get "have a professional
+   inspect it", never do-it-yourself steps.
+
 ## Repository layout
 
 | Path                 | What it is                                                    |

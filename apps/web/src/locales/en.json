@@ -232,7 +232,7 @@
     "skipped": "Skipped",
     "save": "Save check",
     "answerAll": "Mark every item, or choose Skipped.",
-    "allOk": "All checked items look fine. Saved.",
+    "allOk": "Nothing was flagged in this check. Saved. If anything changes, run the safety check under Learn → Something wrong?",
     "flagged": "Needs attention: {{items}}.",
     "warningLight": "A warning light is on. Red lights usually mean stop safely as soon as you can. Check the owner's manual for what it means, and get it checked.",
     "openIssue": "Open an issue",
@@ -351,7 +351,7 @@
   },
   "triage": {
     "title": "Something wrong?",
-    "intro": "Describe what you notice in your own words. Tsugi uses fixed safety rules, not AI, to suggest how urgent it may be. It cannot inspect your vehicle.",
+    "intro": "Answer the safety check first, then describe what you notice if you like. The safety check decides first; your description can only make the result more urgent, never less. Tsugi uses fixed rules, not AI, and cannot inspect your vehicle.",
     "input": "What is happening?",
     "inputHint": "For example: \"grinding noise when braking\" or \"temperature gauge is high\".",
     "check": "Check urgency",
@@ -389,5 +389,26 @@
     "copy": "Copy as text",
     "copied": "Copied. Paste it into a message.",
     "copyFailed": "Could not copy. Select the text and copy it by hand."
+  },
+  "redFlags": {
+    "legend": "Safety first: is any of these happening now?",
+    "hint": "Tick every one that applies. Any of these means stop driving, whatever else you describe.",
+    "items": {
+      "brakes": "Brakes weak, soft or not stopping the car",
+      "steering": "Steering heavy, loose or not responding",
+      "smoke-fire": "Smoke, flames or a burning smell",
+      "fuel": "Fuel smell or fuel leaking",
+      "overheating": "Temperature in the red, or steam",
+      "red-light": "Red oil-pressure or red brake warning light, or any high-voltage warning",
+      "power-loss": "Engine cut out or lost power while driving",
+      "wheel-tyre": "Wheel or tyre loose, bulging or damaged",
+      "none": "None of these",
+      "unsure": "Not sure"
+    },
+    "required": "Answer the safety check first: tick any danger sign, or \"None of these\" or \"Not sure\".",
+    "escalationTitle": "If it gets worse",
+    "escalation": "This is not a safety check of your vehicle. Stop and get help straight away if any of these happen:",
+    "worse": "It got worse, or one of these is happening",
+    "textBackup": "Your description is checked with simple word matching as a backup only. It can miss things, so the safety check above always comes first."
   }
 }

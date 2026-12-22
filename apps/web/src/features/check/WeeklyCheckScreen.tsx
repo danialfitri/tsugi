@@ -1,4 +1,5 @@
 import {
+  type RedFlagAnswer,
   WEEKLY_CHECK_ITEMS,
   type WeeklyCheck,
   type WeeklyCheckItem,
@@ -13,6 +14,8 @@ import { navigate } from '../../lib/route.ts';
 import { VehiclePage } from '../../ui/VehiclePage.tsx';
 import { ErrorList, Notice, Segmented, TextAreaField } from '../../ui/fields.tsx';
 import { useSubmit } from '../../ui/useForm.ts';
+import { RedFlagCheck, focusRedFlagCheck } from '../triage/RedFlagCheck.tsx';
+import { useTriageView } from '../triage/useTriageView.tsx';
 import { type CheckResults, allAnswered, checkInput, issueFromCheck } from './checkModel.ts';
 
 function CheckRow({
@@ -42,29 +45,56 @@ function CheckRow({
   );
 }
 
-function CheckSummary({ check }: { check: WeeklyCheck }) {
+function useOpenIssue(check: WeeklyCheck) {
   const { t } = useTranslation();
-  const flagged = flaggedItems(check);
-  const openIssue = async () => {
+  return async (redFlags: RedFlagAnswer) => {
     const label = (item: WeeklyCheckItem) => t(`check.items.${item}`);
-    const issue = await saveIssue(issueFromCheck(check, label, t('check.issueTitle'), new Date()));
+    const base = issueFromCheck(check, label, t('check.issueTitle'), new Date());
+    const issue = await saveIssue({ ...base, redFlags });
     await linkCheckToIssue(check.id, issue.id);
     navigate({ name: 'issue', vehicleId: check.vehicleId, issueId: issue.id });
   };
-  if (flagged.length === 0) return <Notice tone="info">{t('check.allOk')}</Notice>;
+}
+
+/** Anything flagged goes through the same safety check and triage as a new issue. */
+function FlaggedSummary({ check }: { check: WeeklyCheck }) {
+  const { t } = useTranslation();
+  const [redFlags, setRedFlags] = useState<RedFlagAnswer>();
+  const openIssue = useOpenIssue(check);
+  const flagged = flaggedItems(check);
+  const text = [...flagged.map((i) => t(`check.items.${i}`)), check.notes].join('. ');
+  const { before, after } = useTriageView(text, redFlags, () => {
+    setRedFlags(undefined);
+    focusRedFlagCheck();
+  });
   return (
-    <div className="card">
+    <div className="check-summary">
+      {before}
       <Notice tone="caution">
         {t('check.flagged', { items: flagged.map((i) => t(`check.items.${i}`)).join(', ') })}
       </Notice>
       {flagged.includes('warning-lights') && (
         <Notice tone="danger">{t('check.warningLight')}</Notice>
       )}
-      <button type="button" className="button primary wide" onClick={() => void openIssue()}>
-        {t('check.openIssue')}
-      </button>
+      <RedFlagCheck value={redFlags} onChange={setRedFlags} />
+      {after}
+      {redFlags && (
+        <button
+          type="button"
+          className="button primary wide"
+          onClick={() => void openIssue(redFlags)}
+        >
+          {t('check.openIssue')}
+        </button>
+      )}
     </div>
   );
+}
+
+function CheckSummary({ check }: { check: WeeklyCheck }) {
+  const { t } = useTranslation();
+  if (flaggedItems(check).length === 0) return <Notice tone="info">{t('check.allOk')}</Notice>;
+  return <FlaggedSummary check={check} />;
 }
 
 function CheckForm({ data, onSaved }: { data: VehicleData; onSaved: (c: WeeklyCheck) => void }) {

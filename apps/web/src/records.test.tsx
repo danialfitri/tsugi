@@ -207,7 +207,7 @@ describe('Weekly check', () => {
     open('#/vehicle/car-1/check');
     await answerAll(user, []);
     await user.click(screen.getByRole('button', { name: 'Save check' }));
-    expect(await screen.findByText(/look fine/)).toBeInTheDocument();
+    expect(await screen.findByText(/Nothing was flagged/)).toBeInTheDocument();
     expect(await screen.findByText('0 flagged')).toBeInTheDocument();
   });
 
@@ -219,10 +219,16 @@ describe('Weekly check', () => {
     await user.click(screen.getByRole('button', { name: 'Save check' }));
     expect(await screen.findByText(/Needs attention: Lights, Warning lights/)).toBeInTheDocument();
     expect(screen.getByRole('alert')).toHaveTextContent(/warning light is on/i);
+    // The same safety check as a new issue: nothing to open until it is answered.
+    expect(screen.queryByRole('button', { name: 'Open an issue' })).not.toBeInTheDocument();
+    expect(screen.getByText(/Answer the safety check first:/)).toBeInTheDocument();
+    await user.click(screen.getByLabelText('None of these'));
+    expect(screen.getByRole('heading', { name: 'If it gets worse' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Open an issue' }));
     await waitFor(() => expect(window.location.hash).toMatch(/#\/vehicle\/car-1\/issue\//));
     const issue = (await db.issues.toArray())[0];
     expect(issue?.symptoms).toBe('Lights, Warning lights');
+    expect(issue?.redFlags).toEqual({ kind: 'none' });
     expect((await db.weeklyChecks.toArray())[0]?.issueId).toBe(issue?.id);
   });
 });
@@ -238,6 +244,9 @@ describe('Issues', () => {
     await user.type(screen.getByLabelText('What happens'), 'Squeals when braking gently');
     await user.click(screen.getByLabelText('Braking'));
     await user.type(screen.getByLabelText(/fault codes/i), 'p0301, P0420');
+    await user.click(screen.getByRole('button', { name: 'Save issue' }));
+    expect(await screen.findByText(/Answer the safety check first:/)).toBeInTheDocument();
+    await user.click(screen.getByLabelText('Not sure'));
     await user.click(screen.getByRole('button', { name: 'Save issue' }));
     expect(await screen.findByRole('heading', { name: 'Squeal' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'P0301' })).toHaveAttribute(
@@ -259,8 +268,11 @@ describe('Issues', () => {
     await user.click(await screen.findByRole('button', { name: 'New issue' }));
     await user.type(screen.getByLabelText('Short title'), 'Rattle');
     await user.type(screen.getByLabelText('What happens'), 'Rattle over bumps');
+    await user.click(screen.getByLabelText('None of these'));
     await user.click(screen.getByRole('button', { name: 'Save issue' }));
     await user.click(await screen.findByRole('button', { name: 'Edit' }));
+    const dialog = within(screen.getByRole('dialog'));
+    expect(dialog.getByLabelText('None of these')).toBeChecked();
     const title = screen.getByLabelText('Short title');
     await user.clear(title);
     await user.type(title, 'Rattle at rear');

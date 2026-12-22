@@ -1,4 +1,4 @@
-import type { Issue, IssueCondition, LocalFileRef } from '@tsugi/schema';
+import type { Issue, IssueCondition, LocalFileRef, RedFlagAnswer } from '@tsugi/schema';
 import { newId } from '../../lib/format.ts';
 
 export const CONDITIONS: IssueCondition[] = [
@@ -25,6 +25,7 @@ export interface IssueValues {
   dtc: string;
   conditions: IssueCondition[];
   photos: LocalFileRef[];
+  redFlags: RedFlagAnswer | undefined;
 }
 
 const EMPTY: IssueValues = {
@@ -36,6 +37,7 @@ const EMPTY: IssueValues = {
   dtc: '',
   conditions: [],
   photos: [],
+  redFlags: undefined,
 };
 
 export function initialIssueValues(issue?: Issue): IssueValues {
@@ -50,6 +52,7 @@ export function initialIssueValues(issue?: Issue): IssueValues {
     dtc: issue.dtcCodes.join(', '),
     conditions,
     photos,
+    redFlags: issue.redFlags,
   };
 }
 
@@ -79,6 +82,7 @@ export function issueInput(
     dtcCodes: splitCodes(values.dtc),
     conditions: values.conditions,
     photos: values.photos,
+    redFlags: values.redFlags,
     createdAt: existing?.createdAt ?? now.toISOString(),
   };
 }

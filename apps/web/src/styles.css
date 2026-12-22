@@ -1382,3 +1382,84 @@ a {
     margin: 0;
   }
 }
+
+/* ---- Red-flag safety check ---- */
+
+.red-flag-check {
+  border: 1px solid color-mix(in srgb, var(--overdue) 45%, var(--line));
+  margin: 12px 0;
+}
+
+.red-flag-legend {
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0;
+  margin-bottom: 4px;
+}
+
+.red-flag-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.red-flag {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.red-flag input {
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  flex: none;
+  accent-color: var(--overdue);
+}
+
+.red-flag.is-selected {
+  border-color: var(--overdue);
+  background: color-mix(in srgb, var(--overdue) 14%, transparent);
+}
+
+.red-flag.is-answer {
+  font-weight: 600;
+}
+
+.red-flag.is-answer.is-selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.red-flag:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.escalation h2 {
+  margin-top: 0;
+}
+
+.check-summary {
+  display: grid;
+  gap: 12px;
+}
+
+.brief-safety {
+  margin: 0 0 8px;
+}
+
+/* Keep the legend inside the box rather than on its border. */
+.red-flag-legend {
+  float: left;
+  width: 100%;
+}
+
+.red-flag-legend + * {
+  clear: both;
+}
