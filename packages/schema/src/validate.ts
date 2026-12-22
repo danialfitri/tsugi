@@ -4,6 +4,23 @@ import { checkIntegrity } from './integrity.ts';
 
 export type ValidationResult<T> = { ok: true; value: T } | { ok: false; errors: string[] };
 
+/** Rewords the commonest validation messages in plain English. Others are kept as they are. */
+function plainMessage(issue: z.core.$ZodIssue): string {
+  if (issue.code === 'too_big' && issue.origin === 'string') {
+    return `Keep this to ${String(issue.maximum)} characters or fewer`;
+  }
+  if (issue.code === 'too_small' && issue.origin === 'string' && issue.minimum === 1) {
+    return 'This is required';
+  }
+  if (issue.code === 'too_small' && issue.origin === 'number') {
+    return `Must be ${String(issue.minimum)} or more`;
+  }
+  if (issue.code === 'too_big' && issue.origin === 'number') {
+    return `Must be ${String(issue.maximum)} or less`;
+  }
+  return issue.message;
+}
+
 /** Checks unknown input against a schema and returns readable error messages. */
 export function validate<S extends z.ZodType>(
   schema: S,
@@ -15,7 +32,8 @@ export function validate<S extends z.ZodType>(
   }
   const errors = result.error.issues.map((issue) => {
     const path = issue.path.join('.');
-    return path ? `${path}: ${issue.message}` : issue.message;
+    const message = plainMessage(issue);
+    return path ? `${path}: ${message}` : message;
   });
   return { ok: false, errors };
 }
@@ -36,7 +54,8 @@ const NEWER_VERSION =
 export function parseExport(json: string): ValidationResult<ExportEnvelope> {
   let raw: unknown;
   try {
-    raw = JSON.parse(json);
+    // Some editors save a byte-order mark at the start, which JSON.parse does not accept.
+    raw = JSON.parse(json.replace(/^\uFEFF/, ''));
   } catch {
     return { ok: false, errors: ['The file is not valid JSON'] };
   }

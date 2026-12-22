@@ -27,6 +27,7 @@
     "preview": "npm run preview -w @tsugi/web",
     "e2e": "playwright test -c apps/web/playwright.config.ts",
     "eval:triage": "node packages/triage/scripts/eval.ts",
+    "licences": "node scripts/licences.ts",
     "mutate:triage": "node scripts/mutate-triage.ts",
     "icons": "node scripts/render-icons.ts",
     "screenshots": "node scripts/screenshots.ts"

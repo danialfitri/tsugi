@@ -47,7 +47,12 @@ function IssueWhatFields({ values, set }: { values: IssueValues; set: Setter }) 
   const { t } = useTranslation();
   return (
     <>
-      <TextField label={t('issues.titleLabel')} value={values.title} onChange={set('title')} />
+      <TextField
+        label={t('issues.titleLabel')}
+        value={values.title}
+        onChange={set('title')}
+        maxLength={120}
+      />
       <TextAreaField
         label={t('issues.symptoms')}
         hint={t('issues.symptomsHint')}

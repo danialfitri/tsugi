@@ -171,7 +171,7 @@ test('an unreadable file shows a friendly error and stores nothing', async ({ pa
   const garbage = new TextEncoder().encode('this is not really a picture '.repeat(50));
   await upload(page, 'broken.jpg', garbage);
   await expect(
-    page.getByRole('dialog').getByText('That photo could not be added. Try a different one.'),
+    page.getByRole('dialog').getByText('A photo could not be added. Try a different one.'),
   ).toBeVisible();
   expect(await storedPhotos(page)).toEqual([]);
   // The form still works afterwards.

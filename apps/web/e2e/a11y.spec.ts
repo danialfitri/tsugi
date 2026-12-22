@@ -2,14 +2,14 @@ import AxeBuilder from '@axe-core/playwright';
 import { type Page, expect, test } from '@playwright/test';
 import { addVehicle, newIssue } from './helpers.ts';
 
-/** Fails on any WCAG 2.1 A or AA problem axe can detect, listing each one. */
+/** Fails on any WCAG 2.2 A or AA problem axe can detect, listing each one. */
 async function expectNoAxeViolations(page: Page, where: string) {
   // Measure finished frames only: colours are wrong part-way through an opening animation.
   await page.waitForFunction(() =>
     document.getAnimations().every((a) => a.playState !== 'running'),
   );
   const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze();
   const summary = results.violations.map(
     (v) =>
@@ -57,6 +57,21 @@ for (const scheme of ['dark', 'light'] as const) {
       await expect(page.locator('main')).toHaveCount(1);
       await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
       await expectNoAxeViolations(page, name);
+    }
+    const dialogs: [string, string, string][] = [
+      ['log service', `/#/vehicle/${id}`, 'Log service'],
+      ['update odometer', `/#/vehicle/${id}`, 'Update odometer'],
+      ['edit vehicle', `/#/vehicle/${id}`, 'Edit vehicle'],
+      ['add fluid or part', `/#/vehicle/${id}/register`, 'Add fluid or part'],
+      ['new issue', `/#/vehicle/${id}/issues`, 'New issue'],
+    ];
+    for (const [name, url, button] of dialogs) {
+      await page.goto(url);
+      await page.getByRole('button', { name: button }).first().click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await expectNoAxeViolations(page, `${name} sheet`);
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('dialog')).toBeHidden();
     }
     await page.goto('/#/triage');
     await expectNoAxeViolations(page, 'symptom checker, unanswered');

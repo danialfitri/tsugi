@@ -128,6 +128,7 @@
     "about2": "Tsugi is free and open source (Apache-2.0). Generic schedule data: CC BY 4.0.",
     "pressure": "Tyre pressure unit",
     "includePhotos": "Include photos in the export (larger file)",
+    "importTooBig": "That file is too big to be a Tsugi export (over 500 MB). Nothing was changed.",
     "importFailed": "This file could not be imported, so nothing on this device was changed. Choose a file exported from Tsugi.",
     "importDetails": "Technical details",
     "importLoses": {

@@ -100,6 +100,9 @@ async function runImport(
   }
 }
 
+/** Bigger files are refused before reading, so the page does not freeze or run out of memory. */
+export const MAX_IMPORT_BYTES = 500 * 1024 * 1024;
+
 function ImportControls() {
   const { t } = useTranslation();
   const fileInput = useRef<HTMLInputElement>(null);
@@ -109,9 +112,11 @@ function ImportControls() {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
-    setErrors([]);
     setMessage('');
-    const outcome = await runImport(await file.text(), t);
+    const outcome =
+      file.size > MAX_IMPORT_BYTES
+        ? { errors: [t('settings.importTooBig')], message: '' }
+        : await runImport(await file.text(), t);
     setErrors(outcome.errors);
     setMessage(outcome.message);
   };

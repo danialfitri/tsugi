@@ -164,6 +164,20 @@ describe('Settings', () => {
     expect(await screen.findByRole('status')).toHaveTextContent('Imported 0 vehicles.');
   });
 
+  it('refuses a file too big to be an export without reading it', async () => {
+    const user = userEvent.setup();
+    await seedCar();
+    window.location.hash = '#/settings';
+    render(<App />);
+    const file = new File(['{}'], 'huge.json', { type: 'application/json' });
+    Object.defineProperty(file, 'size', { value: 600 * 1024 * 1024 });
+    const text = vi.spyOn(file, 'text');
+    await user.upload(await screen.findByLabelText('Export file to import'), file);
+    expect(await screen.findByText(/too big to be a Tsugi export/)).toBeInTheDocument();
+    expect(text).not.toHaveBeenCalled();
+    expect(await db.vehicles.count()).toBe(1);
+  });
+
   it('warns before an import removes photos or plates the file does not have', async () => {
     const user = userEvent.setup();
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);

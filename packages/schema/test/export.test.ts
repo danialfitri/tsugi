@@ -138,3 +138,10 @@ describe('createExport photos', () => {
     expect(ExportedPhoto.safeParse({ ...photo, dataBase64: 'not base64!' }).success).toBe(false);
   });
 });
+
+describe('byte-order mark', () => {
+  it('accepts an export file that starts with a byte-order mark', () => {
+    const json = JSON.stringify({ schemaVersion: 2, exportedAt: '2026-12-22T05:00:00Z', data: {} });
+    expect(parseExport(`\uFEFF${json}`).ok).toBe(true);
+  });
+});

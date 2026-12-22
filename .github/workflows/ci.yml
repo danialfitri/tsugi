@@ -54,8 +54,14 @@ jobs:
         run: npm run eval:triage
 
   e2e:
-    name: End-to-end (production build, Chromium)
+    name: End-to-end (production build, ${{ matrix.browser }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # WebKit here is Playwright's Linux WebKit build: close to Safari's engine, but not
+        # Safari on an iPhone or a Mac.
+        browser: [chromium, firefox, webkit]
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -72,16 +78,18 @@ jobs:
         run: npm ci
 
       - name: Install the Playwright browser
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps ${{ matrix.browser }}
 
-      - name: End-to-end tests (photos, flows, offline, accessibility)
+      - name: End-to-end tests at four sizes (flows, accessibility, offline, data, security)
         run: npm run e2e
+        env:
+          E2E_BROWSERS: ${{ matrix.browser }}
 
       - name: Keep failure screenshots
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: e2e-results
+          name: e2e-results-${{ matrix.browser }}
           path: apps/web/test-results/
           retention-days: 7
 

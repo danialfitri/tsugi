@@ -61,7 +61,15 @@ const pwa = VitePWA({
       },
     ],
   },
-  workbox: { globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'] },
+  workbox: {
+    globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
+    // A new version takes over at once instead of waiting for every tab and installed window
+    // to close (on a phone that can be weeks). The error screen offers a reload if a screen
+    // from the old version can no longer load.
+    skipWaiting: true,
+    clientsClaim: true,
+    cleanupOutdatedCaches: true,
+  },
 });
 
 /** Libraries every screen needs, split so a change to app code does not invalidate them. */

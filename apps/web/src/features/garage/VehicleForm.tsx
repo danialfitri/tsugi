@@ -15,6 +15,28 @@ interface FieldsProps {
   set: (field: keyof VehicleFormValues) => (value: string) => void;
 }
 
+function NameFields({ values, set }: FieldsProps) {
+  const { t } = useTranslation();
+  return (
+    <div className="field-row">
+      <TextField
+        label={t('vehicle.make')}
+        value={values.make}
+        onChange={set('make')}
+        maxLength={60}
+        required
+      />
+      <TextField
+        label={t('vehicle.model')}
+        value={values.model}
+        onChange={set('model')}
+        maxLength={60}
+        required
+      />
+    </div>
+  );
+}
+
 function BasicsFields({ values, set }: FieldsProps) {
   const { t } = useTranslation();
   return (
@@ -28,15 +50,7 @@ function BasicsFields({ values, set }: FieldsProps) {
           { value: 'motorcycle', label: t('vehicle.motorcycle') },
         ]}
       />
-      <div className="field-row">
-        <TextField label={t('vehicle.make')} value={values.make} onChange={set('make')} required />
-        <TextField
-          label={t('vehicle.model')}
-          value={values.model}
-          onChange={set('model')}
-          required
-        />
-      </div>
+      <NameFields values={values} set={set} />
       <div className="field-row">
         <TextField
           label={t('vehicle.year')}
@@ -45,9 +59,19 @@ function BasicsFields({ values, set }: FieldsProps) {
           inputMode="numeric"
           required
         />
-        <TextField label={t('vehicle.fuel')} value={values.fuel} onChange={set('fuel')} />
+        <TextField
+          label={t('vehicle.fuel')}
+          value={values.fuel}
+          onChange={set('fuel')}
+          maxLength={60}
+        />
       </div>
-      <TextField label={t('vehicle.engine')} value={values.engine} onChange={set('engine')} />
+      <TextField
+        label={t('vehicle.engine')}
+        value={values.engine}
+        onChange={set('engine')}
+        maxLength={100}
+      />
     </>
   );
 }

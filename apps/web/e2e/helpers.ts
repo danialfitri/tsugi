@@ -44,3 +44,38 @@ export async function newIssue(page: Page, vehicleId: string, title: string, sym
   await page.getByLabel('Short title').fill(title);
   await page.getByLabel('What happens').fill(symptoms);
 }
+
+/** Adds a vehicle and an answered issue, and returns every screen worth checking. */
+export async function seedAllScreens(page: Page): Promise<[string, string][]> {
+  const id = await addVehicle(page);
+  await newIssue(page, id, 'Grinding', 'Grinding when braking');
+  await page.getByRole('dialog').getByLabel('None of these').check();
+  await page.getByRole('button', { name: 'Save issue' }).click();
+  await expect(page.getByRole('heading', { name: 'Grinding', level: 2 })).toBeVisible();
+  const issue = page.url().split('#')[1] ?? '';
+  return [
+    ['garage', '/#/'],
+    ['vehicle', `/#/vehicle/${id}`],
+    ['register', `/#/vehicle/${id}/register`],
+    ['weekly check', `/#/vehicle/${id}/check`],
+    ['backfill', `/#/vehicle/${id}/backfill`],
+    ['issues', `/#/vehicle/${id}/issues`],
+    ['issue', `/#${issue}`],
+    ['brief', `/#${issue}/brief`],
+    ['learn', '/#/learn'],
+    ['explainer', '/#/learn/explainer/brake-fluid'],
+    ['fault codes', '/#/learn/dtc/P0301'],
+    ['symptom checker', '/#/triage'],
+    ['settings', '/#/settings'],
+  ];
+}
+
+/** Opens a screen and waits until its lazy code has loaded and it has settled. */
+export async function openScreen(page: Page, url: string) {
+  await page.goto(url);
+  await expect(page.locator('main')).toHaveCount(1);
+  await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
+  await page.waitForFunction(() =>
+    document.getAnimations().every((a) => a.playState !== 'running'),
+  );
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Vehicle, withoutPrivateDetails } from '../src/index.ts';
+import { Vehicle, validate, withoutPrivateDetails } from '../src/index.ts';
 import { vehicleInput } from './fixtures.ts';
 
 describe('Vehicle', () => {
@@ -41,5 +41,21 @@ describe('Vehicle', () => {
     expect(cleaned.private).toEqual({});
     expect(cleaned.make).toBe(vehicle.make);
     expect(vehicle.private.plate).toBe('TEST 1');
+  });
+});
+
+describe('plain error messages', () => {
+  it('says what to do instead of quoting the validator', () => {
+    const result = validate(Vehicle, {
+      ...vehicleInput,
+      make: 'x'.repeat(61),
+      model: '  ',
+      year: 1800,
+    });
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.errors).toContain('make: Keep this to 60 characters or fewer');
+    expect(result.errors).toContain('model: This is required');
+    expect(result.errors.some((e) => e.startsWith('year: Must be'))).toBe(true);
   });
 });
