@@ -7,7 +7,7 @@ import {
   toDisplayDistance,
   todayIso,
 } from './format.ts';
-import { href, parseRoute } from './route.ts';
+import { type Route, href, parseRoute } from './route.ts';
 
 describe('routes', () => {
   it.each([
@@ -17,6 +17,18 @@ describe('routes', () => {
     ['#/vehicle/abc%20def', { name: 'vehicle', id: 'abc def' }],
     ['#/vehicle/', { name: 'garage' }],
     ['#/nowhere', { name: 'garage' }],
+    ['#/vehicle/v1/register', { name: 'register', vehicleId: 'v1' }],
+    ['#/vehicle/v1/bogus', { name: 'garage' }],
+    ['#/vehicle/v1/register/x', { name: 'garage' }],
+    ['#/vehicle/v1/issue', { name: 'garage' }],
+    ['#/vehicle/v1/issue/i1', { name: 'issue', vehicleId: 'v1', issueId: 'i1' }],
+    ['#/vehicle/v1/issue/i1/brief', { name: 'brief', vehicleId: 'v1', issueId: 'i1' }],
+    ['#/learn', { name: 'learn' }],
+    ['#/learn/x', { name: 'garage' }],
+    ['#/learn/explainer', { name: 'garage' }],
+    ['#/learn/dtc', { name: 'dtc' }],
+    ['#/learn/dtc/P0301', { name: 'dtc', code: 'P0301' }],
+    ['#/settings/extra', { name: 'garage' }],
   ])('reads "%s"', (hash, route) => {
     expect(parseRoute(hash)).toEqual(route);
   });
@@ -26,7 +38,18 @@ describe('routes', () => {
       { name: 'garage' } as const,
       { name: 'settings' } as const,
       { name: 'vehicle', id: 'a/b' } as const,
-    ]) {
+      { name: 'register', vehicleId: 'v 1' } as const,
+      { name: 'backfill', vehicleId: 'v1' } as const,
+      { name: 'check', vehicleId: 'v1' } as const,
+      { name: 'issues', vehicleId: 'v1' } as const,
+      { name: 'issue', vehicleId: 'v1', issueId: 'i/1' } as const,
+      { name: 'brief', vehicleId: 'v1', issueId: 'i1' } as const,
+      { name: 'learn' } as const,
+      { name: 'triage' } as const,
+      { name: 'explainer', id: 'brake-fluid' } as const,
+      { name: 'dtc' } as const,
+      { name: 'dtc', code: 'P0420' } as const,
+    ] satisfies Route[]) {
       expect(parseRoute(href(route))).toEqual(route);
     }
   });

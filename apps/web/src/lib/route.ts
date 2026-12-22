@@ -1,20 +1,78 @@
 import { useSyncExternalStore } from 'react';
 
-export type Route = { name: 'garage' } | { name: 'vehicle'; id: string } | { name: 'settings' };
+export type VehicleSection = 'register' | 'backfill' | 'check' | 'issues';
+
+export type Route =
+  | { name: 'garage' }
+  | { name: 'vehicle'; id: string }
+  | { name: VehicleSection; vehicleId: string }
+  | { name: 'issue' | 'brief'; vehicleId: string; issueId: string }
+  | { name: 'learn' }
+  | { name: 'triage' }
+  | { name: 'explainer'; id: string }
+  | { name: 'dtc'; code?: string }
+  | { name: 'settings' };
+
+const SECTIONS: readonly string[] = ['register', 'backfill', 'check', 'issues'];
+const SIMPLE: readonly string[] = ['settings', 'learn', 'triage'];
+
+function vehicleRoute([id, section, issueId, extra]: string[]): Route | null {
+  if (!id) return null;
+  if (section === undefined) return { name: 'vehicle', id };
+  if (SECTIONS.includes(section) && issueId === undefined)
+    return { name: section as VehicleSection, vehicleId: id };
+  if (section === 'issue' && issueId) {
+    return { name: extra === 'brief' ? 'brief' : 'issue', vehicleId: id, issueId };
+  }
+  return null;
+}
+
+function learnRoute([kind, id]: string[]): Route | null {
+  if (kind === 'dtc') return id ? { name: 'dtc', code: id } : { name: 'dtc' };
+  if (kind === 'explainer' && id) return { name: 'explainer', id };
+  return null;
+}
 
 /** Reads a hash such as `#/vehicle/abc` into a route. Unknown hashes go to the garage. */
 export function parseRoute(hash: string): Route {
-  const parts = hash.replace(/^#\/?/, '').split('/');
-  if (parts[0] === 'settings') return { name: 'settings' };
-  if (parts[0] === 'vehicle' && parts[1])
-    return { name: 'vehicle', id: decodeURIComponent(parts[1]) };
-  return { name: 'garage' };
+  const [head = '', ...rest] = hash
+    .replace(/^#\/?/, '')
+    .split('/')
+    .filter(Boolean)
+    .map(decodeURIComponent);
+  if (SIMPLE.includes(head) && rest.length === 0) return { name: head } as Route;
+  const route =
+    (head === 'vehicle' && vehicleRoute(rest)) || (head === 'learn' && learnRoute(rest));
+  return route || { name: 'garage' };
 }
 
+const enc = encodeURIComponent;
+
+function vehicleHref(route: Extract<Route, { vehicleId: string }>): string {
+  const base = `#/vehicle/${enc(route.vehicleId)}`;
+  if (route.name === 'issue') return `${base}/issue/${enc(route.issueId)}`;
+  if (route.name === 'brief') return `${base}/issue/${enc(route.issueId)}/brief`;
+  return `${base}/${route.name}`;
+}
+
+/** The hash for a route. The inverse of `parseRoute`. */
 export function href(route: Route): string {
-  if (route.name === 'vehicle') return `#/vehicle/${encodeURIComponent(route.id)}`;
-  if (route.name === 'settings') return '#/settings';
-  return '#/';
+  switch (route.name) {
+    case 'garage':
+      return '#/';
+    case 'vehicle':
+      return `#/vehicle/${enc(route.id)}`;
+    case 'explainer':
+      return `#/learn/explainer/${enc(route.id)}`;
+    case 'dtc':
+      return route.code ? `#/learn/dtc/${enc(route.code)}` : '#/learn/dtc';
+    case 'settings':
+    case 'learn':
+    case 'triage':
+      return `#/${route.name}`;
+    default:
+      return vehicleHref(route);
+  }
 }
 
 export function navigate(route: Route): void {
