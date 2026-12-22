@@ -1,6 +1,7 @@
 node_modules
 coverage
 dist
+dist-e2e
 package-lock.json
 CHANGELOG.md
 CODE_OF_CONDUCT.md

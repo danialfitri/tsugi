@@ -40,8 +40,9 @@ Policy added to the page (the dev server leaves it out because hot reload needs 
 
 ## End-to-end tests
 
-`npm run e2e` builds the app, serves it and runs three Playwright tests on a phone-sized
-screen. They need a browser:
+`npm run e2e` builds the app into `apps/web/dist-e2e`, serves it on port 4174 and runs the
+Playwright tests at phone and desktop size: every main flow, photo privacy, offline use and
+axe accessibility checks. They need a browser:
 
 - Use one you already have: set `PLAYWRIGHT_CHANNEL` to `msedge` (Windows) or `chrome`.
   - Windows PowerShell: `$env:PLAYWRIGHT_CHANNEL='msedge'; npm run e2e`
@@ -57,10 +58,21 @@ The end-to-end tests are not part of `npm run check`.
 | `npm run check`         | Lint, type-check, format, data validation and tests. |
 | `npm run dev`           | Starts the app at <http://127.0.0.1:5173>.           |
 | `npm run build`         | Builds the PWA.                                      |
+| `npm run preview`       | Serves the built PWA at <http://127.0.0.1:4173>.     |
+| `npm run eval:triage`   | Prints the triage evaluation table.                  |
+| `npm run screenshots`   | Retakes the README screenshots (needs `preview`).    |
+| `npm run icons`         | Renders the PNG app icons from the SVGs.             |
 | `npm run e2e`           | End-to-end tests in a real browser.                  |
 | `npm run test`          | Unit and component tests with coverage.              |
 | `npm run test:watch`    | Tests in watch mode.                                 |
-| `npm run validate:data` | Checks the generic schedule data.                    |
+| `npm run validate:data` | Checks the schedule and explainer data.              |
 | `npm run format`        | Formats all files with Prettier.                     |
 
 Line endings are LF on every platform (see `.gitattributes`).
+
+## About `npm ci` warnings
+
+`npm ci` currently reports a few moderate vulnerabilities. They are in build tools only (the
+service-worker generator's file-matching libraries), never in the app that runs in the browser:
+`npm audit --omit=dev` reports 0. Details and the plan are in `docs/decisions.md`
+("Dependency audit"). Please don't run `npm audit fix --force`: it downgrades a major dependency.

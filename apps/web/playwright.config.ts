@@ -14,7 +14,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: [['list']],
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: 'http://127.0.0.1:4174',
     trace: 'off',
     screenshot: 'only-on-failure',
     ...(channel && { channel }),
@@ -33,9 +33,12 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run build && npm run preview',
+    // Its own build folder and port, so a preview you left running on 4173 is never tested
+    // (or overwritten) by mistake.
+    command:
+      'npx vite build --outDir dist-e2e --emptyOutDir && npx vite preview --outDir dist-e2e --port 4174 --strictPort --bypass-lock',
     cwd: '.',
-    url: 'http://127.0.0.1:4173',
+    url: 'http://127.0.0.1:4174',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },

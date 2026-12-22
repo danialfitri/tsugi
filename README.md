@@ -4,13 +4,18 @@
 motorcycles. It answers one question: **what is due next?** It also keeps a proper record of
 what went into your vehicle, and helps you describe a problem clearly to a mechanic.
 
+It is made with older cars in mind: for owners who want to keep an older vehicle running well,
+understand what it needs, and avoid botched jobs, so it stays a dependable way to get around.
+
 - **Private:** your data stays on your device. No account, no telemetry, no network calls.
 - **Offline:** an installable web app (PWA) that works with no signal at all.
 - **Yours:** plain, versioned JSON export and import.
 - **Honest:** generic starting intervals that always point to your owner's manual, and a
   safety check that never claims your vehicle is safe.
 
-> **Status:** v0.1 in development. It runs locally and is not published anywhere yet.
+> **Status: early (v0.1).** Not yet reviewed by a mechanic. Tested in Chromium-based browsers
+> only, not yet on real phones, Safari or Firefox. There is no hosted version and nothing is
+> published to npm yet: run it locally as shown below.
 
 <p>
   <img src="docs/screenshots/02-due-list-dark-phone.png" alt="What's due next for a sample car, in dark mode on a phone" width="220">
@@ -150,7 +155,8 @@ licence.
 
 ## Licence
 
-Code: [Apache-2.0](LICENSE). Maintenance data (schedules and explainers): CC BY 4.0. See
+Code: [Apache-2.0](LICENSE). Maintenance data (schedules and explainers):
+[CC BY 4.0](packages/knowledge/data/LICENSE.md). See
 [NOTICE](NOTICE) and [docs/decisions.md](docs/decisions.md).
 
 Tsugi is not a substitute for a qualified mechanic. If you are ever unsure whether it is safe

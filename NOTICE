@@ -1,4 +1,7 @@
 Tsugi
-Copyright 2026 Danial
+Copyright 2026 Danial and Tsugi contributors
 
-This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+The code is licensed under the Apache License, Version 2.0 (see LICENSE).
+The maintenance data in packages/knowledge/data (generic schedules and explainers) is licensed
+under the Creative Commons Attribution 4.0 International licence (CC BY 4.0); see
+packages/knowledge/data/LICENSE.md.

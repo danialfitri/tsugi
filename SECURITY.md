@@ -16,4 +16,5 @@ especially welcome.
 
 ## Supported versions
 
-Only the latest release is supported while the project is pre-1.0.
+Tsugi has no releases yet. Until it does, only the `main` branch is supported. After that, only
+the latest release will be supported while the project is pre-1.0.
