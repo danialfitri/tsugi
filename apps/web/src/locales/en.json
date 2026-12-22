@@ -28,7 +28,7 @@
     "overdue_other": "{{count}} overdue",
     "dueSoon_one": "{{count}} due soon",
     "dueSoon_other": "{{count}} due soon",
-    "allGood": "All good"
+    "allGood": "Nothing due"
   },
   "vehicle": {
     "addTitle": "Add vehicle",

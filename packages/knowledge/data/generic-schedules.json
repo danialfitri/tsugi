@@ -78,7 +78,7 @@
       "name": "Tyre rotation",
       "category": "tyres",
       "intervalKm": 10000,
-      "safetyLevel": "diy-ok",
+      "safetyLevel": "professional-recommended",
       "appliesTo": ["car"],
       "notes": "Helps tyres wear evenly. Skip it if your front and rear tyres are different sizes."
     },
