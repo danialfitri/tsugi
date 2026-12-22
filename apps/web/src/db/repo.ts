@@ -3,34 +3,15 @@ import { OdometerWentBackwardsError, latestOdometerKm } from '@tsugi/scheduler';
 import {
   AppSettings,
   DEFAULT_SETTINGS,
-  type ExportEnvelope,
   OdometerReading,
   ServiceItem,
   ServiceRecord,
   Vehicle,
-  type ValidationResult,
-  createExport,
-  parseExport,
-  validate,
 } from '@tsugi/schema';
-import type { z } from 'zod';
 import { db } from './db.ts';
+import { parseOrThrow } from './parse.ts';
 
-/** Thrown when a form's values do not pass the schema. Holds readable messages. */
-export class InputError extends Error {
-  readonly errors: string[];
-  constructor(errors: string[]) {
-    super(errors.join('\n'));
-    this.name = 'InputError';
-    this.errors = errors;
-  }
-}
-
-function parseOrThrow<S extends z.ZodType>(schema: S, input: unknown): z.output<S> {
-  const result = validate(schema, input);
-  if (!result.ok) throw new InputError(result.errors);
-  return result.value;
-}
+export { InputError } from './parse.ts';
 
 /** Adds a vehicle with the generic starting schedule. */
 export async function addVehicle(input: unknown): Promise<Vehicle> {
@@ -48,7 +29,7 @@ export async function updateVehicle(input: unknown): Promise<void> {
 
 /** Removes a vehicle and everything recorded for it. */
 export async function deleteVehicle(id: string): Promise<void> {
-  const tables = [db.serviceItems, db.serviceRecords, db.odometerReadings];
+  const tables = db.vehicleTables();
   await db.transaction('rw', [db.vehicles, ...tables], async () => {
     await db.vehicles.delete(id);
     for (const table of tables) await table.where('vehicleId').equals(id).delete();
@@ -110,33 +91,4 @@ export async function saveSettings(changes: Partial<AppSettings>): Promise<void>
   await db.settings.put({ key: 'app', ...next });
 }
 
-export async function exportAll(options: {
-  includePrivateDetails: boolean;
-  now: Date;
-}): Promise<ExportEnvelope> {
-  const data = {
-    vehicles: await db.vehicles.toArray(),
-    serviceItems: await db.serviceItems.toArray(),
-    serviceRecords: await db.serviceRecords.toArray(),
-    odometerReadings: await db.odometerReadings.toArray(),
-    fluidEntries: [],
-    issues: [],
-  };
-  return createExport(data, options);
-}
-
-/** Validates an export file and, if it is valid, replaces all vehicle data with it. */
-export async function importAll(json: string): Promise<ValidationResult<ExportEnvelope>> {
-  const result = parseExport(json);
-  if (!result.ok) return result;
-  const { data } = result.value;
-  const tables = [db.vehicles, db.serviceItems, db.serviceRecords, db.odometerReadings];
-  await db.transaction('rw', tables, async () => {
-    for (const table of tables) await table.clear();
-    await db.vehicles.bulkAdd(data.vehicles);
-    await db.serviceItems.bulkAdd(data.serviceItems);
-    await db.serviceRecords.bulkAdd(data.serviceRecords);
-    await db.odometerReadings.bulkAdd(data.odometerReadings);
-  });
-  return result;
-}
+export { exportAll, importAll } from './backup.ts';

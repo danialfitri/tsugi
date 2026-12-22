@@ -92,9 +92,17 @@ describe('service items', () => {
 
 describe('settings', () => {
   it('starts with defaults and saves changes', async () => {
-    expect(await getSettings()).toEqual({ distanceUnit: 'km', currency: 'USD' });
+    expect(await getSettings()).toEqual({
+      distanceUnit: 'km',
+      currency: 'USD',
+      pressureUnit: 'psi',
+    });
     await saveSettings({ currency: 'MYR' });
-    expect(await getSettings()).toEqual({ distanceUnit: 'km', currency: 'MYR' });
+    expect(await getSettings()).toEqual({
+      distanceUnit: 'km',
+      currency: 'MYR',
+      pressureUnit: 'psi',
+    });
     await expect(saveSettings({ currency: 'nope' })).rejects.toBeInstanceOf(InputError);
   });
 });
