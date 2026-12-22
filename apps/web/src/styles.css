@@ -1489,7 +1489,6 @@ a {
 
 .error-list summary {
   cursor: pointer;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
+  padding: 12px 0;
+  text-decoration: underline;
 }
