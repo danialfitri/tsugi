@@ -15,6 +15,7 @@
     "@tsugi/knowledge": "^0.0.0",
     "@tsugi/scheduler": "^0.0.0",
     "@tsugi/schema": "^0.0.0",
+    "@tsugi/triage": "^0.0.0",
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",
     "i18next": "^27.2.16",
