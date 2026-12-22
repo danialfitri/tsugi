@@ -107,7 +107,7 @@
     "currency": "Currency",
     "dataTitle": "Your data",
     "dataHint": "Export saves everything to a file you keep. Import replaces what is on this device with a file you exported before.",
-    "includePrivate": "Include plate and VIN in the export",
+    "includePrivate": "Include plate, VIN and names in the export",
     "export": "Export data",
     "import": "Import data",
     "importFile": "Export file to import",
@@ -124,7 +124,11 @@
     "pressure": "Tyre pressure unit",
     "includePhotos": "Include photos in the export (larger file)",
     "importFailed": "This file could not be imported, so nothing on this device was changed. Choose a file exported from Tsugi.",
-    "importDetails": "Technical details"
+    "importDetails": "Technical details",
+    "importLoses": {
+      "photos": "This file has no photos. The photos on this device will be removed.",
+      "private": "This file has no plates or VINs. Those saved on this device will be removed."
+    }
   },
   "tools": {
     "title": "Records",

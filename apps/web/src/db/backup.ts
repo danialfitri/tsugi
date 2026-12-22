@@ -65,3 +65,15 @@ export async function importAll(json: string): Promise<ValidationResult<ExportEn
   });
   return result;
 }
+
+export type ImportWarning = 'photos' | 'private';
+
+/** What a valid file would remove from this device: photos, or plate and VIN, that it lacks. */
+export async function importWarnings(envelope: ExportEnvelope): Promise<ImportWarning[]> {
+  const { data } = envelope;
+  const warnings: ImportWarning[] = [];
+  if (data.photos.length === 0 && (await db.photos.count()) > 0) warnings.push('photos');
+  const devicePrivate = (await db.vehicles.toArray()).some((v) => v.private);
+  if (devicePrivate && !data.vehicles.some((v) => v.private)) warnings.push('private');
+  return warnings;
+}

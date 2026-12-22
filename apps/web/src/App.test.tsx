@@ -151,6 +151,38 @@ describe('Settings', () => {
     expect(await screen.findByRole('status')).toHaveTextContent('Imported 0 vehicles.');
   });
 
+  it('warns before an import removes photos or plates the file does not have', async () => {
+    const user = userEvent.setup();
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    await seedCar();
+    const car = await db.vehicles.toArray();
+    await db.vehicles.update(car[0]?.id ?? '', { private: { plate: 'TEST 1' } });
+    await db.photos.add({
+      id: 'p1',
+      vehicleId: car[0]?.id ?? '',
+      name: 'photo.jpg',
+      mimeType: 'image/jpeg',
+      width: 1,
+      height: 1,
+      bytes: 1,
+      createdAt: '2026-12-22T00:00:00.000Z',
+      data: new ArrayBuffer(1),
+    });
+    window.location.hash = '#/settings';
+    render(<App />);
+    const file = new File(
+      [JSON.stringify({ schemaVersion: 2, exportedAt: '2026-12-22T00:00:00Z', data: {} })],
+      'export.json',
+      { type: 'application/json' },
+    );
+    await user.upload(await screen.findByLabelText('Export file to import'), file);
+    await waitFor(() => expect(confirm).toHaveBeenCalled());
+    const text = String(confirm.mock.calls[0]?.[0]);
+    expect(text).toMatch(/photos on this device will be removed/);
+    expect(text).toMatch(/plates or VINs/);
+    expect(await db.photos.count()).toBe(1);
+  });
+
   it('explains a broken file in plain words and changes nothing', async () => {
     const user = userEvent.setup();
     vi.spyOn(window, 'confirm').mockReturnValue(true);

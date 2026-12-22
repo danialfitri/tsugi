@@ -1,5 +1,6 @@
 import type { z } from 'zod';
 import { CURRENT_SCHEMA_VERSION, ExportEnvelope, ExportEnvelopeV1, migrateV1 } from './export.ts';
+import { checkIntegrity } from './integrity.ts';
 
 export type ValidationResult<T> = { ok: true; value: T } | { ok: false; errors: string[] };
 
@@ -39,6 +40,13 @@ export function parseExport(json: string): ValidationResult<ExportEnvelope> {
   } catch {
     return { ok: false, errors: ['The file is not valid JSON'] };
   }
+  const result = parseEnvelope(raw);
+  if (!result.ok) return result;
+  const errors = checkIntegrity(result.value.data);
+  return errors.length > 0 ? { ok: false, errors } : result;
+}
+
+function parseEnvelope(raw: unknown): ValidationResult<ExportEnvelope> {
   const version = versionOf(raw);
   if (version === 1) {
     const v1 = validate(ExportEnvelopeV1, raw);

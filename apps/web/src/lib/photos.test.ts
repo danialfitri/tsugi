@@ -36,7 +36,7 @@ describe('preparePhoto', () => {
     expect(canvas.width).toBe(MAX_PHOTO_EDGE);
     expect(meta).toMatchObject({
       vehicleId: 'car-1',
-      name: 'IMG_0001.jpg',
+      name: 'photo-2026-12-22.jpg',
       mimeType: 'image/jpeg',
       width: 1600,
       height: 800,

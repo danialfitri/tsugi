@@ -48,7 +48,8 @@ export async function preparePhoto(file: File, vehicleId: string, now = new Date
   const meta: PhotoMeta = {
     id: newId(),
     vehicleId,
-    name: `${file.name.replace(/\.[^.]*$/, '') || 'photo'}.jpg`,
+    // The original file name can be personal, so it is not kept.
+    name: `photo-${now.toISOString().slice(0, 10)}.jpg`,
     mimeType: 'image/jpeg',
     ...size,
     bytes: blob.size,

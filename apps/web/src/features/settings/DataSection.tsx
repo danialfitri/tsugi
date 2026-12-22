@@ -1,6 +1,9 @@
 import { type ChangeEvent, useRef, useState } from 'react';
+import { type TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
+import { parseExport } from '@tsugi/schema';
 import { exportAll, importAll } from '../../db/repo.ts';
+import { importWarnings } from '../../db/backup.ts';
 import { todayIso } from '../../lib/format.ts';
 import { Icon } from '../../ui/Icon.tsx';
 
@@ -70,6 +73,32 @@ function ImportFailure({ errors }: { errors: string[] }) {
   );
 }
 
+type Translate = TFunction;
+
+/** Validates, asks (naming anything the file would remove), then replaces the data. */
+async function runImport(
+  json: string,
+  t: Translate,
+): Promise<{ errors: string[]; message: string }> {
+  const checked = parseExport(json);
+  if (!checked.ok) return { errors: checked.errors, message: '' };
+  const warnings = await importWarnings(checked.value);
+  const text = [
+    t('settings.importConfirm'),
+    ...warnings.map((w) => t(`settings.importLoses.${w}`)),
+  ];
+  if (!window.confirm(text.join('\n\n'))) return { errors: [], message: '' };
+  try {
+    await importAll(json);
+    return {
+      errors: [],
+      message: t('settings.importDone', { count: checked.value.data.vehicles.length }),
+    };
+  } catch (error) {
+    return { errors: [String(error)], message: '' };
+  }
+}
+
 function ImportControls() {
   const { t } = useTranslation();
   const fileInput = useRef<HTMLInputElement>(null);
@@ -78,12 +107,12 @@ function ImportControls() {
   const onFile = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = '';
-    if (!file || !window.confirm(t('settings.importConfirm'))) return;
-    const result = await importAll(await file.text());
-    setErrors(result.ok ? [] : result.errors);
-    setMessage(
-      result.ok ? t('settings.importDone', { count: result.value.data.vehicles.length }) : '',
-    );
+    if (!file) return;
+    setErrors([]);
+    setMessage('');
+    const outcome = await runImport(await file.text(), t);
+    setErrors(outcome.errors);
+    setMessage(outcome.message);
   };
   return (
     <div className="data-block">

@@ -81,7 +81,7 @@ export function migrateV1(v1: ExportEnvelopeV1): ExportEnvelope {
 export interface CreateExportOptions {
   /** When the export is made. Injected so the result is predictable in tests. */
   now: Date;
-  /** Keep plate and VIN in the file. Off by default. */
+  /** Keep plate, VIN and who did the work in the file. Off by default. */
   includePrivateDetails?: boolean;
   /** Keep photos in the file. Off by default, because photos can be personal and large. */
   includePhotos?: boolean;
@@ -89,13 +89,26 @@ export interface CreateExportOptions {
 
 /** Wraps the user's data in a versioned envelope ready to save as JSON. */
 export function createExport(data: ExportData, options: CreateExportOptions): ExportEnvelope {
-  const vehicles = options.includePrivateDetails
-    ? data.vehicles
-    : data.vehicles.map(withoutPrivateDetails);
   const photos = options.includePhotos ? data.photos : [];
+  const exported = options.includePrivateDetails ? data : withoutNames(data);
   return {
     schemaVersion: CURRENT_SCHEMA_VERSION,
     exportedAt: options.now.toISOString(),
-    data: { ...data, vehicles, photos },
+    data: { ...exported, photos },
+  };
+}
+
+function withoutPerformer<T extends { performedBy?: string | undefined }>(row: T): T {
+  const { performedBy: _name, ...rest } = row;
+  return rest as T;
+}
+
+/** Plate, VIN and the names of who did the work, removed. */
+function withoutNames(data: ExportData): ExportData {
+  return {
+    ...data,
+    vehicles: data.vehicles.map(withoutPrivateDetails),
+    serviceRecords: data.serviceRecords.map(withoutPerformer),
+    registerEntries: data.registerEntries.map(withoutPerformer),
   };
 }
