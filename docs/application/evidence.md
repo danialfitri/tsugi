@@ -5,8 +5,8 @@ zeros. This file does not claim that any programme criterion is met: it only lis
 
 ## Position against the programme (22 Dec 2026)
 
-**No qualifying threshold is met today, so applying now is not recommended.** This summary is
-taken from the programme's published criteria; re-read the current page before applying.
+**No qualifying threshold is met today.** The rows below follow the programme's published
+criteria as of 22 Dec 2026.
 
 | Route or requirement                                                       | Tsugi / owner today                                                       |
 | -------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
@@ -19,9 +19,7 @@ taken from the programme's published criteria; re-read the current page before a
 | GitHub account at least 2 years old                                        | Yes: created 2 Aug 2020                                                   |
 | Public open-source activity in the last 90 days                            | **Yes**: Tsugi has been public since 22 Dec 2026                          |
 
-False information or inflated metrics can disqualify an application, so every number here
-comes from a command listed in the table below. The programme sends its activation link to the
-email address tied to the GitHub account: check it is the same one used for Claude.
+Every number here comes from a command or page listed in the table below.
 
 ## Project
 
