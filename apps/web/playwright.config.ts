@@ -19,7 +19,19 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     ...(channel && { channel }),
   },
-  projects: [{ name: 'phone', use: { ...devices['Pixel 7'], ...(channel && { channel }) } }],
+  projects: [
+    { name: 'phone', use: { ...devices['Pixel 7'], ...(channel && { channel }) } },
+    {
+      name: 'desktop',
+      // The main flows again at desktop size; photo, offline and axe checks run once, on phone.
+      testIgnore: /(photos|offline|a11y)\.spec\.ts/,
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 1280, height: 800 },
+        ...(channel && { channel }),
+      },
+    },
+  ],
   webServer: {
     command: 'npm run build && npm run preview',
     cwd: '.',

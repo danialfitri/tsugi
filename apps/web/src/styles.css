@@ -8,6 +8,9 @@
   --accent: #3d95ff;
   --accent-strong: #1f7bff;
   --on-accent: #ffffff;
+  /* Fills behind white text: at least 4.5:1 contrast with white (WCAG AA). */
+  --accent-fill-top: #1d6ae5;
+  --accent-fill: #1a5fd1;
   --bg: #07080b;
   --bg-glow: rgba(120, 160, 255, 0.16);
   --bg-glow-2: rgba(255, 255, 255, 0.06);
@@ -35,6 +38,8 @@
     color-scheme: light;
     --accent: #0a6cff;
     --accent-strong: #005ae0;
+    --accent-fill-top: #0a6cff;
+    --accent-fill: #005ae0;
     --bg: #eef0f4;
     --bg-glow: rgba(255, 255, 255, 0.95);
     --bg-glow-2: rgba(120, 150, 210, 0.16);
@@ -251,7 +256,7 @@ a {
 }
 
 .button.primary {
-  background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+  background: linear-gradient(180deg, var(--accent-fill-top), var(--accent-fill));
   border-color: transparent;
   color: var(--on-accent);
   box-shadow:
@@ -723,7 +728,7 @@ a {
 }
 
 .segmented-track label.is-selected {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
 }
 

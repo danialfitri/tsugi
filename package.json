@@ -25,9 +25,11 @@
     "dev": "npm run dev -w @tsugi/web",
     "build": "npm run build -w @tsugi/web",
     "e2e": "playwright test -c apps/web/playwright.config.ts",
-    "eval:triage": "node packages/triage/scripts/eval.ts"
+    "eval:triage": "node packages/triage/scripts/eval.ts",
+    "icons": "node scripts/render-icons.ts"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.1",
     "@testing-library/dom": "^10.4.2",

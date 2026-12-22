@@ -1,40 +1,5 @@
 import { type Page, expect, test } from '@playwright/test';
-
-function isoMonthsAgo(months: number): string {
-  const date = new Date();
-  date.setMonth(date.getMonth() - months);
-  return date.toISOString().slice(0, 10);
-}
-
-/** Fails the test if the page logs an error, for example a Content Security Policy violation. */
-function watchForErrors(page: Page): string[] {
-  const errors: string[] = [];
-  page.on('console', (msg) => {
-    if (msg.type() === 'error') errors.push(msg.text());
-  });
-  page.on('pageerror', (error) => errors.push(error.message));
-  return errors;
-}
-
-/** Phones zoom the whole page out if anything is wider than the screen. */
-async function expectNoSideScroll(page: Page) {
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
-  expect(overflow).toBeLessThanOrEqual(0);
-}
-
-async function addVehicle(page: Page, startDate: string) {
-  await page.goto('/');
-  await page.getByRole('button', { name: /add your first vehicle/i }).click();
-  await page.getByLabel('Make').fill('Example Motors');
-  await page.getByLabel('Model').fill('Hatch');
-  await page.getByLabel('Year').fill('2020');
-  await page.getByLabel(/odometer now/i).fill('42000');
-  await page.getByLabel('Reading date').fill(startDate);
-  await page.getByRole('button', { name: 'Add to garage' }).click();
-  await expect(page.getByRole('heading', { name: "What's due next" })).toBeVisible();
-}
+import { addVehicle, expectNoSideScroll, isoMonthsAgo, watchForErrors } from './helpers.ts';
 
 function dueRow(page: Page, name: string) {
   return page.getByRole('listitem').filter({ has: page.getByRole('heading', { name, level: 3 }) });

@@ -2,7 +2,8 @@
   "app": {
     "name": "Tsugi",
     "tagline": "What's due next",
-    "navigation": "Main"
+    "navigation": "Main",
+    "loading": "Loading…"
   },
   "common": {
     "close": "Close",
@@ -311,7 +312,7 @@
     "noResults": "Nothing matches that search.",
     "notFound": "That explainer does not exist.",
     "triage": "Something wrong?",
-    "triageHint": "Describe a symptom and see how urgent it may be",
+    "triageHint": "A quick safety check, then how urgent it may be",
     "dtc": "Fault code lookup",
     "dtcHint": "What a code like P0301 means",
     "groups": {

@@ -129,11 +129,21 @@ function Screen({ route }: { route: Route }) {
   return <GarageScreen />;
 }
 
+/** Shown while a screen's code loads. Not a second main landmark, and announced politely. */
+function Loading() {
+  const { t } = useTranslation();
+  return (
+    <div className="screen" role="status" aria-busy="true">
+      <span className="visually-hidden">{t('app.loading')}</span>
+    </div>
+  );
+}
+
 export function App() {
   const route = useRoute();
   return (
     <div className="app">
-      <Suspense fallback={<main className="screen" aria-busy="true" />}>
+      <Suspense fallback={<Loading />}>
         <Screen route={route} />
       </Suspense>
       <TabBar route={route} />
