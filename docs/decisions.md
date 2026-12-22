@@ -61,3 +61,28 @@ TypeScript below 6.1, so we stay on 6.0 until it catches up.
 `CODE_OF_CONDUCT.md` adopts the Contributor Covenant 2.1 by link with a short summary and our
 reporting route, instead of copying the full text. The full text can be pasted in verbatim later
 if preferred.
+
+## 2026-12-22 — One register for fluids and parts; export schema version 2
+
+Fluids and parts share one `RegisterEntry` shape with a `category`, because they record the same
+things (product, spec, amount, cost, date, odometer, who did it, receipts, the manual's value).
+Tyre details are an optional sub-object. Export files move to `schemaVersion: 2`; version 1 files
+are still read and upgraded (their fluid entries become register entries). Tests cover a real
+version 1 file.
+
+## 2026-12-22 — Photos: re-encoded on the device, kept out of exports by default
+
+Picked photos are drawn to a canvas at most 1600 px on the long edge and saved as JPEG. Encoding
+from canvas pixels drops EXIF data, including location. Bytes are stored in IndexedDB as an
+`ArrayBuffer`. Exports leave photos out unless the user ticks "Include photos".
+
+## 2026-12-22 — Mix-up warnings, never product advice
+
+`@tsugi/knowledge` warns about known dangerous mix-ups (silicone vs glycol vs mineral brake fluid,
+refrigerant types, gearbox fluid kinds) and cautions when coolant or steering fluid type changes.
+It never says a product is right for a vehicle; the form says so next to the warnings.
+
+## 2026-12-22 — Tyre pressures stored in kPa
+
+Pressures are stored in kPa and shown in the unit picked in Settings (psi by default, kPa or
+bar). 1 psi = 6.894757 kPa.

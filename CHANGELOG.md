@@ -19,3 +19,15 @@ uses [Semantic Versioning](https://semver.org/).
 - Web app (PWA): garage, "what's due next" list with progress rings, service and odometer
   logging, editable intervals, settings with export and import, light and dark themes.
 - Component tests and three Playwright end-to-end tests.
+- Fluids and parts register for 20 categories, with tyre details (size, DOT date code and age,
+  pressures, position, rotation), the owner's-manual value typed by the user, and warnings about
+  dangerous mix-ups such as DOT 5 with DOT 3/4/5.1.
+- Photos and receipts stored on the device, downscaled and stripped of metadata; optional in
+  exports.
+- Quick backfill of past services from a paper service book.
+- Weekly check (oil, coolant, tyres, lights, wipers, warning lights) that can open an issue.
+- Issue log with symptoms, conditions, fault codes, photos, status and a dated timeline.
+
+### Changed
+
+- Export files are now schema version 2. Version 1 files are still imported.
