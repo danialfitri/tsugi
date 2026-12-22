@@ -46,7 +46,9 @@ const pwa = VitePWA({
     theme_color: '#0a0c10',
     background_color: '#0a0c10',
     display: 'standalone',
-    start_url: '/',
+    // Relative, so the app also works under a sub-path such as GitHub Pages' /<repo>/.
+    start_url: './',
+    scope: './',
     icons: [
       { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
       { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
