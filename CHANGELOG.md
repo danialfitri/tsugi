@@ -48,11 +48,32 @@ uses [Semantic Versioning](https://semver.org/).
   search, and a fault code lookup that explains any code's structure and describes about 200
   common generic codes (`@tsugi/dtc`).
 
+- Release test pass (docs/test-report.md): end-to-end tests in Chromium, Firefox and WebKit at
+  four screen sizes in CI; checks for other-origin requests, the CSP, stored XSS, reflow, target
+  size, focus, reduced motion, install criteria and app updates; data-safety tests; a fourth
+  held-out triage set (first run 11/14), a triage mutation check, a licence check and a
+  performance script.
+- Photos can be removed from a form, and photos from a cancelled form are cleaned up.
+- One alert for any change that could not be saved, for example when storage is full.
+
 ### Changed
 
 - Export files are now schema version 2. Version 1 files are still imported.
 - Selected and primary buttons use darker blue fills to meet WCAG AA contrast.
 - A saved safety-check answer on an issue shows as one line with "Change answer".
+
+### Fixed (release test pass)
+
+- Text triage: three stop-level phrasings from held-out set 4 now give stop; "would not stop
+  smoking" no longer cancels the danger; a battery that "cannot hold a charge" is no longer a
+  steering stop.
+- A new app version takes over at once instead of waiting until every tab is closed.
+- No eval attempts under the Content Security Policy (Firefox reported one on every screen).
+- Keyboard focus is never hidden behind the tab bar, and narrow screens with wide fonts no
+  longer scroll sideways.
+- Exports with a byte-order mark are accepted; files over 500 MB are refused before reading;
+  error messages are in plain English; long text fields have limits.
+- The garage no longer jumps while each vehicle's status loads.
 
 ### Fixed (from an independent code review)
 

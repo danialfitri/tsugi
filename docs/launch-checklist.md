@@ -84,7 +84,9 @@ Requires pull requests and passing CI. Save as `protection.json`:
       "Check (ubuntu-latest)",
       "Check (windows-latest)",
       "Check (macos-latest)",
-      "End-to-end (production build, Chromium)",
+      "End-to-end (production build, chromium)",
+      "End-to-end (production build, firefox)",
+      "End-to-end (production build, webkit)",
       "Secret scan (full history)"
     ]
   },

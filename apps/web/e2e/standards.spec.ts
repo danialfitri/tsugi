@@ -50,16 +50,24 @@ test('the production build has a strict Content Security Policy that blocks inli
   expect(csp).toContain("connect-src 'self'");
   expect(csp).toContain("object-src 'none'");
   expect(csp).not.toMatch(/unsafe-inline|unsafe-eval|\*/);
-  // An inline script injected into the page must be refused.
-  await page.evaluate(() => {
-    const s = document.createElement('script');
-    s.textContent = 'window.__inline = 1';
-    document.body.append(s);
-  });
+  // An inline script injected into the page must be refused, and the browser must report it.
+  const violation = await page.evaluate(
+    () =>
+      new Promise<string>((resolve) => {
+        document.addEventListener('securitypolicyviolation', (e) => resolve(e.violatedDirective), {
+          once: true,
+        });
+        setTimeout(() => resolve('no violation reported'), 5000);
+        const s = document.createElement('script');
+        s.textContent = 'window.__inline = 1';
+        document.body.append(s);
+      }),
+  );
+  expect(violation).toMatch(/^script-src/);
   expect(
     await page.evaluate(() => (window as unknown as { __inline?: number }).__inline),
   ).toBeUndefined();
-  expect(errors.some((e) => /Content.Security.Policy|CSP|refused/i.test(e))).toBe(true);
+  expect(errors.filter((e) => !/Content.Security.Policy|CSP|refused/i.test(e))).toEqual([]);
 });
 
 test('text that looks like code is shown as text everywhere, including the brief and import', async ({

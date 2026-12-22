@@ -298,3 +298,28 @@ Left for later and filed as issues:
 Process note: while counting fault codes, the reviewer ran `npx tsx` once. This put the
 `tsx` package into npm's user-level download cache, outside the repository. Nothing in the
 repository changed, and nothing was installed globally.
+
+## 2026-12-22: Release test pass
+
+Before going public, Tsugi was tested against common standards (WCAG 2.2 AA, OWASP ASVS level
+1 for a client-only app, PWA install criteria) in three browser engines and four screen
+sizes. The full method and results are in `docs/test-report.md`.
+
+Decisions made along the way:
+
+- **Run Firefox and WebKit in CI only.** Downloading those browsers to the owner's machine was
+  not approved, so they run on GitHub's machines. The matrix found three real defects (a
+  blocked `eval`, focus hidden behind the tab bar, and sideways scrolling with wider fonts).
+- **The new app version takes over at once** (`skipWaiting`, `clientsClaim`). Before, a fix
+  could wait for days until every tab was closed. The cost: a tab left open on the old version
+  may fail to open a screen it had not loaded yet, and shows the error screen until reloaded.
+  Stored data is not affected.
+- **Zod's code compiling is switched off** (`z.config({ jitless: true })`). It is blocked by
+  the CSP anyway, and validation speed does not matter at Tsugi's sizes.
+- **Imports over 500 MB are refused before reading**, to protect memory on phones. A very
+  large export with photos could pass that; this is listed as a known issue.
+- **Set 4 was run once and recorded before any change** (11/14, 3 dangerous), as with sets
+  1–3. The mutation check showed two stop rules no test would catch if lowered; every stop
+  rule now has its own test.
+- **"Not" followed by stop, keep or quit no longer counts as a negation**, so "would not stop
+  smoking" keeps the danger. Found by the independent review.

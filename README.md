@@ -1,5 +1,7 @@
 # Tsugi
 
+[![CI](https://github.com/danialfitri/tsugi/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/danialfitri/tsugi/actions/workflows/ci.yml)
+
 **Tsugi** (次, "next") is a free, open-source, local-first maintenance app for cars and
 motorcycles. It answers one question: **what is due next?** It also keeps a proper record of
 what went into your vehicle, and helps you describe a problem clearly to a mechanic.
@@ -13,9 +15,11 @@ understand what it needs, and avoid botched jobs, so it stays a dependable way t
 - **Honest:** generic starting intervals that always point to your owner's manual, and a
   safety check that never claims your vehicle is safe.
 
-> **Status: early (v0.1).** Not yet reviewed by a mechanic. Tested in Chromium-based browsers
-> only, not yet on real phones, Safari or Firefox. There is no hosted version and nothing is
-> published to npm yet: run it locally as shown below.
+> **Status: early (v0.1).** Not yet reviewed by a mechanic. Not yet tested on real phones:
+> automated tests run in Chromium, Firefox and WebKit at phone, tablet and desktop sizes
+> ([test report](docs/test-report.md)). Not hosted, and nothing is published to npm: run it
+> locally as shown below. The code was written by Claude (Claude Code) to the maintainer's
+> brief.
 
 <p>
   <img src="docs/screenshots/02-due-list-dark-phone.png" alt="What's due next for a sample car, in dark mode on a phone" width="220">
