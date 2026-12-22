@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { type VehicleData, scheduleFor, useSettings, useVehicleData } from '../../db/hooks.ts';
 import { deleteVehicle } from '../../db/repo.ts';
 import { formatDistance } from '../../lib/format.ts';
-import { href, navigate } from '../../lib/route.ts';
-import { Icon } from '../../ui/Icon.tsx';
+import { type Route, href, navigate } from '../../lib/route.ts';
+import { Icon, type IconName } from '../../ui/Icon.tsx';
 import { VehicleForm } from '../garage/VehicleForm.tsx';
 import { DueList, NotApplicableList } from './DueList.tsx';
 import { History } from './History.tsx';
@@ -87,6 +87,54 @@ function OdometerHero({
   );
 }
 
+function ToolLink({
+  to,
+  icon,
+  label,
+  detail,
+}: {
+  to: Route;
+  icon: IconName;
+  label: string;
+  detail?: string | undefined;
+}) {
+  return (
+    <li>
+      <a className="tool-link" href={href(to)}>
+        <Icon name={icon} />
+        <span className="tool-label">{label}</span>
+        {detail && <span className="tool-detail">{detail}</span>}
+      </a>
+    </li>
+  );
+}
+
+function VehicleTools({ data }: { data: VehicleData }) {
+  const { t } = useTranslation();
+  const vehicleId = data.vehicle.id;
+  const open = data.issues.filter((i) => i.status !== 'resolved').length;
+  return (
+    <nav aria-label={t('tools.title')}>
+      <ul className="tool-grid">
+        <ToolLink
+          to={{ name: 'register', vehicleId }}
+          icon="drop"
+          label={t('tools.register')}
+          detail={t('tools.entries', { count: data.registerEntries.length })}
+        />
+        <ToolLink to={{ name: 'check', vehicleId }} icon="checklist" label={t('tools.check')} />
+        <ToolLink
+          to={{ name: 'issues', vehicleId }}
+          icon="alert"
+          label={t('tools.issues')}
+          detail={open > 0 ? t('tools.openIssues', { count: open }) : undefined}
+        />
+        <ToolLink to={{ name: 'backfill', vehicleId }} icon="stack" label={t('tools.backfill')} />
+      </ul>
+    </nav>
+  );
+}
+
 function PanelView({
   panel,
   data,
@@ -129,6 +177,7 @@ function VehicleView({ data }: { data: VehicleData }) {
     <main className="screen">
       <VehicleHeader vehicle={data.vehicle} onEdit={() => setPanel({ kind: 'edit' })} />
       <OdometerHero data={data} currentKm={currentKm} setPanel={setPanel} />
+      <VehicleTools data={data} />
       <section aria-labelledby="due-heading">
         <h2 id="due-heading" className="section-title">
           {t('due.title')}

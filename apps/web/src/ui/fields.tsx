@@ -93,3 +93,89 @@ export function ErrorList({ errors }: { errors: string[] }) {
 export function FormActions({ children }: { children: ReactNode }) {
   return <div className="form-actions">{children}</div>;
 }
+
+interface TextAreaFieldProps {
+  label: string;
+  hint?: string;
+  value: string;
+  onChange: (value: string) => void;
+  rows?: number;
+  placeholder?: string;
+}
+
+export function TextAreaField({
+  label,
+  hint,
+  value,
+  onChange,
+  rows = 3,
+  placeholder,
+}: TextAreaFieldProps) {
+  const id = useId();
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      <textarea
+        id={id}
+        rows={rows}
+        value={value}
+        placeholder={placeholder}
+        onChange={(e) => onChange(e.target.value)}
+      />
+      {hint && <p className="field-hint">{hint}</p>}
+    </div>
+  );
+}
+
+interface CheckboxGroupProps<T extends string> {
+  label: string;
+  values: T[];
+  onChange: (values: T[]) => void;
+  options: { value: T; label: string }[];
+}
+
+/** Several independent yes/no choices shown as tappable chips. */
+export function CheckboxGroup<T extends string>({
+  label,
+  values,
+  onChange,
+  options,
+}: CheckboxGroupProps<T>) {
+  const toggle = (value: T, on: boolean) =>
+    onChange(on ? [...values, value] : values.filter((v) => v !== value));
+  return (
+    <fieldset className="field chips">
+      <legend>{label}</legend>
+      <div className="choice-row">
+        {options.map((o) => (
+          <label
+            key={o.value}
+            className={values.includes(o.value) ? 'choice-chip is-selected' : 'choice-chip'}
+          >
+            <input
+              type="checkbox"
+              checked={values.includes(o.value)}
+              onChange={(e) => toggle(o.value, e.target.checked)}
+            />
+            {o.label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+/** A warning or danger notice. Danger notices are announced straight away. */
+export function Notice({
+  tone,
+  children,
+}: {
+  tone: 'danger' | 'caution' | 'info';
+  children: ReactNode;
+}) {
+  return (
+    <div className={`notice notice-${tone}`} role={tone === 'danger' ? 'alert' : 'note'}>
+      {children}
+    </div>
+  );
+}

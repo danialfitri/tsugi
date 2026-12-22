@@ -2,10 +2,13 @@ import { type ScheduleEntry, computeSchedule, latestOdometerKm } from '@tsugi/sc
 import {
   type AppSettings,
   DEFAULT_SETTINGS,
+  type Issue,
   type OdometerReading,
+  type RegisterEntry,
   type ServiceItem,
   type ServiceRecord,
   type Vehicle,
+  type WeeklyCheck,
 } from '@tsugi/schema';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { todayIso } from '../lib/format.ts';
@@ -25,6 +28,9 @@ export interface VehicleData {
   items: ServiceItem[];
   records: ServiceRecord[];
   readings: OdometerReading[];
+  registerEntries: RegisterEntry[];
+  weeklyChecks: WeeklyCheck[];
+  issues: Issue[];
 }
 
 /** Everything stored for one vehicle. `null` when the vehicle does not exist. */
@@ -32,12 +38,16 @@ export function useVehicleData(id: string): VehicleData | null | undefined {
   return useLiveQuery(async () => {
     const vehicle = await db.vehicles.get(id);
     if (!vehicle) return null;
-    const [items, records, readings] = await Promise.all([
-      db.serviceItems.where('vehicleId').equals(id).toArray(),
-      db.serviceRecords.where('vehicleId').equals(id).toArray(),
-      db.odometerReadings.where('vehicleId').equals(id).toArray(),
+    const where = { vehicleId: id };
+    const [items, records, readings, registerEntries, weeklyChecks, issues] = await Promise.all([
+      db.serviceItems.where(where).toArray(),
+      db.serviceRecords.where(where).toArray(),
+      db.odometerReadings.where(where).toArray(),
+      db.registerEntries.where(where).toArray(),
+      db.weeklyChecks.where(where).toArray(),
+      db.issues.where(where).toArray(),
     ]);
-    return { vehicle, items, records, readings };
+    return { vehicle, items, records, readings, registerEntries, weeklyChecks, issues };
   }, [id]);
 }
 

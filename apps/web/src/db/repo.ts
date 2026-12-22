@@ -92,3 +92,8 @@ export async function saveSettings(changes: Partial<AppSettings>): Promise<void>
 }
 
 export { exportAll, importAll } from './backup.ts';
+
+/** Saves several past services at once. Nothing is saved unless every one is valid. */
+export async function addServiceRecords(records: ServiceRecord[]): Promise<void> {
+  await db.serviceRecords.bulkAdd(records);
+}

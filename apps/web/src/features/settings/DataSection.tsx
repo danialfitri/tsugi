@@ -18,8 +18,13 @@ function downloadJson(filename: string, data: unknown): void {
 function ExportControls() {
   const { t } = useTranslation();
   const [includePrivate, setIncludePrivate] = useState(false);
+  const [includePhotos, setIncludePhotos] = useState(false);
   const onExport = async () => {
-    const envelope = await exportAll({ includePrivateDetails: includePrivate, now: new Date() });
+    const envelope = await exportAll({
+      includePrivateDetails: includePrivate,
+      includePhotos,
+      now: new Date(),
+    });
     downloadJson(`tsugi-export-${todayIso()}.json`, envelope);
   };
   return (
@@ -31,6 +36,14 @@ function ExportControls() {
           onChange={(e) => setIncludePrivate(e.target.checked)}
         />
         {t('settings.includePrivate')}
+      </label>
+      <label className="checkbox">
+        <input
+          type="checkbox"
+          checked={includePhotos}
+          onChange={(e) => setIncludePhotos(e.target.checked)}
+        />
+        {t('settings.includePhotos')}
       </label>
       <button type="button" className="button" onClick={() => void onExport()}>
         <Icon name="download" /> {t('settings.export')}

@@ -1,4 +1,4 @@
-import type { DistanceUnit } from '@tsugi/schema';
+import { type DistanceUnit, PressureUnit } from '@tsugi/schema';
 import { useTranslation } from 'react-i18next';
 import { useSettings } from '../../db/hooks.ts';
 import { saveSettings } from '../../db/repo.ts';
@@ -25,6 +25,8 @@ const CURRENCIES = [
   'KRW',
 ];
 
+const PRESSURE_UNITS = PressureUnit.options;
+
 function PreferencesSection() {
   const { t } = useTranslation();
   const settings = useSettings();
@@ -46,6 +48,12 @@ function PreferencesSection() {
         value={settings.currency}
         onChange={(currency) => void saveSettings({ currency })}
         options={CURRENCIES.map((code) => ({ value: code, label: code }))}
+      />
+      <Segmented<PressureUnit>
+        label={t('settings.pressure')}
+        value={settings.pressureUnit}
+        onChange={(pressureUnit) => void saveSettings({ pressureUnit })}
+        options={PRESSURE_UNITS.map((u) => ({ value: u, label: u }))}
       />
     </section>
   );
