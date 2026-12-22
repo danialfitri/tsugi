@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import { ExportEnvelope } from './export.ts';
+import { CURRENT_SCHEMA_VERSION, ExportEnvelope, ExportEnvelopeV1, migrateV1 } from './export.ts';
 
 export type ValidationResult<T> = { ok: true; value: T } | { ok: false; errors: string[] };
 
@@ -19,13 +19,33 @@ export function validate<S extends z.ZodType>(
   return { ok: false, errors };
 }
 
-/** Reads an export file's text and validates it. Never throws. */
+function versionOf(raw: unknown): unknown {
+  return typeof raw === 'object' && raw !== null && 'schemaVersion' in raw
+    ? raw.schemaVersion
+    : undefined;
+}
+
+const NEWER_VERSION =
+  'schemaVersion: This file was made by a newer version of Tsugi. Update the app first.';
+
+/**
+ * Reads an export file's text and validates it. Older versions are upgraded to the current
+ * one. Never throws.
+ */
 export function parseExport(json: string): ValidationResult<ExportEnvelope> {
   let raw: unknown;
   try {
     raw = JSON.parse(json);
   } catch {
     return { ok: false, errors: ['The file is not valid JSON'] };
+  }
+  const version = versionOf(raw);
+  if (version === 1) {
+    const v1 = validate(ExportEnvelopeV1, raw);
+    return v1.ok ? { ok: true, value: migrateV1(v1.value) } : v1;
+  }
+  if (typeof version === 'number' && version > CURRENT_SCHEMA_VERSION) {
+    return { ok: false, errors: [NEWER_VERSION] };
   }
   return validate(ExportEnvelope, raw);
 }
