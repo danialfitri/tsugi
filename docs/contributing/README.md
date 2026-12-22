@@ -22,5 +22,5 @@ Rules for every contribution:
 - **Safety first.** Explainers and triage never give do-it-yourself steps for brakes, steering,
   airbags, fuel, high voltage, suspension or tyres. They say to have a professional inspect it.
 - **Always point to the owner's manual** for intervals, specs and capacities.
-- Run `npm run check` before you open a pull request, and fill in the asset table in the pull
+- Run `npm run format`, then `npm run check`, before you open a pull request, and fill in the asset table in the pull
   request template.

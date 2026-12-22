@@ -17,4 +17,4 @@ Generic fault code descriptions live in `packages/dtc/src/codes.ts`.
 1. Add an `entry('P0xxx', 'Plain description')` line in the right place, or extend a family
    helper if the code is part of a regular sensor series.
 2. Add a case to `packages/dtc/test/dtc.test.ts` if the code needs special handling.
-3. Run `npm run check`, then look it up in the app under Learn → Fault code lookup.
+3. Run `npm run format`, then `npm run check`, then look it up in the app under Learn → Fault code lookup.

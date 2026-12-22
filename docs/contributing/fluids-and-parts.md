@@ -18,7 +18,7 @@ code so that every entry can be validated.
    ask a workshop before topping up".
 5. **Explainer (recommended).** Add a matching explainer with `registerCategory` set to the new
    id. See [explainers.md](explainers.md).
-6. **Test.** Add a case to `packages/schema/test/register.test.ts`, then run `npm run check`.
+6. **Test.** Add a case to `packages/schema/test/register.test.ts`, then run `npm run format`, then `npm run check`.
 
 ## Things to avoid
 

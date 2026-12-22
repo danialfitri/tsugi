@@ -6,20 +6,20 @@ Explainers live in `packages/knowledge/data/explainers.json` and are published u
 
 ## Fields
 
-| Field              | Required       | Notes                                                                   |
-| ------------------ | -------------- | ----------------------------------------------------------------------- |
-| `id`               | yes            | Lower-case words joined by dashes. Unique.                              |
-| `kind`             | yes            | `fluid`, `part` or `warning-light`.                                     |
-| `title`            | yes            | What owners call it.                                                    |
-| `summary`          | yes            | What it does, in one or two plain sentences.                            |
-| `why`              | yes            | Why it matters.                                                         |
-| `howOften`         | yes            | General guidance only, ending with a pointer to the owner's manual.     |
-| `signs`            | yes            | Signs of trouble an owner can notice.                                   |
-| `ifIgnored`        | yes            | What happens if nothing is done.                                        |
-| `safety`           | yes            | `urgent`, `caution` or `routine`. A red warning light is never routine. |
-| `professional`     | yes            | `true` if work on it belongs with a qualified professional.             |
-| `colour`, `action` | warning lights | The light's usual colour, and what to do when it comes on.              |
-| `registerCategory` | no             | Links a fluid or part to its register category.                         |
+| Field              | Required       | Notes                                                                                 |
+| ------------------ | -------------- | ------------------------------------------------------------------------------------- |
+| `id`               | yes            | Lower-case words joined by dashes. Unique.                                            |
+| `kind`             | yes            | `fluid`, `part` or `warning-light`.                                                   |
+| `title`            | yes            | What owners call it.                                                                  |
+| `summary`          | yes            | What it does, in one or two plain sentences.                                          |
+| `why`              | yes            | Why it matters.                                                                       |
+| `howOften`         | yes            | General guidance only. Every explainer page already shows an owner's-manual reminder. |
+| `signs`            | yes            | Signs of trouble an owner can notice.                                                 |
+| `ifIgnored`        | yes            | What happens if nothing is done.                                                      |
+| `safety`           | yes            | `urgent`, `caution` or `routine`. A red warning light is never routine.               |
+| `professional`     | yes            | `true` if work on it belongs with a qualified professional.                           |
+| `colour`, `action` | warning lights | The light's usual colour, and what to do when it comes on.                            |
+| `registerCategory` | no             | Links a fluid or part to its register category.                                       |
 
 ## Style
 
@@ -31,6 +31,7 @@ Explainers live in `packages/knowledge/data/explainers.json` and are published u
 ## Check it
 
 ```sh
+npm run format          # formats the JSON the way the checks expect
 npm run validate:data
 npm run check
 ```

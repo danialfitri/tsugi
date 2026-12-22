@@ -9,7 +9,7 @@ All text shown in the app goes through i18next, and English is the only language
 2. Translate the values, never the keys. Keep `{{placeholders}}` exactly as they are, and keep
    plural keys (`_one`, `_other`) that your language needs.
 3. Register the file in `apps/web/src/i18n.ts` under `resources`.
-4. Run `npm run check` and look through the app in a phone-sized window. Long words can wrap
+4. Run `npm run format`, then `npm run check` and look through the app in a phone-sized window. Long words can wrap
    differently, so check that nothing scrolls sideways.
 
 ## Safety wording

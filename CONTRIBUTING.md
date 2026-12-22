@@ -5,7 +5,8 @@ Thanks for your interest. Tsugi is young, so the process is light.
 1. Read [docs/dev-setup.md](docs/dev-setup.md) to get a working checkout.
 2. Open an issue before starting large changes.
 3. Keep changes small and focused, with tests.
-4. Run `npm run check` (and `npm run e2e` for app changes) before opening a pull request.
+4. Run `npm run format`, then `npm run check` (and `npm run e2e` for app changes), before
+   opening a pull request.
    Both must pass.
 5. Use [Conventional Commits](https://www.conventionalcommits.org/) for commit messages
    (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `ci:`).
