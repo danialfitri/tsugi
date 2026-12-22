@@ -136,9 +136,9 @@ test('a photo is downscaled and stored with no EXIF, GPS or XMP data', async ({ 
   expect({ width: photo.width, height: photo.height }).toEqual({ width: 1600, height: 1067 });
   expect(photo.bytes).toBe(stored.length);
   expect(stored.length).toBeLessThan(original.length);
-  // Only the plain JFIF header and the browser encoder's own sRGB colour profile (ICC) remain:
-  // no EXIF or XMP (APP1) and no other application segment.
-  expect(info.appIds.map((a) => a.id)).toEqual(['JFIF', 'ICC_PROFILE']);
+  // At most the plain JFIF header and the browser encoder's own sRGB colour profile (ICC)
+  // remain (Firefox writes neither): no EXIF or XMP (APP1) and no other application segment.
+  for (const app of info.appIds) expect(['JFIF', 'ICC_PROFILE']).toContain(app.id);
   expect(info.markers).not.toContain(0xe1);
   for (const text of ['Exif', CAMERA_MAKE, CAMERA_MODEL, XMP_MARKER, 'GPS', 'ns.adobe.com']) {
     expect(containsText(stored, text), text).toBe(false);

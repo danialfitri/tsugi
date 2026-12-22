@@ -1,3 +1,4 @@
+import './config.ts';
 export * from './common.ts';
 export * from './vehicle.ts';
 export * from './records.ts';

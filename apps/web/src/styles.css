@@ -117,6 +117,12 @@ a {
 
 /* Layout */
 
+/* Anything scrolled into view (a focused field, a jump to a section) stops above the floating
+   tab bar instead of behind it (WCAG 2.4.11, focus not obscured). */
+html {
+  scroll-padding-block-end: calc(96px + env(safe-area-inset-bottom));
+}
+
 .app {
   min-height: 100dvh;
   padding-bottom: calc(96px + env(safe-area-inset-bottom));
@@ -832,6 +838,7 @@ a {
   display: flex;
   gap: 4px;
   padding: 6px;
+  max-width: calc(100% - 16px);
   border-radius: 999px;
   background: color-mix(in srgb, var(--surface-solid) 78%, transparent);
   border: 1px solid var(--line);
@@ -851,6 +858,16 @@ a {
   color: var(--text-2);
   text-decoration: none;
   font-weight: 620;
+}
+
+/* On the narrowest phones (or with large text), the tabs share the width instead of overflowing. */
+@media (max-width: 380px) {
+  .tab {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 4px;
+    padding: 0 10px;
+  }
 }
 
 .tab.is-active {

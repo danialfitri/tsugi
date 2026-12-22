@@ -126,9 +126,7 @@ test('reflows at 320 CSS pixels and at 200% zoom with no sideways scrolling (WCA
     await page.setViewportSize(size);
     for (const [name, url] of screens) {
       await openScreen(page, url);
-      await expectNoSideScroll(page).catch(() => {
-        throw new Error(`${name} scrolls sideways at ${size.width}px`);
-      });
+      await test.step(`${name} at ${size.width}px`, () => expectNoSideScroll(page));
     }
   }
 });
@@ -169,11 +167,15 @@ test('every control is at least 24 by 24 CSS pixels (WCAG 2.5.8)', async ({ page
   expect(small).toEqual([]);
 });
 
-test('keyboard focus is always visible (WCAG 2.4.7, 2.4.11)', async ({ page }) => {
+test('keyboard focus is always visible and never hidden behind the tab bar (WCAG 2.4.7, 2.4.11)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
   await addVehicle(page);
   const hidden: string[] = [];
-  for (let i = 0; i < 25; i++) {
+  for (let i = 0; i < 40; i++) {
     await page.keyboard.press('Tab');
+    // eslint-disable-next-line complexity -- one page-side check, kept together to read as a list
     const info = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement | null;
       if (!el || el === document.body) return null;
@@ -182,7 +184,13 @@ test('keyboard focus is always visible (WCAG 2.4.7, 2.4.11)', async ({ page }) =
         (style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0) ||
         style.boxShadow !== 'none';
       const box = el.getBoundingClientRect();
-      const onScreen = box.bottom > 0 && box.top < innerHeight;
+      const bar = document.querySelector('.tab-bar')?.getBoundingClientRect();
+      const underBar =
+        bar !== undefined &&
+        !el.closest('.tab-bar') &&
+        box.top >= bar.top &&
+        box.bottom <= bar.bottom + 1;
+      const onScreen = box.bottom > 0 && box.top < innerHeight && !underBar;
       return {
         visible,
         onScreen,
@@ -263,4 +271,25 @@ test('the garage does not jump while each vehicle’s status loads (layout shift
       }),
   );
   expect(shift).toBeLessThan(0.1);
+});
+
+test('normal use never triggers a Content Security Policy violation (no eval, no inline code)', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    (window as unknown as { __csp: string[] }).__csp = [];
+    document.addEventListener('securitypolicyviolation', (e) =>
+      (window as unknown as { __csp: string[] }).__csp.push(
+        `${e.violatedDirective} ${e.blockedURI}`,
+      ),
+    );
+  });
+  const screens = await seedAllScreens(page);
+  const violations: string[] = [];
+  for (const [name, url] of screens) {
+    await openScreen(page, url);
+    const found = await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp);
+    violations.push(...found.map((v) => `${name}: ${v}`));
+  }
+  expect(violations).toEqual([]);
 });

@@ -27,7 +27,7 @@ describe('Garage', () => {
     expect(screen.getByText('42,000 km')).toBeInTheDocument();
   });
 
-  it('keeps room for each car\'s status line while it loads, so the list does not jump', async () => {
+  it("keeps room for each car's status line while it loads, so the list does not jump", async () => {
     await seedCar();
     const { container } = render(<App />);
     await screen.findByText('Example Motors Hatch');

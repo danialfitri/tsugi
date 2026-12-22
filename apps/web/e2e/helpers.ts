@@ -18,10 +18,24 @@ export function watchForErrors(page: Page): string[] {
 
 /** Phones zoom the whole page out if anything is wider than the screen. */
 export async function expectNoSideScroll(page: Page) {
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
-  expect(overflow).toBeLessThanOrEqual(0);
+  const { overflow, culprits } = await page.evaluate(() => {
+    const vw = document.documentElement.clientWidth;
+    const wide = (el: Element) => el.getBoundingClientRect().right > vw + 0.5;
+    const leaves = [...document.querySelectorAll('body *')].filter(
+      (el) => wide(el) && ![...el.children].some(wide),
+    );
+    return {
+      overflow: document.documentElement.scrollWidth - vw,
+      culprits: leaves
+        .slice(0, 5)
+        .map(
+          (el) =>
+            `${el.tagName.toLowerCase()}.${String(el.className)} "${(el.textContent ?? '').trim().slice(0, 30)}"`,
+        ),
+    };
+  });
+  // The culprits are listed so a failure in CI says what is too wide.
+  expect(overflow, culprits.join('; ')).toBeLessThanOrEqual(0);
 }
 
 /** Adds the sample vehicle and returns its id. */
