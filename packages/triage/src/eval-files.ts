@@ -24,7 +24,12 @@ export interface HeldOutCase {
 
 export const LEVEL_RANK: Record<TriageLevel, number> = { stop: 3, soon: 2, monitor: 1 };
 
-export const HELD_OUT_FILES = ['heldout-1.json', 'heldout-2.json', 'heldout-3.json'] as const;
+export const HELD_OUT_FILES = [
+  'heldout-1.json',
+  'heldout-2.json',
+  'heldout-3.json',
+  'heldout-4.json',
+] as const;
 
 export function heldOutPasses(c: HeldOutCase, level: TriageLevel): boolean {
   const rank = LEVEL_RANK[level];

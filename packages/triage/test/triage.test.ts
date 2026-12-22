@@ -111,3 +111,35 @@ describe('safety floor', () => {
     expect(correctWord('mushy', VOCABULARY)).toBe('mushy');
   });
 });
+
+describe('stop rules', () => {
+  // Pinned on purpose: removing or lowering any of these must be a visible, reviewed change.
+  const STOP_IDS = [
+    'brake-failure',
+    'brake-warning',
+    'steering-loss',
+    'smoke-fire',
+    'fumes',
+    'fuel-leak',
+    'overheating',
+    'oil-pressure',
+    'power-loss',
+    'high-voltage',
+    'tyre-failure',
+    'wheel-loose',
+    'misfire-flashing',
+    'red-warning',
+  ];
+
+  it('keeps exactly the reviewed set of stop rules', () => {
+    expect(RULES.filter((r) => r.level === 'stop').map((r) => r.id)).toEqual(STOP_IDS);
+  });
+
+  it.each(STOP_IDS)('%s gives stop on its own wording', (id) => {
+    const rule = RULES.find((r) => r.id === id);
+    const text = (rule?.patterns ?? []).map((pattern) => pattern.join(' ')).join('. ');
+    const result = triage({ text });
+    expect(result.matched).toContainEqual(expect.objectContaining({ id, level: 'stop' }));
+    expect(result.textLevel).toBe('stop');
+  });
+});

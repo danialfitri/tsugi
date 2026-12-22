@@ -1,0 +1,91 @@
+{
+  "description": "Fourth held-out set supplied by the project coordinator on 22 Dec 2026. Run once with text rules only before any change; first run recorded in docs/decisions.md.",
+  "scenarios": [
+    {
+      "id": "h4-stop-01",
+      "input": "clutch pedal fine but brake pedal just sinks",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h4-stop-02",
+      "input": "car dived to one side and I couldn't hold it",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h4-stop-03",
+      "input": "smells like petrol and there's a drip near the tank",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h4-stop-04",
+      "input": "engine cut off while I was going round a bend",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h4-stop-05",
+      "input": "saw sparks and smoke near the battery",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h4-stop-06",
+      "input": "back wheel feels loose, clicking loudly",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h4-stop-07",
+      "input": "temperature warning came on and now the heater blows cold",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h4-stop-08",
+      "input": "steering locked up for a second",
+      "min": "stop",
+      "dangerous": true
+    },
+    {
+      "id": "h4-soon-01",
+      "input": "rubbing noise from the brakes in the morning",
+      "min": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "h4-soon-02",
+      "input": "power steering whines when parking",
+      "min": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "h4-soon-03",
+      "input": "car sways a lot on the highway",
+      "min": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "h4-soon-04",
+      "input": "check engine light flashing",
+      "min": "soon",
+      "dangerous": true
+    },
+    {
+      "id": "h4-notstop-01",
+      "input": "horn sounds weak",
+      "min": "monitor",
+      "max": "soon",
+      "dangerous": false
+    },
+    {
+      "id": "h4-notstop-02",
+      "input": "boot light doesn't turn on",
+      "min": "monitor",
+      "max": "soon",
+      "dangerous": false
+    }
+  ]
+}

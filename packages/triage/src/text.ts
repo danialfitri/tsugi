@@ -3,7 +3,7 @@
 const CONTRACTIONS: [RegExp, string][] = [
   [/\bcan'?t\b/g, 'cannot'],
   [/\bwon'?t\b/g, 'will not'],
-  [/\b(is|does|do|did|has|have|was|are)n'?t\b/g, '$1 not'],
+  [/\b(is|does|do|did|has|have|was|are|could|would|were)n'?t\b/g, '$1 not'],
   [/\ba\/c\b/g, 'ac'],
 ];
 
@@ -132,6 +132,9 @@ const LEMMAS: Record<string, string> = {
   slowed: 'slow',
   smoked: 'smoke',
   cutting: 'cut',
+  locked: 'lock',
+  locking: 'lock',
+  locks: 'lock',
   cuts: 'cut',
   pools: 'pool',
   puddles: 'puddle',

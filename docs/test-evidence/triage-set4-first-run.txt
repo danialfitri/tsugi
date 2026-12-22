@@ -1,0 +1,15 @@
+PASS h4-stop-01 got stop want stop | clutch pedal fine but brake pedal just sinks
+FAIL h4-stop-02 got soon want stop | car dived to one side and I couldn't hold it
+PASS h4-stop-03 got stop want stop | smells like petrol and there's a drip near the tank
+FAIL h4-stop-04 got soon want stop | engine cut off while I was going round a bend
+PASS h4-stop-05 got stop want stop | saw sparks and smoke near the battery
+PASS h4-stop-06 got stop want stop | back wheel feels loose, clicking loudly
+PASS h4-stop-07 got stop want stop | temperature warning came on and now the heater blows cold
+FAIL h4-stop-08 got soon want stop | steering locked up for a second
+PASS h4-soon-01 got soon want soon | rubbing noise from the brakes in the morning
+PASS h4-soon-02 got soon want soon | power steering whines when parking
+PASS h4-soon-03 got soon want soon | car sways a lot on the highway
+PASS h4-soon-04 got stop want soon | check engine light flashing
+PASS h4-notstop-01 got soon want monitor..soon | horn sounds weak
+PASS h4-notstop-02 got soon want monitor..soon | boot light doesn't turn on
+FIRST RUN: 11/14, dangerous under-triaged: 3
