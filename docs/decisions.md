@@ -239,3 +239,11 @@ I scanned every commit for secrets, email addresses, and car, oil, tyre and game
   by "Example Motors" in 59f63d7 the same day. It is not in any current file. Removing it from
   history would mean rewriting history, which needs the owner's decision before the repository
   goes public.
+
+## 2026-12-22: TypeScript 7 held back
+
+Dependabot's grouped dev-tooling update (pull request 1) moves TypeScript from 6 to 7. That
+fails to install, because `typescript-eslint` 8 accepts TypeScript up to 6. Dependabot now
+skips TypeScript major versions. We will upgrade TypeScript together with a `typescript-eslint`
+release that supports 7. The open pull request is left for the owner to close. Dependabot
+should open a smaller group without TypeScript on its next run.
