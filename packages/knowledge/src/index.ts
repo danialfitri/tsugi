@@ -60,3 +60,4 @@ export function createDefaultServiceItems(vehicleId: string, type: VehicleType):
 }
 
 export * from './mixups.ts';
+export * from './explainers.ts';
